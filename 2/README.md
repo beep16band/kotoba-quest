@@ -23,5 +23,14 @@
 `vocab.tsv` と `structure.tsv` は作問元です。`python generate.py` でJSON・教員用CSVを生成し、`python upgrade.py` で単体HTMLと `public/` のGitHub Pages版を作ります。追加問題は既存IDを維持する方針です。
 `node check.cjs` と `node check.cjs public` でゲームロジック・演習を確認できます。実機表示と実際の入試を置き換えるものではありません。
 
+## マップ刷新版
+4章の探索をすべて作り直しました。序章は初回に自動で始まり、タイトル画面の「序章を見る」でも再生できます。勇者は矢印キー・画面ボタンの押し続けで4方向に歩き、カメラが追従します。既存のセーブと問題1,000問はそのままです。
+
+### 再ビルド
+1. `python atlas-art.py` で加工済み地形図版を生成。
+2. `python maps-art.py` で現在の4マップとTiledデータを生成。`maps-tiled-sfc/` にマップと対応タイルセットがあります。
+3. `python visual-update.py` で単体HTMLと `public-sfc/` 版を生成。第5章以降は `chapters-sfc.json` の末尾に新しいslugで足します。
+4. `node visual-check.cjs` と `node visual-check.cjs public` で動作確認。
+
 ## 素材
-人物・元マップ素材：Kenney [Tiny Town](https://kenney.nl/assets/tiny-town)、[Roguelike Characters](https://kenney.nl/assets/roguelike-characters)（CC0）。敵4体は前の版で作成した画像を引き継いでいます。
+地形・人物：Little Workshop / Mozilla [BrowserQuest](https://github.com/mozilla/BrowserQuest)（[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)、地形加工・色替え・切り出しあり）。同梱の `public-sfc/ASSET-CREDITS.md` に詳細。敵4体は旧版の画像です。

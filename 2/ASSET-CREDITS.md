@@ -1,0 +1,5 @@
+# Art credits
+
+The scenery tiles, four-direction hero (golden armor and blue sword), and NPC sprite art in this update are derived from [BrowserQuest](https://github.com/mozilla/BrowserQuest), created by [Little Workshop](https://www.littleworkshop.fr/) in collaboration with Mozilla. BrowserQuest graphic content is licensed under [Creative Commons Attribution–ShareAlike 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/). See [the original license](https://github.com/mozilla/BrowserQuest/blob/master/LICENSE).
+
+Changes in this edition: the source sprite sheets were cropped and rearranged, the terrain palette was adjusted and additional terrain-edge variants were composed, the prologue's princess sprite was recolored, and the west-facing walk was mirrored from the east-facing walk. The modified graphics in `visual-assets.js` and the visual map designs based on them are provided under CC BY-SA 3.0. BrowserQuest code was not copied into this game. Existing battle enemy illustrations and question bank are unchanged.
