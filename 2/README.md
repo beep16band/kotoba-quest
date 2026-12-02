@@ -33,4 +33,8 @@
 4. `node visual-check.cjs` と `node visual-check.cjs public` で動作確認。
 
 ## 素材
-地形・人物：Little Workshop / Mozilla [BrowserQuest](https://github.com/mozilla/BrowserQuest)（[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)、地形加工・色替え・切り出しあり）。同梱の `public-sfc/ASSET-CREDITS.md` に詳細。敵4体は旧版の画像です。
+地形・人物：Little Workshop / Mozilla [BrowserQuest](https://github.com/mozilla/BrowserQuest)（[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)、地形加工・色替え・切り出しあり）。同梱の `public-sfc/ASSET-CREDITS.md` に詳細。戦闘の背景4枚と敵4体は、この版のために新規制作したドット絵です。
+
+## 探索・戦闘改修版
+建物の通行判定を外壁の形に合わせ、村の門を家の壁と重ならない場所に移設しました。焚き火は集落の脇、橋と谷は灯籠、砦は壁かけたいまつと石の火鉢です。戦闘は章別の横長背景と新しい敵のドット絵を使います。
+戦闘用素材は `battle-source/` にあり、`python battle-render.py` で書き出せます。`node battle-check.cjs` と `node battle-check.cjs public` でロジックを確認できます。
