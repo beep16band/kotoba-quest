@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10141f">
+<title>コトバクエスト2 ～永遠の空へ～ ｜ 中３国語・高校入試対策</title>
+<style>
+:root{color-scheme:dark;--bg:#10141f;--panel:#192135;--pane:#121929;--ink:#fff4dd;--muted:#c3cbdb;--line:#50627a;--gold:#f9cf7b;--green:#a3ecbd;--red:#ffb4b2;--blue:#9fddff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 30% 0,#26354b,transparent 65%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Yu Gothic",Meiryo,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}button:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}[hidden]{display:none!important}h1,h2,h3,p{margin:0}.shell{max-width:1200px;padding:0 clamp(14px,3vw,36px) 28px;margin:auto}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;border-bottom:1px solid var(--line)}.brand{font-weight:800;display:flex;gap:10px;align-items:center;letter-spacing:.08em}.crest{display:grid;place-items:center;width:33px;height:33px;border:1px solid var(--gold);color:var(--gold);font-family:serif}.bar nav{display:flex;gap:8px}main{padding-top:18px}.kicker{color:var(--gold);font-weight:800;font-size:.81rem;letter-spacing:.12em}.small{font-size:.84rem;color:var(--muted)}.btn,.choice{padding:8px 13px;border:1px solid var(--line);background:#263552;border-radius:6px;text-align:left}.btn:hover:not(:disabled),.choice:hover:not(:disabled){border-color:var(--gold);background:#324367}.btn:disabled{opacity:.64}.primary{background:var(--gold);border-color:#ffe1a2;color:#212032;font-weight:800;text-align:center}.primary:hover:not(:disabled){background:#ffe1a2}.hero{position:relative;overflow:hidden;background:linear-gradient(105deg,#171b32 10%,#24344a 55%,#455373);border:1px solid var(--line);border-radius:12px;min-height:285px;display:flex;align-items:center;isolation:isolate}.hero canvas{position:absolute;inset:0;z-index:-2;width:100%;height:100%;image-rendering:pixelated;object-fit:cover}.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#121725 5%,#121725f0 29%,#12172548 78%)}.hero-copy{padding:clamp(19px,4vw,44px);max-width:650px}.hero h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(2.5rem,6.5vw,5rem);line-height:1.06;margin:7px 0 10px;letter-spacing:.08em}.hero p:not(.kicker){margin:0 0 17px;max-width:34em}.map-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:20px 0 9px}.map-head h2{font-size:1.25rem}.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.route button{display:grid;gap:3px;min-width:0}.route button b{color:var(--gold);font-size:.78rem}.route button strong{font-size:1.05rem}.route button span{font-size:.8rem;color:var(--muted)}.source{font-size:.8rem;color:var(--muted);margin-top:17px}.source a{color:var(--blue)}.window{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:clamp(13px,2vw,20px)}.dialog{max-width:740px;margin:20px auto}.dialog h2{font-size:clamp(1.5rem,4vw,2.45rem);margin:5px 0 9px}.dialog p+p{margin-top:10px}.story-layout{display:grid;grid-template-columns:70px 1fr;gap:14px;align-items:center;margin:12px 0 20px}.portrait{width:64px;height:64px;image-rendering:pixelated;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#24344d}.arena{min-height:clamp(210px,33vh,335px);position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:radial-gradient(ellipse at 50% 75%,#4b5c70,#202d49 49%,#10182c 85%)}.arena canvas{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}.arena::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0a1128a0,transparent 60%,#0a1128a8)}.arena-label{position:absolute;top:12px;left:13px;padding:4px 9px;border-radius:4px;background:#0d1629df;color:#fff7e6;font-size:.8rem;letter-spacing:.08em}.foe{position:relative;display:grid;justify-items:center;align-content:center;min-width:145px;padding:22px 0 50px}.sprite{width:clamp(112px,24vw,215px);height:clamp(112px,24vw,215px);display:grid;place-items:center;image-rendering:pixelated;object-fit:contain;font:4rem/1 serif;color:var(--gold);text-shadow:0 0 30px #ffe9baaa;filter:drop-shadow(0 14px 6px #090e1c90)}#enemy fallback{display:block}.foe-name{position:absolute;top:calc(100% - 54px);white-space:nowrap;max-width:95vw;background:#112035e8;padding:3px 11px;border:1px solid #8191ab;border-radius:5px;text-align:center}.foe meter{position:absolute;top:calc(100% - 18px);width:112px;height:11px;accent-color:var(--red)}.battle-bottom{display:grid;grid-template-columns:minmax(178px,.85fr) minmax(0,3fr);gap:11px;margin-top:11px}.party{padding:12px}.party-head{display:flex;align-items:center;gap:8px}.party-head img{width:40px;height:40px;image-rendering:pixelated;object-fit:contain}.stats{display:flex;flex-wrap:wrap;gap:5px 14px;font-weight:750;margin-top:8px;font-variant-numeric:tabular-nums}.stats span:first-child{color:var(--green)}.stats span:last-child{color:var(--blue)}.command-list{display:grid;grid-template-columns:1fr;gap:5px;margin-top:10px}.command-list button{padding:5px 9px}.command-list button::before{content:"›";color:var(--gold);margin-right:9px}.command-list button[aria-pressed="true"]{border-color:var(--gold);background:#3b3650}.turn-window{display:flex;flex-direction:column;gap:9px;min-width:0}.log{background:#101a2a;border-left:3px solid var(--gold);padding:8px 12px;border-radius:0 4px 4px 0;min-height:41px}.turn-window h2{font-size:clamp(1.05rem,2.4vw,1.28rem)}.answers,.spells{display:grid;grid-template-columns:1fr 1fr;gap:7px}.choice{display:flex;gap:9px;align-items:center;min-height:43px;padding:6px 10px}.choice .number{width:22px;flex:none;text-align:center;font-size:.76rem;border:1px solid #8091a7;border-radius:3px}.choice.right{border-color:var(--green);background:#234044;opacity:1}.choice.wrong{border-color:var(--red);background:#512f41;opacity:1}.spells button{display:grid;gap:3px}.spells button strong{color:var(--gold)}.spells button small{color:var(--muted)}.action{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.action .btn{min-width:105px;text-align:center}.clock{display:flex;align-items:center;gap:6px;color:var(--gold);font-variant-numeric:tabular-nums}.clock progress{width:100px;accent-color:var(--gold)}.review-row{border-top:1px solid var(--line);padding:9px 0}.review-row:first-child{margin-top:12px}.review-row summary{cursor:pointer;color:var(--gold)}.review-row p{margin:5px 0 0}.strike{animation:strike .38s linear}.cast{animation:cast .48s ease}.danger{animation:danger .38s ease}@keyframes strike{25%{transform:translateX(-10px);filter:brightness(2)}75%{transform:translateX(10px)}}@keyframes cast{0%,100%{filter:brightness(1)}42%{filter:brightness(2.4) drop-shadow(0 0 20px #a9ebff);transform:scale(1.08)}}@keyframes danger{35%{box-shadow:inset 0 0 55px #a02d44}}
+@media(max-width:680px){.route{grid-template-columns:1fr 1fr}.battle-bottom{grid-template-columns:1fr}.command-list{grid-template-columns:repeat(4,minmax(0,1fr))}.command-list button{padding:5px 4px;text-align:center;white-space:nowrap}.command-list button::before{display:none}.party-head img{width:28px;height:28px}.party-head{float:left;margin-right:12px}.stats{min-height:28px;margin-top:0}.arena{min-height:193px}.story-layout{grid-template-columns:52px 1fr}.portrait{width:48px;height:48px}}@media(max-width:365px){.answers,.spells{grid-template-columns:1fr}.bar nav{gap:4px}.bar nav button{padding:6px}}@media(prefers-reduced-motion:reduce){.strike,.cast,.danger{animation:none}}
+.subtitle{color:#f5d18c;font-weight:800;letter-spacing:.22em;font-size:1.1rem}.field{max-width:1024px;margin:auto}.field-head{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:end;margin-bottom:9px}.field-head h2{font-family:serif;font-size:clamp(1.3rem,4vw,2.1rem)}.field-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(175px,232px);gap:14px}.field figure{margin:0;min-width:0}.field canvas{display:block;width:100%;aspect-ratio:3/2;image-rendering:pixelated;background:#141c29;border:1px solid #7b705e;border-radius:5px}.field aside{display:flex;flex-direction:column;gap:8px}.field-msg{font-size:.97rem;border:1px solid #756348;border-radius:5px;background:#101a2a;padding:9px 11px;min-height:88px}.pad{align-self:center;display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,44px);gap:4px}.pad button{padding:0;text-align:center;touch-action:manipulation}.up{grid-area:1/2}.left{grid-area:2/1}.down{grid-area:2/2}.right{grid-area:2/3}.field-keys{text-align:center}#exitTicket{margin-top:13px}.btn.route-card[aria-current="step"]{border-color:var(--gold)}@media(max-width:680px){.field-grid{grid-template-columns:1fr;gap:8px}.field aside{display:grid;grid-template-columns:minmax(0,1fr) 142px;align-items:center}.field-msg{grid-column:1/-1;min-height:0}.field #fieldAction{grid-area:2/1;min-height:42px}.field-keys{grid-column:1/-1}.pad{grid-area:2/2}} 
+#practiceSetup ul{list-style:none;display:grid;gap:8px;margin:10px 0 0;padding:0;grid-template-columns:1fr 1fr}#practiceSetup li button{width:100%}.practice-switch{display:block;margin:12px 0;color:var(--gold)}#practice input[type=text]{min-width:0;max-width:100%;color:var(--ink);background:#101a2a;border:1px solid #8799b0;border-radius:5px;padding:7px 10px;font:inherit;min-height:42px}#drillTitle,#drillOptions,#drillResponse,#drillForm{margin-top:9px}#drillResponse:not(:empty){padding:9px 12px;background:#101a2a;border-left:3px solid var(--gold)}.hero h1{font-size:clamp(1.95rem,5.85vw,4.6rem);letter-spacing:.02em}.route{grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}@media(max-width:480px){.bar .brand{font-size:.8rem;line-height:1.14;max-width:135px;gap:6px}.bar .crest{display:none}.bar nav{gap:4px}.bar nav button{font-size:.82rem;padding:7px}.hero .btn{margin:2px 0}#practiceSetup ul{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="bar"><div class="brand"><span class="crest" aria-hidden="true">字</span> コトバクエスト2</div><nav aria-label="ゲームメニュー"><button id="mapButton" class="btn" hidden>地図</button><button id="practiceButton" class="btn">入試演習</button><button id="reviewButton" class="btn">復習帳</button></nav></header>
+<main>
+  <section id="map">
+    <div class="hero"><canvas id="landscape" width="420" height="152" aria-hidden="true"></canvas><div class="hero-copy">
+      <p class="kicker">中３国語・高校入試 漢字RPG</p><h1 id="title" tabindex="-1">コトバクエスト2</h1><p class="subtitle">～永遠の空へ～</p>
+      <p id="intro">リリア姫が魔王にさらわれた。村から北の砦を目指し、姫が残した手がかりと三つの印を集めよう。</p>
+      <button id="start" class="btn primary">冒険を始める</button> <button id="practiceStart" class="btn">入試演習 <span id="bankCount">1,000</span>問</button>
+    </div></div>
+    <div class="map-head"><h2>王国の地図</h2><p id="mapProgress" class="small"></p></div><div id="route" class="route"></div>
+    <p id="credits" class="source"></p>
+  </section>
+  <section id="story" class="window dialog" hidden><p id="storyPlace" class="kicker"></p><h2 id="storyTitle" tabindex="-1"></h2>
+    <div class="story-layout"><img id="storyPortrait" class="portrait" alt="" hidden><div><p id="speaker" class="small"></p><p id="storyText"></p></div></div>
+    <button id="encounter" class="btn primary">先へ進む</button>
+  </section>
+  <section id="field" class="window field" hidden>
+  <div class="field-head"><div><p id="fieldKicker" class="kicker"></p><h2 id="fieldTitle" tabindex="-1"></h2></div><p id="fieldObjective" class="small"></p></div>
+  <div class="field-grid"><figure><canvas id="fieldCanvas" width="288" height="192" aria-label="探索マップ"></canvas></figure>
+  <aside><p id="fieldMessage" class="field-msg" aria-live="polite"></p>
+  <div class="pad" aria-label="移動"><button class="btn up" data-walk="0,-1" aria-label="上へ">▲</button><button class="btn left" data-walk="-1,0" aria-label="左へ">◀</button><button class="btn down" data-walk="0,1" aria-label="下へ">▼</button><button class="btn right" data-walk="1,0" aria-label="右へ">▶</button></div>
+  <button id="fieldAction" class="btn primary">調べる</button>
+  <p class="small field-keys">矢印キーまたは画面の矢印で移動。<br>光る人・手紙のそばで「調べる」。</p></aside></div>
+</section>
+  <section id="battle" hidden aria-label="戦闘">
+    <div class="arena" id="arena"><canvas id="terrain" width="420" height="155" aria-hidden="true"></canvas><span id="battlePlace" class="arena-label"></span>
+      <div class="foe"><div id="enemy" class="sprite" aria-hidden="true"></div><b id="foeName" class="foe-name"></b><meter id="foeHp" min="0" max="100" value="100" aria-label="敵の残り体力"></meter></div>
+    </div>
+    <div class="battle-bottom">
+      <aside class="window party"><div class="party-head"><img id="heroChip" alt="" hidden><b>旅の書記</b></div>
+        <div class="stats"><span id="hp"></span><span id="mp"></span></div>
+        <div class="command-list" aria-label="戦闘コマンド" id="commands"><button id="fight" class="btn">戦う</button><button id="skill" class="btn">特技</button><button id="magic" class="btn">呪文</button><button id="escape" class="btn">逃げる</button></div>
+      </aside>
+      <article class="window turn-window">
+        <p id="log" class="log" role="status" aria-live="polite"></p>
+        <h2 id="questionTitle" tabindex="-1"></h2>
+        <div class="clock" id="clock" hidden><progress id="clockBar" max="8" value="8"></progress><span id="clockText"></span></div>
+        <div id="choices" class="answers"></div><div id="spellList" class="spells" hidden></div>
+        <div class="action"><button id="hint" class="btn" hidden>ヒント</button><button id="back" class="btn" hidden>コマンドへ戻る</button><button id="next" class="btn primary" hidden>次のターン</button></div>
+      </article>
+    </div>
+  </section>
+  <section id="result" class="window dialog" hidden><p id="resultPlace" class="kicker"></p><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p>
+    <p id="exitTicket" class="log" hidden>授業の振り返り：答えを選ぶ決め手になった言葉を一つ挙げ、理由を書こう。迷った問題は「復習帳」で見直せます。</p><div class="action"><button id="retry" class="btn">再挑戦</button><button id="advance" class="btn primary"></button></div>
+  </section>
+  <section id="practice" class="window dialog" hidden>
+  <p class="kicker">戦闘なしで１セット最大10問</p><h2 id="practiceTitle" tabindex="-1">入試演習</h2>
+  <div id="practiceSetup"><p>鍛えたい分野を選んでください。</p><label class="practice-switch"><input id="examTyping" type="checkbox"> 読み・書きは選択肢なしで入力する（入試形式）</label><ul></ul></div>
+  <div id="drill" hidden><p id="drillCount" class="small"></p><h3 id="drillTitle" tabindex="-1"></h3>
+  <form id="drillForm" hidden><label id="drillLabel" for="drillInput"></label><div class="action"><input id="drillInput" type="text" autocomplete="off" maxlength="32"><button id="drillSubmit" class="btn primary">答え合わせ</button></div></form>
+  <div id="drillOptions" class="answers"></div><p id="drillResponse" role="status" aria-live="polite"></p><div class="action"><button id="drillNext" class="btn primary" hidden>次へ</button><button id="practiceBack" class="btn">分野一覧</button></div></div>
+</section><section id="review" class="window dialog" hidden><h2 id="reviewTitle" tabindex="-1">復習帳</h2><p id="reviewText"></p><div id="reviewRows"></div><div class="action"><button id="reviewBack" class="btn">戻る</button></div></section>
+</main></div>
+<script src="./assets.js"></script><script src="./bank.js"></script><script>
+"use strict";
+const question = (category, prompt, options, hint, explanation) =>
+  ({ category, prompt, options, hint, explanation });
+
+const legacyStages = [
+  {
+    name: "文字の門", skill: "部首・成り立ち・音訓", glyph: "形", enemy: "形を守る番人", glow: "#505b78",
+    questions: [
+      question("部首", "「銅」の部首はどれ？", ["かねへん", "くち", "どうがまえ", "にんべん"], "銅は金属の一種。意味と関係する部分に注目。", "左側の「金」が部首で、名前は「かねへん」。銅は金属の一種です。"),
+      question("部首", "「河」の部首はどれ？", ["さんずい", "くち", "のぎへん", "にすい"], "川を表す漢字。左側に注目。", "「河」の部首は、水に関係する「さんずい（氵）」です。"),
+      question("音訓", "「登山」の「山」と「山道」の「山」は、それぞれ何読み？", ["音読み・訓読み", "訓読み・音読み", "両方とも音読み", "両方とも訓読み"], "「とざん」「やまみち」と声に出して比べよう。", "「ざん」は音読み「サン」が濁った形。「やま」は訓読みです。"),
+      question("音訓", "「花火（はなび）」のように、二字とも訓読みの熟語はどれ？", ["足音（あしおと）", "読書（どくしょ）", "材料（ざいりょう）", "登山（とざん）"], "それぞれ一字に分けて、単独でも日本語の意味を表す読みを探そう。", "「足（あし）」「音（おと）」はどちらも訓読み。他の三つは音読みの組み合わせです。"),
+      question("成り立ち", "「上」は、基準の線より上に印を置いて位置を示した字です。この成り立ちは？", ["指事", "象形", "会意", "形声"], "物の姿では表しにくい位置を、印で示している。", "位置や数などを印で示して作った漢字を「指事文字」といいます。"),
+      question("成り立ち", "「晴」は、意味に関わる「日」と、音に関わる「青」を組み合わせた字です。この成り立ちは？", ["形声", "会意", "象形", "指事"], "二つの部分に、意味と音の役割がある。", "意味を表す部分と音を表す部分を組み合わせるのが「形声」です。「晴」と「青」の音読みには「セイ」があります。")
+    ]
+  },
+  {
+    name: "熟語の回廊", skill: "二字熟語の構成", glyph: "結", enemy: "熟語を結ぶ番人", glow: "#4c5c57",
+    questions: [
+      question("熟語の構成", "「読書」の二字はどんな関係？", ["下の字が上の字の動作の対象", "反対の意味の字を重ねる", "似た意味の字を重ねる", "上の字が下の字を詳しくする"], "「何を読む？」と考えよう。", "「書を読む」。上の字「読」の動作の対象が、下の字「書」です。"),
+      question("熟語の構成", "「寒暖」と同じ構成の熟語はどれ？", ["強弱", "読書", "新雪", "友人"], "「寒い」と「暖かい」はどんな関係？", "「寒暖」も「強弱」も、反対の意味をもつ字の組み合わせです。"),
+      question("熟語の構成", "「森林」と同じく、似た意味の字を重ねた熟語はどれ？", ["道路", "前後", "読書", "急流"], "二つの字が指すものを、一字ずつ考えよう。", "「道」も「路」も道を表します。「前後」は対になる意味、「読書」は動作と対象、「急流」は上の字が下の字を詳しくします。"),
+      question("熟語の構成", "「新雪」の関係を表す言い換えはどれ？", ["新しい雪", "雪を新しくする", "雪が新しさを失う", "新しさと雪"], "「どんな雪？」と考えよう。", "「新しい雪」。上の字「新」が、下の字「雪」の様子を詳しくしています。"),
+      question("熟語の構成", "「読書」と同じく、下の字が上の字の動作の対象になる熟語はどれ？", ["選曲", "強弱", "急流", "道路"], "「書を読む」のように言い換えよう。", "「曲を選ぶ」が「選曲」。「書を読む」と同じく、下の字が上の字の動作の対象です。"),
+      question("熟語の構成", "「未知」の「未」は、どんな働きをしている？", ["まだ～していない", "必ず～する", "再び～する", "いっしょに～する"], "「未知の世界」は、どんな世界？", "「未知」は「まだ知らないこと」。「未」は、「まだ～していない」という意味を加えます。")
+    ]
+  },
+  {
+    name: "文脈の谷", skill: "同訓異字・同音異義語・送り仮名", glyph: "選", enemy: "文脈を惑わす番人", glow: "#62516d",
+    questions: [
+      question("同訓異字", "メジャーで机の幅を（はかる）。", ["測る", "計る", "量る", "図る"], "「机の幅」は長さ。何をはかるかに注目。", "幅などの長さを調べるときは「測る」。時間には「計る」、重さには「量る」が使えます。"),
+      question("同訓異字", "お菓子を作る前に、小麦粉の重さを（はかる）。", ["量る", "計る", "図る", "謀る"], "重さを調べる場面。", "小麦粉の重さや分量を調べることなので「量る」と書きます。"),
+      question("同訓異字", "日が（のぼる）と、窓から光が入ってきた。", ["昇る", "登る", "上がる", "上ぼる"], "太陽が空の高い所へ移動する場面。", "太陽や月などが空に高く出てくるときは「昇る」。自分の足で山を上へ進むときは「登る」です。"),
+      question("同音異義語", "地域の行事で、活動を紹介する（きかい）を得た。", ["機会", "機械", "器械", "奇怪"], "「紹介できる場やタイミング」に言い換えられる。", "物事をするのに都合のよい時や場を「機会」といいます。"),
+      question("同音異義語", "説明を聞いて、自分の（いし）で参加を決めた。", ["意思", "医師", "石", "遺志"], "自分がどうしたいかを考えて、選んだ場面。", "「意思」は自分の考えや思い。「医師」は職業、「遺志」は亡くなった人が残した志です。"),
+      question("送り仮名", "資料を（くらべる）。送り仮名が正しい表記は？", ["比べる", "比る", "比らべる", "比べ"], "「比べない」と形を変えてみよう。", "「くらべる」は「比べる」と書きます。送り仮名は「べる」です。")
+    ]
+  },
+  {
+    name: "字脈の砦", skill: "漢字の総合問題", glyph: "砦", enemy: "砦を封じた守護者", glow: "#744e46",
+    questions: [
+      question("同訓異字", "ストップウォッチで、走った時間を（はかる）。", ["計る", "測る", "量る", "図る"], "手がかりは「時間」。", "時間を数えて調べる場面なので「計る」と書きます。"),
+      question("同音異義語", "講演を聞いた後、印象に残ったことを（かんそう）に書く。", ["感想", "乾燥", "完走", "間奏"], "「聞いて感じたこと」に言い換えられる。", "「感想」は、何かを見聞きしたり体験したりして感じたことです。"),
+      question("熟語の構成", "「急流」と同じく、上の字が下の字を詳しくする熟語はどれ？", ["深海", "強弱", "読書", "森林"], "「急な流れ」と同じように、短い語句に言い換えよう。", "「深海」は「深い海」。上の字「深」が下の字「海」を詳しくします。"),
+      question("部首", "「橋」の部首はどれ？", ["きへん", "くち", "たかい", "にすい"], "左側にあり、木と関係する部首。", "「橋」の部首は左側の「きへん（木）」です。"),
+      question("送り仮名", "係からの連絡をみんなに（つたえる）。送り仮名が正しい表記は？", ["伝える", "伝る", "伝たえる", "伝え"], "「伝えない」と形を変えてみよう。", "「つたえる」は「伝える」と書きます。送り仮名は「える」です。"),
+      question("漢字の使い分け", "休んだ係の人に（かわって）、別の人が司会をした。", ["代わって", "変わって", "換わって", "替えて"], "別の人が、元の担当者の役割を引き受けている。", "人の役割を引き受ける場面では「代わる」。形や状態が違うものになる場合は「変わる」を使います。")
+    ]
+  }
+];
+
+
+
+
+
+const terrains = [
+  {fallback:"radial-gradient(ellipse at 50% 80%,#466a58,#243d48 56%,#172b39)", floor:"#396956", sky:"#233e49", tile:[0,0], path:[48,48]},
+  {fallback:"radial-gradient(ellipse at 50% 82%,#6b7184,#373e53 55%,#17263f)", floor:"#535e74", sky:"#25364f", tile:[16,144], path:[16,144]},
+  {fallback:"radial-gradient(ellipse at 50% 80%,#695877,#443854 60%,#22253d)", floor:"#453958", sky:"#39324f", tile:[16,144], path:[16,144]},
+  {fallback:"radial-gradient(ellipse at 50% 80%,#544157,#392b47 55%,#231e39)", floor:"#403b50", sky:"#2b2b42", tile:[16,144], path:[16,144]}
+];
+const townAtlas=new Image();
+const portraits=new Image();
+let townReady=false;
+function initializeAssets() {
+  const credits=$("credits");
+  credits.append("タイル・人物素材　");
+  for (const [i,[label,url]] of [["Kenney Tiny Town","https://kenney.nl/assets/tiny-town"],["Kenney Roguelike Characters","https://kenney.nl/assets/roguelike-characters"]].entries()) {
+    if (i) credits.append(" ／ ");
+    const link=Object.assign(document.createElement("a"),{textContent:label,href:url,target:"_blank",rel:"noopener"});
+    credits.append(link);
+  }
+  credits.append("（CC0）");
+  townAtlas.onload=()=>{
+    townReady=true;
+    drawTerrain($("landscape"),0,true);
+    if (battle) drawTerrain($("terrain"),battle.index);
+  };
+  townAtlas.src=townAtlasData;
+  portraits.onload=()=>{
+    const art=document.createElement("canvas");
+    art.width=16; art.height=16;
+    const context=art.getContext("2d");
+    const chips=[["heroChip",0,170],["storyPortrait",17,85]];
+    for (const [id,x,y] of chips) {
+      context.clearRect(0,0,16,16);
+      context.drawImage(portraits,x,y,16,16,0,0,16,16);
+      $(id).src=art.toDataURL();
+      $(id).hidden=false;
+    }
+  };
+  portraits.src=characterAtlasData;
+}
+function drawTerrain(canvas,index,overworld=false) {
+  if (!townReady) return;
+  const ctx=canvas.getContext("2d");
+  const {width:w,height:h}=canvas;
+  const terrain=terrains[chapters[index]?.terrain] || terrains[0];
+  ctx.imageSmoothingEnabled=false;
+  const image=(x,y,sw,sh,dx,dy,dw,dh)=>ctx.drawImage(townAtlas,x,y,sw,sh,dx,dy,dw,dh);
+  const tile=(x,y,dx,dy,size)=>image(x,y,16,16,dx,dy,size,size);
+  ctx.fillStyle=terrain.sky;
+  ctx.fillRect(0,0,w,h);
+  const floor=overworld ? 61 : 92;
+  ctx.fillStyle=terrain.floor;
+  ctx.fillRect(0,floor,w,h-floor);
+  if (overworld) {
+    for (let x=190;x<w+20;x+=28) {
+      for (let y=53;y<h;y+=28) tile(0,0,x,y,28);
+    }
+    for (let x=204;x<w;x+=22) tile(48,48,x,121,22);
+    image(0,64,64,64,256,46,83,83);
+    image(64,64,64,64,341,20,97,97);
+    for (let i=0;i<5;i++) image(64,0,16,32,216+i*39,21+(i%2)*17,17,34);
+    return;
+  }
+  for (let x=0;x<w+25;x+=27) {
+    for (let y=floor;y<h;y+=27) tile(...terrain.tile,x,y,27);
+  }
+  if (index===0) {
+    for (let i=0;i<17;i++) {
+      const x=i*26;
+      const y=37+(i*19)%29;
+      image(i%3===0 ? 48 : 64,0,16,32,x,y,19+(i%3)*3,45);
+      if (i%2===0) tile(16,0,x+5,123+(i%3)*11,24);
+    }
+    for (let x=0;x<w;x+=28) tile(...terrain.path,x,104,28);
+  } else {
+    ctx.globalAlpha=index===2 ? .58 : .9;
+    for (let x=-9;x<w;x+=43) image(0,128,48,48,x,47+(index===1 ? (x%3)*6 : 0),45,48);
+    image(48,144,60,32,158,39,104,62);
+    if (index===3) {
+      image(48,144,60,32,44,52,76,52);
+      image(48,144,60,32,299,52,76,52);
+    }
+    ctx.globalAlpha=1;
+  }
+  const tint=ctx.createLinearGradient(0,0,0,h);
+  tint.addColorStop(0,index===2 ? "#40345730" : "#0e142725");
+  tint.addColorStop(1,index===0 ? "#102b4870" : "#15152f99");
+  ctx.fillStyle=tint;
+  ctx.fillRect(0,0,w,h);
+}
+
+const episodes = [{"slug":"aldia","place":"アルディア城下の灯火の村","title":"リリア姫を救い出せ","speaker":"城の伝令","speech":"魔王ヴァルゼオンがリリア姫を連れ去った。北の砦を閉ざすのは、形・結び・意味の三つの封印。まず村の広場にいる伝令を探そう。","clueSpeaker":"城の伝令","clue":"「姫は連れ去られる途中、橋への道に自分のリボンを結んだそうだ。森の石狐が守る『形の印』があれば橋へ向かえる。村から北に続く道をたどってくれ。」","arena":"灯火の村・北の森","enemy":"苔尾の石狐","hp":10,"hit":3,"seal":"形の印","win":"石狐の尾から形の印が落ちた。北の森には姫のリボンが残っていた。石継ぎの橋へ急ごう。","terrain":0,"art":0,"chapterType":"main","fieldTheme":"village","map":{"rows":["##################","###t#####......###","##t......t.......#","#..~..==========E#","#..~..=....==..###","#..~..=======...##","#..~..==N==.b...##","#..~..=.....b...##","#.....=..bb.b...##","#..b..=.........##","#.....S...t.....##","##################"],"start":[6,10],"npc":[8,6],"exit":[16,3],"ground":[9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,1,9,9,9,9,9,1,1,2,2,1,2,9,9,9,9,9,1,1,1,1,1,1,1,1,1,2,1,1,2,2,2,9,9,2,1,7,1,1,4,4,4,5,4,4,4,5,4,4,12,9,9,2,1,7,2,1,5,1,1,1,1,4,4,1,2,9,9,9,9,2,2,6,1,1,4,4,4,5,5,4,4,1,2,1,9,9,9,1,1,6,1,1,4,4,4,4,4,1,1,2,2,1,9,9,9,1,2,7,1,1,5,1,1,1,1,1,1,3,2,1,9,9,9,1,1,1,1,1,4,1,1,1,1,2,3,1,2,1,9,9,9,2,2,2,2,2,4,2,2,2,2,2,2,2,2,2,9,9,9,1,2,1,2,1,4,2,1,1,1,1,1,1,2,1,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9],"props":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,0,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,14,0,14,0,0,0,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"slug":"bridge","place":"石継ぎの橋","title":"橋を渡る二つの文字","speaker":"旅の書記","speech":"山の水が集まる川に、古い石橋が架かっている。姫のリボンはここで途切れた。橋の手前の見張りに聞いてみよう。","clueSpeaker":"橋の見張り","clue":"「姫はわしに『砦へ向かう』と声を残した。橋の番人は魔王に操られている。『書を読む』で『読書』、二つの字がどう結び付くかが、鉄の鎖を解く鍵だ。」","arena":"石継ぎの橋・東のたもと","enemy":"鎖石のゴーレム","hp":14,"hit":4,"seal":"結びの印","win":"鎖が外れ、番人は結びの印を差し出した。『リリア姫が谷で手紙を落とすのを見た』。東の岸から谷へ続く道が見える。","terrain":1,"art":1,"chapterType":"main","fieldTheme":"bridge","map":{"rows":["##################","#..t....~~~...t..#","#......~~~.......#","#t.....~~~.=.....#","#..====~~~.=====E#","#..=.N=++++=.....#","#..===.~~~.......#","#....=.~~~.t.....#","#....=.~~~.......#","#...tS.~~~~......#","#......~~~~...t..#","##################"],"start":[5,9],"npc":[5,5],"exit":[16,4],"ground":[9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,1,2,1,1,1,1,1,7,7,7,2,2,1,2,1,1,9,9,1,1,1,1,1,1,6,7,7,1,2,1,1,2,2,2,9,9,2,1,1,1,1,2,7,6,7,2,4,1,1,2,1,2,9,9,2,1,4,4,4,5,7,7,7,1,4,4,4,4,4,12,9,9,2,2,5,1,4,4,8,8,8,8,4,1,1,2,1,1,9,9,1,1,5,5,4,2,7,6,6,1,1,1,2,2,1,1,9,9,1,2,1,1,4,2,7,7,6,1,1,1,1,2,1,1,9,9,1,1,1,1,5,1,7,7,6,1,2,1,1,2,1,1,9,9,2,2,2,2,4,2,6,6,6,6,2,2,2,2,2,2,9,9,1,2,1,2,1,1,7,7,6,7,1,1,1,2,1,1,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9],"props":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"slug":"valley","place":"墨霧の谷","title":"霧の中の手紙","speaker":"旅の書記","speech":"谷では、同じ読みの別の漢字に道標がすり替わっていた。川沿いの道をたどり、手紙の切れ端を探そう。","clueSpeaker":"リリア姫の手紙","clue":"「帰り道が分かるよう、砦の入口に目印を残します。『時を計る、幅を測る、粉を量る』。同じ響きでも、言葉の意味まで霧には奪えません。どうか、三つの印を持って北へ。」","arena":"墨霧の谷・谷の出口","enemy":"墨霞の亡霊","hp":17,"hit":5,"seal":"意味の印","win":"消えかけた道標に文字が戻り、意味の印が現れた。三つの印を重ねると、北の砦の門が開いた。","terrain":2,"art":2,"chapterType":"main","fieldTheme":"mist","map":{"rows":["##################","#.t.....~~~~.t...#","#.......~~~.====E#","#...====~~~.=....#","#...=..=~~~.=.t..#","#...=..+++++=....#","#...=N===~~......#","#...==...~~.t....#","#....=...~~~.....#","#..t.S...~~~.....#","#.......~~~~.....#","##################"],"start":[5,9],"npc":[5,6],"exit":[16,2],"ground":[9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,1,2,1,1,1,1,1,7,7,7,7,2,1,2,1,1,9,9,1,1,1,1,1,1,1,7,7,6,2,4,4,4,4,12,9,9,2,1,1,4,5,4,4,6,7,7,1,4,1,2,1,2,9,9,2,1,2,4,1,1,4,7,7,7,1,4,1,2,1,2,9,9,2,2,1,5,1,1,8,8,8,8,8,4,1,2,1,1,9,9,1,1,1,5,4,4,4,4,6,7,1,1,2,2,1,1,9,9,1,2,1,5,4,2,1,1,6,6,1,1,1,2,1,1,9,9,1,1,1,1,5,1,1,1,6,7,7,1,1,2,1,1,9,9,2,2,2,2,4,2,2,2,6,6,6,2,2,2,2,2,9,9,1,2,1,2,1,1,2,7,6,7,6,1,1,2,1,1,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9],"props":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},{"slug":"fort","place":"字脈の砦","title":"砦の奥、もうすぐ会える","speaker":"旅の書記","speech":"三つの印で門は開いた。見張りたちは去り、奥の塔だけに黒い霧が集まっている。姫が残した目印を探そう。","clueSpeaker":"リリア姫の声","clue":"「ここです！ 壁の向こうに魔王がいます。あの霧、言葉の意味を間違えると強くなるんです。私も扉をこちらから開けます。一緒に王国へ帰りましょう。」","arena":"字脈の砦・封印の間","enemy":"魔王ヴァルゼオン","hp":21,"hit":5,"seal":"リリア姫","win":"最後の文字が正しく響くと、魔王ヴァルゼオンは霧とともに消えた。扉が開き、リリア姫が『帰りましょう』と手を差し伸べる。城下の鐘が鳴り、王国の道標と書物には本来の文字がよみがえった。","terrain":3,"art":3,"chapterType":"finale","fieldTheme":"fort","map":{"rows":["##################","#bbb..===....bbbb#","#bbb..=.====Ebbbb#","#...===...=......#","#...=..b..=.bbb..#","#...=..b..=.bbb..#","#...=..b..N......#","#...=..b..=......#","#...========..t..#","#.......=........#","#..b....S....b...#","##################"],"start":[8,10],"npc":[10,6],"exit":[12,2],"ground":[15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,11,11,11,11,11,10,10,10,11,11,11,11,11,11,11,11,15,15,11,11,11,11,11,10,11,10,10,10,10,17,11,11,11,11,15,15,11,11,11,10,10,10,11,11,11,10,11,11,11,11,11,11,15,15,11,11,11,10,11,11,11,11,11,10,11,11,11,11,11,11,15,15,11,11,11,10,11,11,11,11,11,10,11,11,11,11,11,11,15,15,11,11,11,10,11,11,11,11,11,10,11,11,11,11,11,11,15,15,11,11,11,10,11,11,11,11,11,10,11,11,11,11,11,11,15,15,11,11,11,10,10,10,10,10,10,10,10,11,11,11,11,11,15,15,11,11,11,11,11,11,11,10,11,11,11,11,11,11,11,11,15,15,11,11,11,11,11,11,11,10,11,11,11,11,11,11,11,11,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15],"props":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,15,15,0,0,0,0,0,0,0,0,0,15,15,15,15,0,0,15,15,15,0,0,0,0,0,0,0,0,0,15,15,15,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,0,0,0,0,15,15,15,0,0,0,0,0,0,0,0,0,0,15,0,0,0,0,15,15,15,0,0,0,0,0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"epilogue":"翌朝。帰還したリリア姫が北の空を見上げると、夜明けの先に、地図にはない光が一筋だけ浮かんでいた。"}];
+const chapters = episodes;
+
+const legacy = legacyStages.flatMap((stage, s) => stage.questions.map((item, i) => ({...item, id:s+"/"+i})));
+const q = (id, category, prompt, options, hint, explanation) => ({id, ...question(category,prompt,options,hint,explanation)});
+const readings = [
+  q("f1","読み","実験器具を「扱う」。どう読む？",["あつかう","うしなう","おぎなう","かばう"],"実験器具を取り扱う場面。","「扱う」は「あつかう」。物を操作したり使ったりすることです。"),
+  q("f2","読み","事前に必要なものを「備える」。どう読む？",["そなえる","そろえる","かまえる","ささえる"],"前もって用意するという意味。","「備える」は「そなえる」。前もって必要なものを用意することです。"),
+  q("f3","読み","自分の考えを「述べる」。どう読む？",["のべる","ならべる","うかべる","しらべる"],"考えを言葉にして表す場面。","「述べる」は「のべる」。意見や事情を言葉で示すことです。"),
+  q("f4","書き取り","急な予定の変更に（そなえる）。",["備える","供える","整える","据える"],"必要なことを前もって準備する。","準備する意味の「そなえる」は「備える」と書きます。"),
+  q("f5","読み","時刻表を「確かめる」。どう読む？",["たしかめる","まとめる","みとめる","あらためる"],"時刻が合っているか調べる場面。","「確かめる」は「たしかめる」。正しいかどうか確認することです。"),
+  q("f6","書き取り","廊下に作品を（ならべる）。",["並べる","述べる","選べる","連べる"],"作品を順に置く場面。","「ならべる」は「並べる」と書きます。"),
+  q("f7","読み","工事による影響を「抑える」。どう読む？",["おさえる","かかえる","こらえる","むかえる"],"影響が大きく広がらないようにすること。","「抑える」は「おさえる」。勢いや程度を小さく保つことです。"),
+  q("f8","書き取り","今日の練習を（ふりかえる）。",["振り返る","降り返る","振り替える","振り換える"],"以前のことを思い出して考え直す場面。","「振り返る」には、通り過ぎたことを思い返す意味があります。"),
+  q("f9","読み","温度が急に「上昇」した。どう読む？",["じょうしょう","じょうそう","しょうじょう","じょうじょう"],"上は「ジョウ」、昇は何と読む？","「上昇」は「じょうしょう」。高くなることを表す熟語です。"),
+  q("f10","書き取り","各班の意見を（くらべる）。",["比べる","比る","比らべる","比べ"],"「くらべない」に形を変えてみよう。","「くらべる」は「比べる」と書き、送り仮名は「べる」です。"),
+  q("f11","読み","川に「沿って」歩く。どう読む？",["そって","よって","まわって","わたって"],"川の流れと同じ方向に歩くことを表す。","「沿って」は「そって」。川や道などの線に従って進むことです。"),
+  q("f12","書き取り","学費を期限までに（おさめる）。",["納める","治める","修める","収める"],"決められたお金を支払う場面。","学費や税金を決められた先に支払うときは「納める」です。")
+];
+const skills = legacy.filter(item => item.category === "熟語の構成").concat([
+  q("s1","熟語の構成","「国立」は、どの言い換えで二字の関係が分かる？",["国が立てる","国を立てる","立っている国","国と立場"],"施設を開設する主体はだれ？","「国が立てる（国が設立する）」。上の字が主体、下の字がその動作です。"),
+  q("s2","熟語の構成","下の字が上の字の動作の対象になる熟語は？",["選曲","早朝","上下","海洋"],"「～を～する」に直してみよう。","「選曲」は「曲を選ぶ」。後ろの字が前の字の動作の対象です。"),
+  q("s3","熟語の構成","「早朝」と同じ構成はどれ？",["短歌","伸縮","森林","選曲"],"「早い朝」と同じように考えよう。","「短歌」は「短い歌」。どちらも上の字が下の字を詳しくしています。"),
+  q("s4","熟語の構成","「未定」と同じく、上の字が否定を加える熟語は？",["無人","読書","寒暖","道路"],"「まだ決まっていない」のように言い換えよう。","「無人」は「人がいない」。上の字「無」が否定の意味を加えます。")
+]);
+const magicEasy = legacy.filter(item => ["部首","音訓","成り立ち"].includes(item.category));
+const magicStrong = [
+  q("m1","同音異義語","古い校舎の（ほぞん）を求める声が上がった。",["保存","保全","補存","保管"],"建物を残しておくという意味。読みも確認しよう。","「保存（ほぞん）」はそのまま残すこと。「保全」は「ほぜん」、「保管」は「ほかん」と読みます。"),
+  q("m2","同訓異字","両者の主張を聞き、問題の解決を（はかる）。",["図る","測る","量る","計る"],"何かが実現するよう工夫する場面。","「解決を図る」は解決しようと取り組むこと。他の三字は数値などを調べる場合に使います。"),
+  q("m3","同音異義語","議論の（しゅし）が伝わるよう、発表の初めに説明した。",["趣旨","終始","種子","朱子"],"何のために議論するのか、という目的を伝える。","「趣旨」は物事のねらいや目的。「主旨」は文章などで中心になる考えを指します。"),
+  q("m4","熟語・音訓","「重箱（じゅうばこ）」と同じく、音読み→訓読みの語は？",["本棚（ほんだな）","足音（あしおと）","手本（てほん）","読書（どくしょ）"],"一字ずつ区切って読んでみよう。濁る読みもある。","「本」は音読み「ホン」、「棚」は訓読み「たな」（ここでは「だな」）。「手本」は訓読み→音読みです。"),
+  q("m5","同訓異字","事故の経緯を目撃者に（たずねる）。",["尋ねる","訪ねる","訊ねる","探ねる"],"ここでは相手に質問する場面。常用漢字表の音訓に沿った表記を選ぼう。","質問して確かめるときは「尋ねる」。人のもとに足を運ぶときは「訪ねる」です。"),
+  q("m6","同音異義語","互いの考えの違いを理解し、相手の立場を（そんちょう）する。",["尊重","村長","尊長","存重"],"相手の立場に価値を認め、大切に扱う場面。","「尊重」は、価値を認めて大切にすることです。"),
+  q("m7","語の意味","会議で提案を退ける意味の語はどれ？",["否決","可決","採決","議決"],"「否」にはどんな意味がある？", "「否決」は議案を認めないと決めること。「採決」は賛否を取る手続きを指します。"),
+  q("m8","漢字の使い分け","委員会に（はかって）から、行事の日程を決める。",["諮って","測って","量って","計って"],"決める前に、委員会に意見を求める。","意見を求めて相談する「はかる」は「諮る」です。")
+];
+const escapes = [
+  q("e1","二択","「左／右」は反対の意味をもつ？",["はい","いいえ"],"","「左」と「右」は反対の意味をもつ字です。"),
+  q("e2","二択","「泳」の部首はどっち？",["さんずい","にすい"],"","「泳」の左側は三つの点でできた「さんずい」です。"),
+  q("e3","二択","行事に参加する（きかい）を得る。",["機会","機械"],"","参加できる場や時は「機会」です。"),
+  q("e4","二択","「読書（どくしょ）」は両方とも訓読み？",["いいえ","はい"],"","「読（ドク）」「書（ショ）」はどちらも音読みです。"),
+  q("e5","二択","「あかるい」の送り仮名は？",["明るい","明い"],"","送り仮名は「るい」で、「明るい」と書きます。"),
+  q("e6","二択","「上下」は反対の意味の組み合わせ？",["はい","いいえ"],"","「上」と「下」は、反対の意味をもつ字です。"),
+  q("e7","二択","「読書」は、似た意味の字の組み合わせ？",["いいえ","はい"],"","「書を読む」となり、下の字が上の字の動作の対象です。"),
+  q("e8","二択","ストップウォッチで時間を（はかる）。",["計る","図る"],"","時間を調べる場面は「計る」と書きます。")
+];
+const spells = [
+  { id:"light", name:"字灯", difficulty:"基礎", info:"部首・成り立ち・音訓", cost:2, damage:4, pool:magicEasy },
+  { id:"storm", name:"文脈の雷", difficulty:"発展", info:"文脈・同音異義語・音訓", cost:4, damage:7, pool:magicStrong }
+];
+const attacks = {
+  fight:{id:"fight", name:"戦う", damage:2, cost:0, pool:readings},
+  skill:{id:"skill", name:"特技・熟語斬り", damage:3, cost:1, pool:skills},
+  escape:{id:"escape", name:"逃げる", damage:0, cost:0, pool:escapes}
+};
+
+const coreQuestions=[...new Map([...readings,...skills,...magicEasy,...magicStrong,...escapes].map(x=>[x.id,x])).values()];
+attacks.fight.pool = readings.concat(examBank.filter(q=>q.kind==="read"||(q.kind==="write"&&q.level===1)));
+attacks.skill.pool = skills.concat(examBank.filter(q=>q.kind==="structure"));
+spells[1].pool = magicStrong.concat(examBank.filter(q=>q.kind==="write"&&q.level===2));
+const allQuestions = new Map([...legacy,...coreQuestions,...examBank].map(item => [item.id,item]));
+const $ = id => document.getElementById(id);
+const screens = ["map","story","field","battle","result","practice","review"];
+const maxHP = 22;
+const maxMP = 8;
+const escapeSeconds = 8;
+const storageKey = "kotoba-quest-2-v1";
+let progress = {cleared:[], mistakes:[], draws:{}};
+try {
+  const previous = JSON.parse(localStorage.getItem("jimyaku-fort-v3") || localStorage.getItem("jimyaku-fort-v2") || localStorage.getItem("jimyaku-fort-v1"));
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (saved) {
+    progress.cleared = Array.isArray(saved.cleared) ? [...new Set(saved.cleared.filter(id=>chapters.some(c=>c.slug===id)))] : [];
+    if (saved.draws && typeof saved.draws === "object") progress.draws = saved.draws;
+  }
+  if (!saved && Array.isArray(previous?.cleared)) {
+    const firstEdition=["aldia","bridge","valley","fort"];
+    progress.cleared=[...new Set(previous.cleared.map(i=>firstEdition[i]).filter(id=>chapters.some(c=>c.slug===id)))];
+  }
+  const notes = saved?.mistakes ?? previous?.mistakes;
+  if (Array.isArray(notes)) progress.mistakes = [...new Set(notes.filter(id => allQuestions.has(id)))];
+} catch {}
+let page = "map";
+let returnFromReview = "map";
+let chapterIndex = 0;
+let battle = null;
+let tick = null;
+const WORLD=episodes.map(episode=>episode.map);
+const mapImages=Object.assign(new Image(),{src:"data:image/png;base64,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"});
+const playerAtlas=new Image();
+playerAtlas.src=characterAtlasData;
+let wander=null;
+const worldCanvas=$("fieldCanvas");
+const worldContext=worldCanvas.getContext("2d");
+const mapColors=["#142539","#101e35","#241c36","#161825"];
+function placeName(){return chapters[chapterIndex].place;}
+function lookAt(x,y) { return WORLD[chapterIndex].rows[y]?.[x] ?? "#"; }
+function nextTo(marker) {
+  return [[0,0],[0,-1],[0,1],[-1,0],[1,0]].some(([dx,dy])=>lookAt(wander.x+dx,wander.y+dy)===marker);
+}
+function drawWorld(){
+  if(!wander) return;
+  const m=WORLD[chapterIndex], ctx=worldContext;
+  ctx.imageSmoothingEnabled=false;
+  ctx.fillStyle=mapColors[chapters[chapterIndex].terrain] || mapColors[0];ctx.fillRect(0,0,288,192);
+  if(mapImages.complete && mapImages.naturalWidth){
+    for(const layer of [m.ground,m.props])layer.forEach((t,i)=>{
+      if(!t)return; const n=t-1;
+      ctx.drawImage(mapImages,n%12*16,Math.floor(n/12)*16,16,16,i%18*16,Math.floor(i/18)*16,16,16);
+    });
+  }
+  if(chapters[chapterIndex].fieldTheme==="mist"){
+    const fog=ctx.createLinearGradient(0,0,288,192); fog.addColorStop(0,"#aaa6d044");fog.addColorStop(.52,"#b5aaed09");fog.addColorStop(1,"#a5adcf37");
+    ctx.fillStyle=fog;ctx.fillRect(0,0,288,192);
+  }
+  const [cx,cy]=m.npc,[ex,ey]=m.exit;
+  ctx.fillStyle=wander.clue?"#fdd981":"#aca192";
+  ctx.fillRect(ex*16+2,ey*16+13,12,2);
+  if(["village","bridge"].includes(chapters[chapterIndex].fieldTheme)){
+    drawChip(ctx,17,85,cx,cy,"#ffce75");
+  }else{
+    ctx.fillStyle="#442d44";ctx.fillRect(cx*16+4,cy*16+5,8,8);
+    ctx.fillStyle="#f2d58a";ctx.fillRect(cx*16+5,cy*16+6,6,5);
+    ctx.fillStyle="#886747";ctx.fillRect(cx*16+6,cy*16+7,4,1);ctx.fillRect(cx*16+6,cy*16+9,3,1);
+  }
+  ctx.fillStyle="#f7d684";if(!wander.clue)ctx.fillRect(cx*16+7,cy*16+1,2,2);
+  drawChip(ctx,0,170,wander.x,wander.y,"#ace6ee");
+}
+function drawChip(ctx,sx,sy,x,y,fallback){
+  if(playerAtlas.complete&&playerAtlas.naturalWidth)ctx.drawImage(playerAtlas,sx,sy,16,16,x*16,y*16,16,16);
+  else {ctx.fillStyle=fallback;ctx.fillRect(x*16+5,y*16+4,6,10);}
+}
+mapImages.onload=drawWorld;playerAtlas.onload=drawWorld;
+function explore(fresh=false){
+  const m=WORLD[chapterIndex];
+  if(fresh||!wander||wander.index!==chapterIndex)wander={index:chapterIndex,x:m.start[0],y:m.start[1],clue:false};
+  $("fieldKicker").textContent="第"+(chapterIndex+1)+"章 ／ アルディア王国";
+  $("fieldTitle").textContent=placeName();
+  $("fieldMessage").textContent=wander.clue?"手がかりを見つけた。門の近くまで進もう。": "光る手がかりに近づいて、「調べる」を押そう。";
+  show("field","fieldTitle");
+  paintField();
+}
+function paintField(){
+  drawWorld();
+  $("fieldAction").textContent=nextTo("E") && !nextTo("N")?"先へ進む":"調べる";
+  $("fieldObjective").textContent=wander.clue?"次の目的：地図の右側にある門へ":"次の目的：光る手がかりを探す";
+}
+function walk(dx,dy){
+  if(page!=="field"||!wander)return;
+  const x=wander.x+dx,y=wander.y+dy;
+  const what=lookAt(x,y);
+  if("#tb~".includes(what))return;
+  if(what==="E"){
+    inspectField();return;
+  }
+  if(what==="N"){inspectField();return;}
+  wander.x=x;wander.y=y;paintField();
+}
+function inspectField(){
+  if(page!=="field"||!wander)return;
+  if(nextTo("N")){
+    const chapter=chapters[chapterIndex];wander.clue=true;
+    $("fieldMessage").textContent=chapter.clueSpeaker+"　"+chapter.clue;
+    paintField();
+    return;
+  }
+  if(nextTo("E")){
+    if(!wander.clue){$("fieldMessage").textContent="門はまだ開かない。先に光る手がかりを探そう。";return;}
+    begin(chapterIndex);return;
+  }
+  $("fieldMessage").textContent=wander.clue?"門のすぐそばで「先へ進む」を押そう。":"光る手がかりのすぐそばで「調べる」を押そう。";
+}
+for(const el of document.querySelectorAll("[data-walk]")){
+  el.onclick=()=>walk(...el.dataset.walk.split(",").map(Number));
+}
+$("fieldAction").onclick=inspectField;
+document.addEventListener("keydown",event=>{
+  if(page!=="field"||event.ctrlKey||event.altKey||event.metaKey)return;
+  const dxdy={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[event.key];
+  if(dxdy){event.preventDefault();walk(...dxdy);}
+  else if((event.key===" "||event.key==="Enter")&&event.target.tagName!=="BUTTON"&&!event.repeat){event.preventDefault();inspectField();}
+});
+
+
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify(progress)); } catch {}
+}
+function show(screen, focusID) {
+  page = screen;
+  screens.forEach(id => { $(id).hidden = id !== screen; });
+  $("mapButton").hidden = screen === "map";
+  $("practiceButton").hidden = screen === "practice" || screen === "battle";
+  $("reviewButton").hidden = screen === "review";
+  if (focusID) {
+    $(focusID).focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+}
+function button(label, handler) {
+  const element = document.createElement("button");
+  element.className = "btn";
+  element.textContent = label;
+  element.addEventListener("click", handler);
+  return element;
+}
+function unlocked(index) {
+  return index === 0 || progress.cleared.includes(chapters[index-1].slug);
+}
+function map(focus = true) {
+  stopClock();
+  const index = chapters.findIndex((_, i) => unlocked(i) && !progress.cleared.includes(chapters[i].slug));
+  $("mapProgress").textContent = progress.cleared.length + " / " + chapters.length + " 章 攻略";
+  $("start").textContent = battle?.active ? "戦闘に戻る" : index === -1 ? "第１章をもう一度" : index ? "冒険を続ける" : "冒険を始める";
+  $("start").onclick = () => battle?.active ? show("battle","questionTitle") : story(index < 0 ? 0 : index);
+  $("route").replaceChildren();
+  chapters.forEach((chapter,i) => {
+    const resume = battle?.active && battle.index === i;
+    const card = button("", () => resume ? show("battle","questionTitle") : story(i));
+    card.classList.add("route-card"); if (i===index) card.setAttribute("aria-current","step");
+    card.disabled = !unlocked(i);
+    const state = resume ? "戦闘中" : progress.cleared.includes(chapter.slug) ? "攻略済み" : unlocked(i) ? "探索できる" : "前の章を攻略すると解放";
+    for (const [tag,value] of [["b","第"+(i+1)+"章"],["strong",chapter.place],["span",state]]) {
+      card.append(Object.assign(document.createElement(tag),{textContent:value}));
+    }
+    $("route").append(card);
+  });
+  show("map",focus ? "title" : null);
+}
+function story(index) {
+  if (!unlocked(index)) return;
+  stopClock();
+  chapterIndex = index;
+  const chapter = chapters[index];
+  if (battle?.active && battle.index !== index) battle.active=false;
+  $("storyPlace").textContent = "第" + (index+1) + "章　" + chapter.place;
+  $("storyTitle").textContent = chapter.title;
+  $("speaker").textContent = chapter.speaker;
+  $("storyText").textContent = "「" + chapter.speech + "」";
+  show("story","storyTitle");
+}
+function shuffle(items) {
+  const copy = [...items];
+  for (let i=copy.length-1; i>0; i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+function getQuestion(command) {
+  // 一部の戦闘だけで問題バンクをすべて消費させない。連続出題の偏りも避ける。
+  let seen = Array.isArray(progress.draws[command.id]) ? progress.draws[command.id] : [];
+  let remaining = command.pool.filter(item => !seen.includes(item.id));
+  if (!remaining.length) {
+    remaining = command.pool.filter(item => item.id !== seen.at(-1));
+    if (!remaining.length) remaining = command.pool;
+    seen = [];
+  }
+  const selected = remaining[Math.floor(Math.random()*remaining.length)];
+  progress.draws[command.id] = [...seen,selected.id];
+  save();
+  return selected;
+}
+function begin(index) {
+  const chapter = chapters[index];
+  battle = {index,hp:maxHP,mp:maxMP,foeHP:chapter.hp,active:true,phase:"command",outcome:null};
+  $("battlePlace").textContent=chapter.arena;
+  $("foeName").textContent=chapter.enemy;
+  $("arena").style.background=(terrains[chapter.terrain] || terrains[0]).fallback;
+  drawTerrain($("terrain"),index);
+  const target = $("enemy");
+  target.replaceChildren();
+  const sprite = generatedMonsters[chapter.art];
+  if (sprite) target.append(Object.assign(document.createElement("img"), {className:"sprite",src:sprite,alt:""}));
+  else target.textContent = ["狐","鎖","霧","砦"][index] || "影";
+  paintStats();
+  show("battle");
+  commandMenu(chapter.enemy + "が現れた！");
+}
+function paintStats() {
+  $("hp").textContent="HP " + battle.hp + " / " + maxHP;
+  $("mp").textContent="MP " + battle.mp + " / " + maxMP;
+  $("foeHp").max=chapters[battle.index].hp;
+  $("foeHp").value=battle.foeHP;
+}
+function log(text) { $("log").textContent=text; }
+function resetTurn() {
+  stopClock();
+  $("choices").replaceChildren();
+  $("spellList").replaceChildren();
+  $("spellList").hidden=true;
+  for (const id of ["hint","back","next"]) $(id).hidden=true;
+  $("hint").disabled=false;
+}
+function commandState(active, selected) {
+  for (const id of ["fight","skill","magic","escape"]) {
+    $(id).disabled=!active;
+    $(id).setAttribute("aria-pressed",id===selected ? "true" : "false");
+  }
+  if (active) {
+    $("skill").disabled=battle.mp<attacks.skill.cost;
+    $("magic").disabled=battle.mp<spells[0].cost;
+  }
+}
+function commandMenu(text="使うコマンドを選ぼう。") {
+  resetTurn();
+  battle.phase="command";
+  commandState(true);
+  log(text);
+  $("questionTitle").textContent="次の行動は？";
+  $("questionTitle").focus({preventScroll:true});
+}
+function spellMenu() {
+  if (battle.phase!=="command") return;
+  resetTurn();
+  battle.phase="spell";
+  commandState(false,"magic");
+  $("questionTitle").textContent="どの呪文を唱える？";
+  log("難しい問題ほど消費MPと威力が大きい。");
+  $("spellList").hidden=false;
+  for (const spell of spells) {
+    const card = button("",() => ask(spell));
+    card.disabled=battle.mp<spell.cost;
+    card.append(
+      Object.assign(document.createElement("strong"), {textContent:spell.name+"　"+spell.difficulty}),
+      Object.assign(document.createElement("small"), {textContent:spell.info+" ｜ MP "+spell.cost+" ｜ 威力 "+spell.damage})
+    );
+    $("spellList").append(card);
+  }
+  $("back").hidden=false;
+  $("questionTitle").focus({preventScroll:true});
+}
+function escapeReady() {
+  if (battle.phase!=="command") return;
+  resetTurn();
+  battle.phase="ready";
+  commandState(false,"escape");
+  $("questionTitle").textContent="逃走判定に挑む";
+  log("二択に正解すると逃走判定。表示から速く答えるほど成功しやすい。制限は８秒。");
+  $("next").textContent="計測を始める";
+  $("next").hidden=false;
+  $("back").hidden=false;
+  $("next").focus({preventScroll:true});
+}
+function ask(command) {
+  if (battle.mp<command.cost) return;
+  const expected=command.id==="escape" ? "ready" : spells.includes(command) ? "spell" : "command";
+  if (battle.phase!==expected) return;
+  resetTurn();
+  battle.command=command;
+  battle.item=getQuestion(command);
+  battle.phase="question";
+  const escaping=command.id==="escape";
+  commandState(false,expected==="spell" ? "magic" : command.id);
+  log(command.name+" ｜ "+battle.item.category+(escaping ? "・速さで逃走判定" : "・四択"));
+  $("questionTitle").textContent=battle.item.prompt;
+  shuffle(battle.item.options).forEach((option,i) => {
+    const choice=button("",() => answer(option,choice));
+    choice.className="choice";
+    choice.dataset.answer=option;
+    const number=Object.assign(document.createElement("span"),{className:"number",textContent:i+1});
+    number.setAttribute("aria-hidden","true");
+    choice.append(number,Object.assign(document.createElement("span"),{textContent:option}));
+    $("choices").append(choice);
+  });
+  $("hint").hidden=escaping;
+  $("questionTitle").focus({preventScroll:true});
+  if (escaping) {
+    $("clock").hidden=false;
+    battle.started=performance.now();
+    updateClock();
+    tick=setInterval(updateClock,50);
+  }
+}
+function stopClock() {
+  if (tick!==null) clearInterval(tick);
+  tick=null;
+  $("clock").hidden=true;
+}
+function updateClock() {
+  if (battle.phase!=="question") return stopClock();
+  const left=Math.max(0,escapeSeconds-(performance.now()-battle.started)/1000);
+  $("clockBar").value=left;
+  $("clockText").textContent="残り "+left.toFixed(1)+" 秒";
+  if (!left) answer(null,null);
+}
+function escapeChance(seconds) {
+  if (seconds <= 2) return 1;
+  if (seconds <= 4) return .85;
+  if (seconds <= 6) return .65;
+  return .40;
+}
+function animate(id,effect) {
+  const element=$(id);
+  element.classList.remove(effect);
+  void element.offsetWidth;
+  element.classList.add(effect);
+}
+function answer(option,choice) {
+  if (battle.phase!=="question") return;
+  battle.phase="resolved";
+  const {item,command}=battle;
+  const chapter=chapters[battle.index];
+  const escaping=command.id==="escape";
+  const elapsed=escaping ? (performance.now()-battle.started)/1000 : 0;
+  const timedOut=escaping && (option===null || elapsed>=escapeSeconds);
+  const right=!timedOut && option===item.options[0];
+  stopClock();
+  battle.mp-=command.cost;
+  if (!right && !progress.mistakes.includes(item.id)) {
+    progress.mistakes.push(item.id);
+    save();
+  }
+  const answerText=right ? "正解。" : timedOut ? "時間切れ。正解は「"+item.options[0]+"」。" : "正解は「"+item.options[0]+"」。";
+  let effectText="";
+  if (escaping) {
+    if (right) {
+      const chance=escapeChance(elapsed);
+      if (Math.random()<chance) battle.outcome="escape";
+      effectText=elapsed.toFixed(1)+"秒・逃走成功率"+Math.round(chance*100)+"％。"+(battle.outcome ? "逃げ切った！" : "進路をふさがれた！");
+    } else {
+      effectText="逃走に失敗した。";
+    }
+  } else if (right) {
+    battle.foeHP=Math.max(0,battle.foeHP-command.damage);
+    effectText=chapter.enemy+"に "+command.damage+" ダメージ！";
+    animate("enemy",command.cost>=2?"cast":"strike");
+    if (!battle.foeHP) battle.outcome="win";
+  }
+  if (!battle.outcome && (!right || escaping)) {
+    battle.hp=Math.max(0,battle.hp-chapter.hit);
+    effectText += (effectText ? " " : "")+"反撃で "+chapter.hit+" ダメージ。";
+    if (!battle.hp) battle.outcome="lose";
+    animate("arena","danger");
+  }
+  for (const card of $("choices").children) {
+    card.disabled=true;
+    if (card.dataset.answer===item.options[0]) card.classList.add("right");
+  }
+  if (choice && !right) choice.classList.add("wrong");
+  paintStats();
+  log(effectText+" "+answerText+" "+item.explanation);
+  $("hint").hidden=true;
+  $("next").textContent=battle.outcome ? "結果を見る" : "次のターン";
+  $("next").hidden=false;
+  $("next").focus({preventScroll:true});
+}
+function result() {
+  const {index,outcome}=battle;
+  battle.active=false;
+  const chapter=chapters[index];
+  const won=outcome==="win";
+  if (won && !progress.cleared.includes(chapter.slug)) {
+    progress.cleared.push(chapter.slug);
+    save();
+  }
+  $("resultPlace").textContent="第"+(index+1)+"章　"+chapter.place;
+  $("resultTitle").textContent=won ? chapter.chapterType==="finale" ? (chapter.victoryTitle || "リリア姫を救出した！") : chapter.seal+"を取り戻した！" : outcome==="escape" ? "無事に離脱した" : "旅の書記は力尽きた";
+  $("resultText").textContent=won ? [chapter.win,chapter.epilogue].filter(Boolean).join("　") : "地図から戻るか、HPとMPを回復してこの戦闘に再挑戦できます。";
+  $("exitTicket").hidden=!(won && chapter.chapterType==="finale");
+  $("retry").hidden=won;
+  $("retry").onclick=() => begin(index);
+  $("advance").textContent=won && index+1<chapters.length ? "次の章へ" : "地図へ戻る";
+  $("advance").onclick=won && index+1<chapters.length ? () => story(index+1) : () => map();
+  show("result","resultTitle");
+}
+function openReview() {
+  returnFromReview=page;
+  $("reviewRows").replaceChildren();
+  $("reviewText").textContent=progress.mistakes.length ? "間違えた "+progress.mistakes.length+" 問を記録しています。" : "間違えた問題がここに記録されます。";
+  for (const id of progress.mistakes) {
+    const item=allQuestions.get(id);
+    const row=Object.assign(document.createElement("details"),{className:"review-row"});
+    row.append(
+      Object.assign(document.createElement("summary"),{textContent:item.prompt}),
+      Object.assign(document.createElement("p"),{textContent:"答え　"+item.options[0]}),
+      Object.assign(document.createElement("p"),{textContent:item.explanation})
+    );
+    $("reviewRows").append(row);
+  }
+  show("review","reviewTitle");
+}
+function navigationLock(enabled) {
+  $("mapButton").disabled=enabled;
+  $("reviewButton").disabled=enabled;
+  $("practiceButton").disabled=enabled;
+}
+$("mapButton").onclick=() => map();
+$("reviewButton").onclick=openReview;
+$("reviewBack").onclick=() => show(returnFromReview, {map:"title",story:"storyTitle",field:"fieldTitle",practice:"practiceTitle",battle:"questionTitle",result:"resultTitle"}[returnFromReview]);
+$("encounter").onclick=() => explore(true);
+for (const id of ["fight","skill"]) $(id).onclick=() => ask(attacks[id]);
+$("magic").onclick=spellMenu;
+$("escape").onclick=escapeReady;
+$("back").onclick=() => commandMenu();
+$("hint").onclick=() => {
+  if (battle.phase!=="question") return;
+  log("ヒント　"+battle.item.hint);
+  $("hint").disabled=true;
+};
+$("next").onclick=() => {
+  if (battle.phase==="ready") {
+    navigationLock(true);
+    ask(attacks.escape);
+  } else if (battle.phase==="resolved") {
+    navigationLock(false);
+    if (battle.outcome) result();
+    else commandMenu();
+  }
+};
+document.addEventListener("keydown",event=>{
+  if (page!=="battle" || battle.phase!=="question" || event.repeat || event.ctrlKey || event.altKey || event.metaKey || !/^[1-4]$/.test(event.key)) return;
+  const choice=$("choices").children[Number(event.key)-1];
+  if (!choice) return;
+  event.preventDefault();
+  choice.click();
+});
+const practicePool=[
+ {id:"all",name:"総合",items:[...examBank,...coreQuestions]},
+ {id:"read",name:"漢字の読み",items:examBank.filter(q=>q.kind==="read")},
+ {id:"write",name:"漢字の書き取り",items:examBank.filter(q=>q.kind==="write")},
+ {id:"structure",name:"熟語の構成",items:[...examBank.filter(q=>q.kind==="structure"),...coreQuestions.filter(q=>q.category==="熟語の構成")]},
+ {id:"mistakes",name:"復習帳から",items:[]}
+];
+let drill=null;
+function openPractice(){
+  drill=null;
+  const wrap=$("practiceSetup");
+  wrap.querySelector("ul").replaceChildren();
+  practicePool[4].items=progress.mistakes.map(id=>allQuestions.get(id)).filter(Boolean);
+  for(const entry of practicePool){
+    const li=document.createElement("li");
+    const btn=button(entry.name+"（"+entry.items.length+"問）",()=>startDrill(entry));
+    btn.disabled=!entry.items.length;
+    li.append(btn);wrap.querySelector("ul").append(li);
+  }
+  wrap.hidden=false;$("drill").hidden=true;
+  show("practice","practiceTitle");
+}
+function startDrill(entry){
+  drill={items:shuffle(entry.items).slice(0,10),step:0,correct:0,typed:$("examTyping").checked,locked:false};
+  $("practiceSetup").hidden=true;$("drill").hidden=false;paintDrill();
+}
+function paintDrill(){
+  $("drillOptions").replaceChildren();$("drillResponse").textContent="";
+  $("drillNext").hidden=true;$("drillForm").hidden=true;
+  if(drill.step>=drill.items.length){
+    $("drillTitle").textContent="演習結果　"+drill.correct+" / "+drill.items.length+"問 正解";
+    $("drillCount").textContent="間違えた問題は復習帳で見直せます。";
+    $("drillOptions").append(button("分野を選び直す",openPractice));
+    $("drillTitle").focus();return;
+  }
+  const item=drill.items[drill.step];drill.locked=false;
+  $("drillCount").textContent=(drill.step+1)+" / "+drill.items.length+"　･　"+item.category;
+  $("drillTitle").textContent=item.prompt;$("drillTitle").focus();
+  if(drill.typed && ["read","write"].includes(item.kind)){
+    $("drillLabel").textContent=item.kind==="read"?"ひらがなで入力":"漢字・送り仮名を含めて入力";
+    $("drillInput").value="";$("drillInput").disabled=false;$("drillSubmit").disabled=false;
+    $("drillForm").hidden=false;
+    return;
+  }
+  for(const option of shuffle(item.options)){
+    const b=button(option,()=>scoreDrill(option));
+    b.className="choice";b.dataset.answer=option;$("drillOptions").append(b);
+  }
+}
+function normReading(s){return s.normalize("NFKC").trim().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));}
+function scoreDrill(value){
+  if(!drill||drill.locked||drill.step>=drill.items.length)return;
+  const item=drill.items[drill.step];const canonical=item.options[0];
+  const right=item.kind==="read"?normReading(value)===normReading(canonical):value.normalize("NFC").trim()===canonical;
+  drill.locked=true;
+  if(right)drill.correct++;
+  else if(!progress.mistakes.includes(item.id)){progress.mistakes.push(item.id);save();}
+  $("drillResponse").textContent=(right?"正解。":"正答は「"+canonical+"」。")+item.explanation;
+  $("drillInput").disabled=true;$("drillSubmit").disabled=true;
+  for(const b of $("drillOptions").children){b.disabled=true;if(b.dataset.answer===canonical)b.classList.add("right");else if(b.dataset.answer===value)b.classList.add("wrong");}
+  $("drillNext").hidden=false;$("drillNext").focus();
+}
+$("practiceButton").onclick=openPractice;
+$("practiceStart").onclick=openPractice;
+$("practiceBack").onclick=openPractice;
+$("drillNext").onclick=()=>{if(drill?.locked){drill.step++;paintDrill();}};
+$("drillForm").addEventListener("submit",event=>{event.preventDefault();if($("drillInput").value.trim())scoreDrill($("drillInput").value);});
+
+$("bankCount").textContent=(examBank.length+coreQuestions.length).toLocaleString("ja-JP");
+map(false);
+initializeAssets();
+
+</script>
+</body></html>
