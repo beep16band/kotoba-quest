@@ -693,7 +693,7 @@ body[data-game-screen="field"] main{padding-top:7px}
   <div id="drillOptions" class="answers"></div><p id="drillResponse" role="status" aria-live="polite"></p><div class="action"><button id="drillNext" class="btn primary" hidden>次へ</button><button id="practiceBack" class="btn">分野一覧</button></div></div>
 </section><section id="review" class="window dialog" hidden><h2 id="reviewTitle" tabindex="-1">復習帳</h2><p id="reviewText"></p><div id="reviewRows"></div><div class="action"><button id="reviewBack" class="btn">戻る</button></div></section>
 </main></div>
-<script src="./visual-assets.js?v=terrain3"></script><script src="./battle-assets.js"></script><script src="./bank.js"></script><script src="./combat-detail-assets.js?v=detail1"></script><script>
+<script src="./visual-assets.js?v=terrain3"></script><script src="./battle-assets.js"></script><script src="./bank.js?v=grading1"></script><script src="./combat-detail-assets.js?v=detail1"></script><script>
 "use strict";
 const question = (category, prompt, options, hint, explanation) =>
   ({ category, prompt, options, hint, explanation });
@@ -2423,7 +2423,8 @@ function normReading(s){return s.normalize("NFKC").trim().replace(/[ァ-ヶ]/g,c
 function scoreDrill(value){
   if(!drill||drill.locked||drill.step>=drill.items.length)return;
   const item=drill.items[drill.step];const canonical=item.options[0];
-  const right=item.kind==="read"?normReading(value)===normReading(canonical):value.normalize("NFC").trim()===canonical;
+  const acceptable=drill.typed && item.kind==="write" ? [canonical,...(item.accepted||[])] : [canonical];
+  const right=item.kind==="read"?normReading(value)===normReading(canonical):acceptable.includes(value.normalize("NFC").trim());
   drill.locked=true;
   if(right)drill.correct++;
   else if(!progress.mistakes.includes(item.id)){progress.mistakes.push(item.id);save();}
