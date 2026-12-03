@@ -377,6 +377,88 @@ body[data-game-screen="map"] main{padding-top:clamp(10px,3.6vh,36px)}
 .arena[data-kind="patrol"] #enemy{height:48%;bottom:26%}
 .arena[data-kind="patrol"] #enemy .patrol-sprite{max-width:min(168px,42vw);filter:drop-shadow(0 3px 0 #13162788)}
 @media(max-width:630px){.field-patrols{margin-bottom:.3rem}}
+/* The status, command list, and message share one white-on-black window system. */
+#battle{--battle-frame:#f8f8ef;--battle-night:#08090d;--battle-notch:#fffefa}
+#battle .battle-top,#battle .battle-pane{
+ position:relative;margin:0;border:2px solid var(--battle-frame);border-radius:5px;
+ padding:12px 13px;background:var(--battle-night);color:#fffef8;
+ box-shadow:0 0 0 2px #07090d,0 3px 0 #0003;
+}
+#battle .battle-top{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;
+ margin:0 0 10px;padding:7px 14px;min-height:38px;font-variant-numeric:tabular-nums;
+}
+#battle .battle-top .party-head,#battle .battle-top .stats{display:flex;align-items:center;gap:7px 14px;margin:0}
+#battle .battle-top .party-head>b{white-space:nowrap}
+#battle .battle-top .party-head img{width:24px;height:24px;object-fit:contain;image-rendering:pixelated}
+#battle .battle-top #battleGrowth{margin:0;color:#f6dfaa;font-size:.8rem}
+#battle .battle-top .stats>span{margin:0;white-space:nowrap;font-size:.87rem}
+#battle .battle-bottom{
+ display:grid;grid-template-columns:minmax(8.5rem,1fr) minmax(0,3.25fr);
+ align-items:stretch;gap:11px;margin-top:14px;
+}
+#battle .battle-pane{min-width:0;min-height:9.7rem}
+#battle .battle-pane-title{
+ position:absolute;top:-.65em;left:.8rem;margin:0;padding:0 .48rem;
+ background:var(--battle-night);color:var(--battle-notch);
+ font-size:.81rem;line-height:1.16;font-weight:750;letter-spacing:.07em;
+}
+#battle .arena{border-radius:5px;height:clamp(218px,29vw,330px)}
+#battle .battle-pane .log{
+ border:none;border-radius:0;background:none;margin:0 0 .34rem;padding:0;
+ min-height:1.35em;color:#eeeae3;line-height:1.48;overflow-wrap:anywhere;
+}
+#battle .battle-pane:has(#choices:empty):has(#spellList[hidden]) #questionTitle{margin:.22em 0 .38em}
+#battle .battle-pane #questionTitle{font-size:clamp(1rem,2.25vw,1.4rem);line-height:1.38;overflow-wrap:anywhere}
+#battle .commands-pane .command-list{display:grid;grid-template-columns:1fr;gap:1px}
+#battle .commands-pane .command-list button{
+ border:1px solid transparent;border-radius:2px;background:none;
+ position:relative;text-align:start;min-height:32px;padding:4px 8px 4px 1.35rem;white-space:nowrap;
+}
+#battle .commands-pane .command-list button::before{content:"";position:absolute;left:.43rem;top:calc(50% - 4px);border-left:6px solid #fffefa;border-top:4px solid transparent;border-bottom:4px solid transparent;opacity:0}
+#battle .commands-pane .command-list button:not(:disabled):is(:hover,:focus-visible)::before,
+#battle .commands-pane .command-list button[aria-pressed="true"]::before{opacity:1}
+#battle .commands-pane .command-list button:not(:disabled):is(:hover,:focus-visible){background:#25262b;border-color:#fffef4}
+#battle .commands-pane .command-list button[aria-pressed="true"]{background:none;border-color:#83837d}
+@media(max-width:600px){
+ #battle .arena{height:clamp(162px,48vw,251px)}
+ #battle .battle-top{padding:6px 9px;margin-bottom:8px}
+ #battle .battle-top #battleGrowth{font-size:.72rem}
+ #battle .battle-top .stats{gap:8px}
+ #battle .battle-top .stats>span{font-size:.79rem}
+ #battle .battle-bottom{grid-template-columns:minmax(0,1fr);gap:13px;margin-top:13px}
+ #battle .battle-pane{min-height:0;padding:11px 9px 9px}
+ #battle .commands-pane .command-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ #battle .commands-pane .command-list button{text-align:center;padding:4px 2px;min-height:40px;font-size:.87rem}
+ #battle .commands-pane .command-list button::before{display:none}
+ #battle .turn-window{min-height:5rem}
+}
+#battle:has(.arena[data-turn-phase="enemy-attack"]) .battle-top #hp{
+ color:#ffdad5;box-shadow:0 0 0 1px #e580766d;background:#2d181a
+}
+#battle:has(.arena[data-turn-phase="explain"]) .battle-pane .log{color:#fff0c6;font-weight:700}
+
+
+/* Native battle artwork. Keep the field cutouts small; never enlarge them here
+   unless the separate arena atlas cannot be loaded. */
+#battle .arena:is([data-kind="patrol"],[data-kind="training"]) #enemy{
+  height:49%;bottom:25%;filter:none;
+}
+#battle .arena:is([data-kind="patrol"],[data-kind="training"]) #enemy[data-flight="true"]{
+  bottom:30%;
+}
+#battle .arena:is([data-kind="patrol"],[data-kind="training"]) .foe::before{
+  width:clamp(55px,13%,131px);height:4.4%;bottom:23.1%;
+  background:radial-gradient(ellipse,#06121b84 12%,#13132166 51%,#151b2700 73%);
+}
+#battle .arena:is([data-kind="patrol"],[data-kind="training"]) .foe .detail-enemy-sprite{
+  width:100%;height:100%;max-width:min(190px,45vw);object-fit:contain;object-position:50% 100%;
+  image-rendering:pixelated;filter:drop-shadow(1px 1px 0 #10152445);
+}
+#battle .arena:is([data-kind="patrol"],[data-kind="training"]) .foe .detail-enemy-sprite[data-elite="true"]{
+  max-width:min(204px,49vw);
+}
+
 </style>
 </head>
 <body>
@@ -462,30 +544,28 @@ body[data-game-screen="map"] main{padding-top:clamp(10px,3.6vh,36px)}
   </section>
   <section id="field" class="window field" hidden>
   <div class="field-head"><div><p id="fieldKicker" class="kicker"></p><h2 id="fieldTitle" tabindex="-1"></h2></div><p id="fieldObjective" class="small"></p></div>
-  <div class="field-grid"><figure><canvas id="fieldCanvas" width="352" height="208" aria-label="探索マップ"></canvas><div id="fieldEncounter" class="field-encounter" aria-labelledby="fieldEncounterTitle" role="group" hidden>
- <p class="field-encounter-kicker">魔物がこちらに気づいた</p>
- <h3 id="fieldEncounterTitle" tabindex="-1"></h3><p id="fieldEncounterDetail"></p>
- <div class="field-encounter-actions">
-  <button id="fieldEncounterFight" type="button" class="btn primary">戦う</button>
-  <button id="fieldEncounterTrain" type="button" class="btn" hidden>訓練場へ</button><button id="fieldEncounterWait" type="button" class="btn">まだ戦わない</button>
- </div>
-</div>
-</figure>
+  <div class="field-grid"><figure><canvas id="fieldCanvas" width="352" height="208" aria-label="探索マップ"></canvas></figure>
   <aside><p id="fieldPatrols" class="field-patrols"></p><p id="fieldMessage" class="field-msg" aria-live="polite"></p>
   <div class="pad" aria-label="移動"><button class="btn up" data-walk="0,-1" aria-label="上へ">▲</button><button class="btn left" data-walk="-1,0" aria-label="左へ">◀</button><button class="btn down" data-walk="0,1" aria-label="下へ">▼</button><button class="btn right" data-walk="1,0" aria-label="右へ">▶</button></div>
   <button id="fieldAction" class="btn primary">調べる</button><button id="fieldTraining" class="btn" type="button">訓練場</button><p id="fieldGrowth"></p>
-  <p class="small field-keys">矢印キーまたは画面の矢印で移動。<br>光る手がかりや魔物のそばで「調べる」。<br>魔物は見えていても、選ぶまで戦いになりません。</p></aside></div>
+  <p class="small field-keys">矢印キーまたは画面の矢印で移動。<br>手がかりのそばで「調べる」。<br>魔物にぶつかると戦闘になります。</p></aside></div>
 </section>
   <section id="battle" hidden aria-label="戦闘">
+    <div class="battle-top" role="group" aria-label="勇者のステータス">
+      <div class="party-head"><img id="heroChip" alt="" hidden><b>勇者</b></div>
+      <p class="rpg-mini" id="battleGrowth"></p>
+      <div class="stats"><span id="hp"></span><span id="mp"></span></div>
+    </div>
     <div class="arena" id="arena"><canvas id="terrain" width="420" height="155" aria-hidden="true"></canvas><span id="battlePlace" class="arena-label"></span>
       <div class="foe"><div id="enemy" class="sprite" aria-hidden="true"></div><div class="hit-spark" id="hitSpark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span class="hit-number" id="hitNumber" aria-hidden="true" hidden></span><b id="foeName" class="foe-name"></b><meter id="foeHp" min="0" max="100" value="100" aria-label="敵の残り体力"></meter></div>
     </div>
     <div class="battle-bottom">
-      <aside class="window party"><div class="party-head"><img id="heroChip" alt="" hidden><b>勇者</b></div>
-        <p class="rpg-mini" id="battleGrowth"></p><div class="stats"><span id="hp"></span><span id="mp"></span></div>
+      <aside class="window party battle-pane commands-pane" aria-labelledby="commandFrameLabel">
+        <h3 class="battle-pane-title" id="commandFrameLabel">コマンド</h3>
         <div class="command-list" aria-label="戦闘コマンド" id="commands"><button id="fight" class="btn">戦う</button><button id="skill" class="btn">特技</button><button id="magic" class="btn">呪文</button><button id="escape" class="btn">逃げる</button></div>
       </aside>
-      <article class="window turn-window">
+      <article class="window turn-window battle-pane" aria-labelledby="battleFrameLabel">
+        <h3 class="battle-pane-title" id="battleFrameLabel">戦闘メッセージ</h3>
         <p id="log" class="log" role="status" aria-live="polite"></p>
         <h2 id="questionTitle" tabindex="-1"></h2>
         <div class="clock" id="clock" hidden><progress id="clockBar" max="8" value="8"></progress><span id="clockText"></span></div>
@@ -525,7 +605,7 @@ body[data-game-screen="map"] main{padding-top:clamp(10px,3.6vh,36px)}
   <div id="drillOptions" class="answers"></div><p id="drillResponse" role="status" aria-live="polite"></p><div class="action"><button id="drillNext" class="btn primary" hidden>次へ</button><button id="practiceBack" class="btn">分野一覧</button></div></div>
 </section><section id="review" class="window dialog" hidden><h2 id="reviewTitle" tabindex="-1">復習帳</h2><p id="reviewText"></p><div id="reviewRows"></div><div class="action"><button id="reviewBack" class="btn">戻る</button></div></section>
 </main></div>
-<script src="./visual-assets.js?v=terrain3"></script><script src="./battle-assets.js"></script><script src="./bank.js"></script><script>
+<script src="./visual-assets.js?v=terrain3"></script><script src="./battle-assets.js"></script><script src="./bank.js"></script><script src="./combat-detail-assets.js?v=detail1"></script><script>
 "use strict";
 const question = (category, prompt, options, hint, explanation) =>
   ({ category, prompt, options, hint, explanation });
@@ -827,12 +907,6 @@ function openTraining(index=chapterIndex){
  $("trainingBack").onclick=()=>{chapterIndex=index;showField(false);};
  show("training","trainingTitle");
 }
-function paintBossGate(){
- const requirement=rpgBoss(chapterIndex).lv;
- $("fieldEncounterDetail").textContent="挑戦できるレベル：Lv "+requirement+" ｜ 現在 Lv "+rpgLevel()+(rpgLevel()<requirement?"。道中の魔物や「訓練場」で経験値を集めよう。":"")+(chapterIndex>=2?" 正解しても反撃が来る。防具も見直そう。":"");
- $("fieldEncounterFight").disabled=rpgLevel()<requirement;
- $("fieldEncounterTrain").hidden=!$("fieldEncounterFight").disabled;
-}
 function awardGrowth(encounter,won,first){
  if(!won||(encounter.kind!=="training"&&!first))return null;
  const old=rpgLevel(),d=encounter.foe;
@@ -841,6 +915,13 @@ function awardGrowth(encounter,won,first){
  return "EXP ＋"+d.xp+"　G ＋"+d.g+change;
 }
 function installTrainingSprite(foe){
+ const names=["training-leaf","training-stone","training-mist","training-shadow"];
+ const families=["gel","crab","wisp","gel"];
+ const index=Math.min(3,battle.index);
+ if(typeof COMBAT_DETAIL_ART!=="undefined"&&COMBAT_DETAIL_ART[names[index]]){
+  installDetailedEnemy(names[index],families[index],null);
+  return;
+ }
  const [c,b]=foe.colors;
  const pixels='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 38" shape-rendering="crispEdges"><ellipse cx="24" cy="33" rx="15" ry="3" fill="#101022" opacity=".6"/><path fill="#18162a" d="M13 11h4V7h14v4h6v5h4v13h-6v4H13v-3H7V18h4v-5h2z"/><path fill="'+c+'" d="M17 11h14v4h6v5h2v8h-6v3H14v-3H9v-9h4v-4h4z"/><path fill="'+b+'" d="M18 12h11v3H17v4h-4v-4h5z"/><path fill="#302b42" d="M15 20h4v5h-4zm14 0h4v5h-4z"/><path fill="#fbf4e6" d="M16 20h2v2h-2zm14 0h2v2h-2z"/><path fill="#433c4f" d="M22 26h4v2h-4z"/></svg>';
  const img=document.createElement("img");img.className="battle-enemy-img rpg-training-enemy";img.alt="";img.src="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(pixels);
@@ -850,7 +931,6 @@ function bindProgression(){
  $("growthButton").onclick=openGrowth;
  $("growthBack").onclick=leaveGrowth;
  $("fieldTraining").onclick=()=>openTraining(chapterIndex);
- $("fieldEncounterTrain").onclick=()=>openTraining(chapterIndex);
  renderGrowthSummary();
 }
 
@@ -891,9 +971,6 @@ function expeditionFor(i){return EXPEDITIONS[i]||{required:0,zones:[],foes:[]};}
 function patrolCleared(id){return progress.patrols.includes(id);}
 function activePatrols(i){return expeditionFor(i).foes.filter(f=>!patrolCleared(f.id));}
 function patrolAt(i,x,y){return activePatrols(i).find(f=>f.x===x&&f.y===y);}
-function nearestPatrol(i,x=wander.x,y=wander.y){
- return activePatrols(i).find(f=>Math.abs(f.x-x)+Math.abs(f.y-y)===1);
-}
 function patrolRemaining(i){
  if(progress.cleared.includes(chapters[i].slug))return 0;
  const d=expeditionFor(i);
@@ -956,11 +1033,22 @@ function paintFieldBoss(ctx,im,x,y,t=0,alerted=false){
  ctx.drawImage(im,Math.round(x-spec.w/2),y-spec.h-lift,spec.w,spec.h);
  if(alerted)fieldAlert(ctx,x,y-spec.h-lift-5);
 }
+
+function installDetailedEnemy(id, family, fallback){
+ const host=$("enemy");
+ const image=document.createElement("img");
+ const fine=typeof COMBAT_DETAIL_ART!=="undefined"&&COMBAT_DETAIL_ART[id];
+ host.dataset.flight=String(["bee","bat","wisp"].includes(family));
+ image.className="battle-enemy-img detail-enemy-sprite";
+ image.alt="";
+ if(id==="hall-knight"||id==="seal-mage")image.dataset.elite="true";
+ if(fine&&fallback)image.addEventListener("error",()=>{image.src=fallback;},{once:true});
+ image.src=fine||fallback||"";
+ host.replaceChildren(image);
+}
+
 function installPatrolSprite(foe){
- const sprite=document.createElement("img");
- sprite.className="battle-enemy-img patrol-sprite";
- sprite.alt="";sprite.src=patrolSource(foe);
- $("enemy").replaceChildren(sprite);
+ installDetailedEnemy(foe.id,foe.sprite,patrolSource(foe));
 }
 
 const WORLD=episodes.map(episode=>episode.map);
@@ -1136,7 +1224,7 @@ function showField(fresh){
  held.clear();padValue=null;queuedStep=null;
  $("fieldKicker").textContent="第"+(chapterIndex+1)+"章　／　"+(m.region||"アルディア王国");
  $("fieldTitle").textContent=placeName();
- $("fieldMessage").textContent=wander.clue?"道中の魔物に勝って力をつけ、ボスへ向かおう。":"道中の魔物に注意し、光る手がかりを探そう。魔物と戦うかどうかは自分で選べる。";
+ $("fieldMessage").textContent=wander.clue?"道中の魔物に勝って力をつけ、ボスへ向かおう。":"道中の魔物に注意し、光る手がかりを探そう。魔物にぶつかると戦闘になる。";
  show("field","fieldTitle");paintField();drawWorld(performance.now());startFrame();
 }
 function explore(fresh=false){showField(fresh);}
@@ -1156,8 +1244,6 @@ function animateField(t){
 }
 function paintField(){
  const index=chapterIndex,m=fieldMap(index),data=expeditionFor(index),left=patrolRemaining(index);
- const nearby=nearestPatrol(index);
- $("fieldAction").textContent=(!nextTo("N")&&(nearby||nextTo("E")))?"魔物に声をかける":"調べる";
  const nearest=wander.clue&&left>0?closestUnbeaten(index):null;
  const [x,y]=nearest?[nearest.x,nearest.y]:m[wander.clue?"exit":"npc"];
  const dx=x-wander.x,dy=y-wander.y,dist=Math.abs(dx)+Math.abs(dy);
@@ -1176,9 +1262,10 @@ function walk(dx,dy){
  wander.face=face;
  const x=wander.x+dx,y=wander.y+dy,what=lookAt(x,y);
  const foe=patrolAt(chapterIndex,x,y);
- if(foe){openFieldEncounter(foe);return;}
+ if(foe){touchFieldEnemy(foe);return;}
  if("#tb~".includes(what)){drawWorld(now);return;}
- if(what==="E"||what==="N"){inspectField();return;}
+ if(what==="E"){touchFieldEnemy();return;}
+ if(what==="N"){inspectField();return;}
  wander.fromX=wander.x;wander.fromY=wander.y;wander.x=x;wander.y=y;
  wander.at=now;wander.duration=smooth?122:1;wander.step++;
  paintField();drawWorld(smooth?now:now+1);
@@ -1186,68 +1273,45 @@ function walk(dx,dy){
 function inspectField(){
  if(page!=="field"||!wander||fieldEncounter)return;
  if(nextTo("N")){
-  if(!wander.clue || !nextTo("E")){
-   wander.clue=true;
-   const ch=chapters[chapterIndex];$("fieldMessage").textContent=ch.clueSpeaker+"　"+ch.clue;
-   paintField();return;
-  }
+  wander.clue=true;
+  const ch=chapters[chapterIndex];
+  $("fieldMessage").textContent=ch.clueSpeaker+"　"+ch.clue;
+  paintField();return;
  }
- const foe=nearestPatrol(chapterIndex);
- if(foe){openFieldEncounter(foe);return;}
- if(nextTo("E")){
-  if(!wander.clue){$("fieldMessage").textContent="今は近づかず、先に光る手がかりを探そう。";return;}
-  openFieldEncounter();return;
- }
- $("fieldMessage").textContent=wander.clue?"魔物のすぐそばで「魔物に声をかける」を押そう。":"手がかりのすぐそばで「調べる」を押そう。";
+ $("fieldMessage").textContent=wander.clue?"魔物にぶつかると戦闘になる。道中で力をつけ、ボスへ向かおう。":"光る手がかりのすぐそばで「調べる」を押そう。";
 }
 function resetFieldInput(){
  held.clear();padValue=null;queuedStep=null;
 }
 function clearFieldEncounter(){
  if(encounterDelay!==null && typeof clearTimeout==="function")clearTimeout(encounterDelay);
- encounterDelay=null;fieldEncounter=null;
- $("fieldEncounter").hidden=true;
- $("fieldEncounterFight").disabled=false;$("fieldEncounterWait").disabled=false;
+ encounterDelay=null;
+ fieldEncounter=null;
  $("field").classList.remove("field-fading");
  resetFieldInput();
 }
-function openFieldEncounter(foe=null){
+function touchFieldEnemy(foe=null){
  if(fieldEncounter||page!=="field"||!wander)return;
- if(foe ? patrolCleared(foe.id)||Math.abs(foe.x-wander.x)+Math.abs(foe.y-wander.y)!==1 : !wander.clue||!nextTo("E"))return;
- resetFieldInput();
- fieldEncounter={index:chapterIndex,foe,confirmed:false};
- $("fieldEncounterTitle").textContent=foe?.name||chapters[chapterIndex].enemy;
  if(foe){
-  $("fieldEncounterDetail").textContent=(foe.elite?"強敵。正解しても反撃が来る。 ":"")+"勝利で EXP "+foe.xp+"、"+foe.g+" G";
-  $("fieldEncounterFight").disabled=false;
-  $("fieldEncounterTrain").hidden=true;
+  if(patrolCleared(foe.id)||Math.abs(foe.x-wander.x)+Math.abs(foe.y-wander.y)!==1)return;
  }else{
-  paintBossGate();
-  const left=patrolRemaining(chapterIndex);
-  if(left){
-   $("fieldEncounterDetail").textContent+=" 道中の魔物をあと "+left+" 体倒すと挑める。";
-   $("fieldEncounterFight").disabled=true;
-   $("fieldEncounterTrain").hidden=true;
+  if(!nextTo("E"))return;
+  const left=patrolRemaining(chapterIndex),need=rpgBoss(chapterIndex).lv;
+  if(!wander.clue||left||rpgLevel()<need){
+   $("fieldMessage").textContent=!wander.clue?"先に光る手がかりを調べよう。":left?"ボスに挑むには、道中の魔物をあと "+left+" 体倒す必要がある。":"ボスに挑むには Lv "+need+" が必要だ。道中や訓練場でレベルを上げよう。";
+   resetFieldInput();
+   return;
   }
  }
- $("fieldEncounter").hidden=false;
- $("fieldEncounterTitle").focus({preventScroll:true});
+ resetFieldInput();
+ const trigger={index:chapterIndex,foe};
+ fieldEncounter=trigger;
+ $("fieldMessage").textContent=(foe?.name||chapters[chapterIndex].enemy)+"にぶつかった！";
  drawWorld(performance.now());
-}
-function waitFieldEncounter(){
- if(!fieldEncounter||fieldEncounter.confirmed)return;
- clearFieldEncounter();
- $("fieldMessage").textContent="戦わずに様子を見た。準備ができたら、もう一度声をかけよう。";
- $("fieldAction").focus({preventScroll:true});
- drawWorld(performance.now());
-}
-function confirmFieldEncounter(){
- if(!fieldEncounter||fieldEncounter.confirmed||page!=="field"||(!fieldEncounter.foe&&(rpgLevel()<rpgBoss(chapterIndex).lv||patrolRemaining(chapterIndex))))return;
- const trigger=fieldEncounter;trigger.confirmed=true;
- $("fieldEncounterFight").disabled=true;$("fieldEncounterWait").disabled=true;
  const launch=()=>{
-  if(fieldEncounter!==trigger ||page!=="field"||chapterIndex!==trigger.index){if(fieldEncounter===trigger)clearFieldEncounter();return;}
-  clearFieldEncounter();begin(trigger.index,false,trigger.foe);
+  if(fieldEncounter!==trigger ||page!=="field"||chapterIndex!==trigger.index)return;
+  clearFieldEncounter();
+  begin(trigger.index,false,trigger.foe);
  };
  if(!reduced&&typeof setTimeout==="function"){
   $("field").classList.add("field-fading");
@@ -1277,8 +1341,6 @@ function showFieldResult(index,won,foe=null){
  drawFieldResult();
  show("result","resultTitle");
 }
-$("fieldEncounterFight").onclick=confirmFieldEncounter;
-$("fieldEncounterWait").onclick=waitFieldEncounter;
 for(const el of document.querySelectorAll("[data-walk]")){
  const dir=el.dataset.walk.split(",").map(Number);
  el.onclick=()=>{if(!padValue)walk(...dir);};
@@ -1290,12 +1352,9 @@ for(const el of document.querySelectorAll("[data-walk]")){
 $("fieldAction").onclick=inspectField;
 document.addEventListener("keydown",ev=>{
  if(page!=="field"||ev.ctrlKey||ev.altKey||ev.metaKey)return;
- if(fieldEncounter){
-  if(ev.key==="Escape"&&!ev.repeat){ev.preventDefault();waitFieldEncounter();}
-  return;
- }
+ if(fieldEncounter)return;
  const dir=keyDirection[ev.key];
- if(dir){ev.preventDefault();if(!held.has(ev.key)){held.set(ev.key,dir);walk(...dir);}else if(reduced)walk(...dir);}
+ if(dir){ev.preventDefault();if(!held.has(ev.key)){if(ev.repeat)return;held.set(ev.key,dir);walk(...dir);}else if(reduced)walk(...dir);}
  else if((ev.key===" "||ev.key==="Enter")&&ev.target.tagName!=="BUTTON"&&!ev.repeat){ev.preventDefault();inspectField();}
 });
 document.addEventListener("keyup",ev=>{held.delete(ev.key);});
@@ -1427,6 +1486,8 @@ function save() {
   try { localStorage.setItem(storageKey, JSON.stringify(progress)); } catch {}
 }
 function show(screen, focusID) {
+  if (page==="battle" && screen!=="battle") suspendCombatNavigation();
+  if(page==="field"&&screen!=="field"&&fieldEncounter)clearFieldEncounter();
   page = screen;
   if(document.body)document.body.dataset.gameScreen=screen;
   if(screen!=="map")setChapterPicker(false,false);
@@ -1436,6 +1497,7 @@ function show(screen, focusID) {
   $("reviewButton").hidden = ["review","growth","training"].includes(screen);
   $("growthButton").hidden = ["growth","battle","opening"].includes(screen);
   renderGrowthSummary();
+  if(screen==="battle")restoreCombatNavigation();
   if (focusID) {
     $(focusID).focus({preventScroll:true});
     window.scrollTo(0,0);
@@ -1521,6 +1583,8 @@ function begin(index, isTraining=false, patrol=null) {
   }
 
   const foe=patrol||(isTraining?rpgTraining(index):{...b,name:chapter.enemy});
+  clearCombatFlow();
+  navigationLock(false);
   battle={index,kind:patrol?"patrol":isTraining?"training":"boss",foe,stats,hp:stats.hp,mp:stats.mp,foeHP:foe.hp,active:true,phase:"command",outcome:null};
   $("battlePlace").textContent=patrol?chapter.place+"・道中":isTraining?chapter.place+"・訓練場":chapter.arena;
   $("foeName").textContent=foe.name;
@@ -1672,64 +1736,148 @@ function animate(id,effect) {
   void element.offsetWidth;
   element.classList.add(effect);
 }
-function answer(option,choice) {
-  if (battle.phase!=="question") return;
-  battle.phase="resolved";
-  const {item,command,foe,stats}=battle;
-  const escaping=command.id==="escape";
-  const elapsed=escaping ? (performance.now()-battle.started)/1000 : 0;
-  const timedOut=escaping && (option===null || elapsed>=escapeSeconds);
-  const right=!timedOut && option===item.options[0];
-  stopClock();
-  battle.mp-=command.cost;
-  if (!right && !progress.mistakes.includes(item.id)) {
-    progress.mistakes.push(item.id);
-    save();
-  }
-  const answerText=right ? "正解。" : timedOut ? "時間切れ。正解は「"+item.options[0]+"」。" : "正解は「"+item.options[0]+"」。";
-  let effectText="";
-  if (escaping) {
-    if (right) {
-      const chance=escapeChance(elapsed);
-      if (Math.random()<chance) battle.outcome="escape";
-      effectText=elapsed.toFixed(1)+"秒・逃走成功率"+Math.round(chance*100)+"％。"+(battle.outcome ? "逃げ切った！" : "進路をふさがれた！");
-    } else {
-      effectText="逃走に失敗した。";
-    }
-  } else if (right) {
-    const impact=command.damage+(spells.includes(command)?stats.magic:stats.attack);
-    battle.foeHP=Math.max(0,battle.foeHP-impact);
-    effectText=foe.name+"に "+impact+" ダメージ！";
-    playEnemyImpact(command, impact);
-    if (!battle.foeHP) battle.outcome="win";
-  }
-  const advancedBoss=(battle.kind==="boss" && battle.index>=2)||(battle.kind==="patrol"&&foe.clash);
-  if(!battle.outcome && (!right || escaping || advancedBoss)){
-    const graze=advancedBoss&&right&&!escaping;
-    const recoil=graze?Math.max(0,Math.ceil(foe.hit*.55)-stats.defense):Math.max(1,foe.hit-stats.defense);
-    if(recoil>0){
-      battle.hp=Math.max(0,battle.hp-recoil);
-      effectText+=(effectText?" ":"")+"反撃で "+recoil+" ダメージ。";
-      if(!battle.hp)battle.outcome="lose";
-      animate("arena","danger");
-    }else effectText+=" よろいで反撃をしのいだ。";
-  }
-  for (const card of $("choices").children) {
-    card.disabled=true;
-    if (card.dataset.answer===item.options[0]) card.classList.add("right");
-  }
-  if (choice && !right) choice.classList.add("wrong");
+// Automatic combat timeline: answer review, hero attack, counter, and next turn.
+let combatStep = null;
+let combatTimer = null;
+function clearCombatTimer() {
+  if (combatTimer !== null && typeof clearTimeout === "function") clearTimeout(combatTimer);
+  combatTimer = null;
+}
+function clearCombatFlow() {
+  clearCombatTimer();
+  combatStep = null;
+  delete $("arena").dataset.turnPhase;
+}
+function pauseCombatFlow() {
+  if (!combatStep || combatTimer === null) return;
+  combatStep.remaining=Math.max(0,combatStep.end-performance.now());
+  clearCombatTimer();
+}
+function resumeCombatFlow() {
+  if (!combatStep || combatTimer!==null || page!=="battle") return;
+  const step=combatStep;
+  if (step.owner!==battle || !step.owner.active) {clearCombatFlow();return;}
+  const run=()=>{
+    combatTimer=null;
+    if (combatStep!==step || page!=="battle" || step.owner!==battle || !step.owner.active) return;
+    combatStep=null;
+    step.next();
+  };
+  if (typeof setTimeout==="function") {
+    step.end=performance.now()+step.remaining;
+    combatTimer=setTimeout(run,step.remaining);
+  } else run();
+}
+function queueCombatStep(owner,delay,next) {
+  clearCombatTimer();
+  combatStep={owner,remaining:delay,end:0,next};
+  resumeCombatFlow();
+}
+function setCombatPhase(phase,title,message) {
+  $("arena").dataset.turnPhase=phase;
+  $("questionTitle").textContent=title;
+  log(message);
+}
+function endCombatTurn() {
+  clearCombatFlow();
+  navigationLock(false);
+  if(battle.outcome)result();
+  else commandMenu();
+}
+function counterCombat(owner,gentle) {
+  if(owner.outcome){endCombatTurn();return;}
+  const {foe,stats}=owner;
+  const advanced=(owner.kind==="boss"&&owner.index>=2)||(owner.kind==="patrol"&&foe.clash);
+  const recoil=gentle
+    ? Math.max(0,Math.ceil(foe.hit*(advanced?.55:.35))-stats.defense)
+    : Math.max(1,foe.hit-stats.defense);
+  clearEnemyImpact();
+  $("choices").replaceChildren();
+  owner.hp=Math.max(0,owner.hp-recoil);
+  if (!owner.hp) owner.outcome="lose";
+  setCombatPhase("enemy-attack",foe.name+"の反撃！",
+    recoil ? "勇者は "+recoil+" ダメージを受けた。" : "防具で反撃をしのいだ。");
+  if(recoil)animate("arena","danger");
   paintStats();
-  log(effectText+" "+answerText+" "+item.explanation);
+  queueCombatStep(owner,670,endCombatTurn);
+}
+function suspendCombatNavigation() {
+  pauseCombatFlow();
+  if (battle?.phase==="question"&&battle.command?.id==="escape") {
+    battle.escapePausedAt=performance.now();
+    stopClock();
+  }
+  navigationLock(false);
+}
+function restoreCombatNavigation() {
+  if (battle?.phase==="resolving") {
+    navigationLock(true);
+    resumeCombatFlow();
+  } else if(battle?.phase==="question" && battle.command?.id==="escape" && !tick && Number.isFinite(battle.escapePausedAt)){
+    battle.started+=Math.max(0,performance.now()-battle.escapePausedAt);
+    delete battle.escapePausedAt;
+    navigationLock(true);
+    $("clock").hidden=false;
+    updateClock();
+    if(battle.phase==="question")tick=setInterval(updateClock,50);
+  }
+}
+function answer(option,choice) {
+  if (page!=="battle" || battle.phase!=="question") return;
+  const owner=battle;
+  owner.phase="resolving";
+  const {item,command,foe,stats}=owner;
+  const escaping=command.id==="escape";
+  const elapsed=escaping?(performance.now()-owner.started)/1000:0;
+  const timedOut=escaping&&(option===null||elapsed>=escapeSeconds);
+  const right=!timedOut&&option===item.options[0];
+  stopClock();
   $("hint").hidden=true;
-  $("next").textContent=battle.outcome ? "結果を見る" : "次のターン";
-  $("next").hidden=false;
-  $("next").focus({preventScroll:true});
+  $("back").hidden=true;
+  $("next").hidden=true;
+  navigationLock(true);
+  owner.mp-=command.cost;
+  for (const card of $("choices").children) card.disabled=true;
+  $("questionTitle").focus({preventScroll:true});
+  if(!right){
+    if(!progress.mistakes.includes(item.id)){
+      progress.mistakes.push(item.id);
+      save();
+    }
+    for(const card of $("choices").children){
+      if(card.dataset.answer===item.options[0])card.classList.add("right");
+    }
+    if(choice)choice.classList.add("wrong");
+    const feedback=(timedOut?"時間切れ。":"")+"正解は「"+item.options[0]+"」。"+(item.explanation?" "+item.explanation:"");
+    setCombatPhase("explain",escaping?"逃走に失敗した":"攻撃は届かなかった",feedback);
+    paintStats();
+    const chars=Array.from(feedback).length;
+    queueCombatStep(owner,Math.min(4400,Math.max(2100,850+chars*52)),()=>counterCombat(owner,false));
+    return;
+  }
+  $("choices").replaceChildren();
+  if(escaping){
+    const chance=escapeChance(elapsed);
+    if(Math.random()<chance)owner.outcome="escape";
+    setCombatPhase("escape",owner.outcome?"逃げ切った！":"進路をふさがれた！",
+      elapsed.toFixed(1)+"秒・逃走成功率 "+Math.round(chance*100)+"％。");
+    paintStats();
+    queueCombatStep(owner,655,()=>owner.outcome?endCombatTurn():counterCombat(owner,false));
+    return;
+  }
+  const impact=command.damage+(spells.includes(command)?stats.magic:stats.attack);
+  owner.foeHP=Math.max(0,owner.foeHP-impact);
+  if(!owner.foeHP)owner.outcome="win";
+  setCombatPhase("hero-attack",spells.includes(command)?"勇者が呪文をとなえた！":"勇者の攻撃！",foe.name+"に "+impact+" ダメージ！");
+  playEnemyImpact(command,impact);
+  paintStats();
+  queueCombatStep(owner,owner.outcome?710:650,()=>owner.outcome?endCombatTurn():counterCombat(owner,true));
 }
 function result() {
   if(!battle?.active)return;
   const {index,outcome,kind,foe}=battle;
   if(kind==="patrol"){
+    battle.active=false;
     const won=outcome==="win",fresh=!patrolCleared(foe.id);
     const bonus=awardGrowth(battle,won,fresh);
     if(won&&fresh){progress.patrols.push(foe.id);save();}
@@ -1800,13 +1948,9 @@ $("hint").onclick=() => {
   $("hint").disabled=true;
 };
 $("next").onclick=() => {
-  if (battle.phase==="ready") {
+  if (page==="battle" && battle?.phase==="ready") {
     navigationLock(true);
     ask(attacks.escape);
-  } else if (battle.phase==="resolved") {
-    navigationLock(false);
-    if (battle.outcome) result();
-    else commandMenu();
   }
 };
 document.addEventListener("keydown",event=>{
