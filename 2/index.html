@@ -437,6 +437,8 @@ body[data-game-screen="map"] main{padding-top:clamp(10px,3.6vh,36px)}
  color:#ffdad5;box-shadow:0 0 0 1px #e580766d;background:#2d181a
 }
 #battle:has(.arena[data-turn-phase="explain"]) .battle-pane .log{color:#fff0c6;font-weight:700}
+/* Programmatically focused text has no inner border; real controls keep their focus ring. */
+#battle .battle-pane #questionTitle:focus{outline:none}
 
 
 /* Native battle artwork. Keep the field cutouts small; never enlarge them here
@@ -1648,7 +1650,7 @@ function commandMenu(text="使うコマンドを選ぼう。") {
   commandState(true);
   log(text);
   $("questionTitle").textContent="次の行動は？";
-  $("questionTitle").focus({preventScroll:true});
+  $("fight").focus({preventScroll:true});
 }
 function spellMenu() {
   if (battle.phase!=="command") return;
