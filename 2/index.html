@@ -467,6 +467,83 @@ body[data-game-screen="map"] main{padding-top:clamp(10px,3.6vh,36px)}
  overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;outline:none
 }
 #field #fieldMessage{box-sizing:border-box;margin:0;min-height:3.15rem;padding:.65rem .72rem;white-space:pre-line}
+
+/* Field-only full-width play area; the HUD below it deliberately stays minimal. */
+body[data-game-screen="field"] .shell{width:100%;max-width:1660px;padding-inline:clamp(7px,1.45vw,23px);padding-bottom:12px}
+body[data-game-screen="field"] .bar{min-height:46px;gap:7px}
+body[data-game-screen="field"] main{padding-top:7px}
+#field.field{--field-max:100%;width:100%;max-width:none;padding:clamp(4px,.75vw,12px);margin:0 auto}
+#field .field-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;justify-items:center}
+#field .field-grid figure,#field .field-grid aside{width:var(--field-max);margin:0 auto;box-sizing:border-box}
+#field .field-grid figure{position:relative;min-width:0}
+#field #fieldCanvas{display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto;image-rendering:pixelated;object-fit:contain}
+#field .field-grid aside{
+  display:grid;grid-template-columns:minmax(138px,1fr) minmax(0,1fr);grid-auto-rows:auto;gap:6px 12px;
+  align-items:center;align-content:start;min-width:0
+}
+#field #fieldMessage{grid-column:1/-1;grid-row:1;min-height:0;padding:4px 9px;font-size:clamp(.81rem,1.5vw,.91rem);line-height:1.35}
+#field #fieldMessage:empty{display:none}
+#field .field-grid aside .pad{
+  grid-area:2 / 1 / span 2 / 2;justify-self:start;align-self:center;float:none;margin:0;
+  grid-template-columns:repeat(3,minmax(42px,48px));grid-template-rows:repeat(2,minmax(35px,41px));gap:4px
+}
+#field .field-action-controls{
+  grid-area:2 / 2;display:flex;flex-wrap:wrap;justify-self:end;justify-content:flex-end;align-items:center;align-content:center;
+  gap:5px;min-width:0;max-width:100%;margin:0
+}
+#field .field-action-controls .btn{position:static;min-height:40px;padding:5px 8px}
+#field .field-action-controls #fieldAction,#field .field-action-controls #fieldSword{
+  grid-area:auto;width:auto;justify-self:auto;
+}
+#field .field-grid aside>#fieldAction{grid-area:2 / 2;justify-self:end}
+#field .field-grid aside>#fieldTraining{grid-area:3 / 2;justify-self:end;width:auto}
+#field .field-action-controls #fieldActionHearts{min-width:0}
+@media(min-width:621px){
+ #field.field{--field-max:min(100%,max(680px,calc(179.31svh - 295.86px)))}
+}
+@media(min-width:1001px){
+ #field.field{--field-max:min(100%,max(780px,calc(176.47svh - 292.94px)))}
+ #field .field-grid aside{grid-template-columns:minmax(155px,auto) minmax(0,1fr) minmax(175px,auto);gap:5px 13px}
+ #field .field-grid aside .pad{grid-area:1 / 1 / span 2 / 2}
+ #field #fieldMessage{grid-area:1 / 2 / span 2 / 3}
+ #field .field-action-controls,#field .field-grid aside>#fieldAction{grid-area:1 / 3}
+ #field .field-grid aside>#fieldTraining{grid-area:2 / 3}
+}
+@media(max-width:520px){
+ #field .field-grid aside{grid-template-columns:minmax(122px,1fr) minmax(0,1fr);gap:4px 8px}
+ #field .field-grid aside .pad{
+   grid-template-columns:repeat(3,minmax(38px,44px));grid-template-rows:repeat(2,43px);gap:3px;
+ }
+ #field .field-action-controls .btn{min-height:44px;padding-inline:6px;font-size:.84rem}
+ #field .field-action-controls #fieldActionHearts{font-size:.78rem}
+ #field .field-grid aside>#fieldAction,#field .field-grid aside>#fieldTraining{min-height:44px}
+}
+@media(max-width:370px){
+ #field .field-action-controls{gap:4px}
+ #field .field-action-controls .btn{padding-inline:5px}
+}
+
+#field .field-action-controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:flex-end}
+#field #fieldSword{
+ min-height:48px;min-width:112px;color:#211a18;background:#f0ca75;
+ border-color:#fff0c4;font-weight:850;letter-spacing:.035em;touch-action:none;
+ user-select:none;-webkit-touch-callout:none
+}
+#field #fieldSword:hover{background:#ffe1a1}
+#field #fieldSword[data-sword-state="charging"]{background:#b9834c;color:#fff6dc}
+#field #fieldSword[data-sword-state="ready"]{background:#fff0b0;color:#3d2607;border-color:#fff9dd;box-shadow:0 0 12px #ffc95d70}
+#field #fieldSword[data-sword-state="swing"]{background:#ca964a}
+#field #fieldActionHearts{
+ display:inline-flex;min-height:36px;min-width:98px;align-items:center;justify-content:center;
+ margin:0;padding:4px 8px;color:#ff9290;background:#111827;border:1px solid #83839a;border-radius:6px;
+ white-space:nowrap;font:850 1.18rem/1 system-ui;letter-spacing:.125em
+}
+@media(max-width:520px){
+ #field .field-action-controls{gap:5px}
+ #field #fieldSword{min-width:80px;min-height:44px;padding:5px 7px}
+ #field #fieldActionHearts{min-width:81px;min-height:28px;font-size:1rem}
+}
+
 </style>
 </head>
 <body>
@@ -552,10 +629,14 @@ body[data-game-screen="map"] main{padding-top:clamp(10px,3.6vh,36px)}
   </section>
   <section id="field" class="window field" aria-labelledby="fieldTitle" hidden>
   <h2 id="fieldTitle" class="field-a11y-title" tabindex="-1"></h2>
-  <div class="field-grid"><figure><canvas id="fieldCanvas" width="352" height="208" aria-label="探索マップ"></canvas></figure>
+  <div class="field-grid"><figure><canvas id="fieldCanvas" width="480" height="272" aria-label="探索マップ"></canvas></figure>
   <aside><p id="fieldMessage" class="field-msg" aria-live="polite"></p>
   <div class="pad" aria-label="移動"><button class="btn up" data-walk="0,-1" aria-label="上へ">▲</button><button class="btn left" data-walk="-1,0" aria-label="左へ">◀</button><button class="btn down" data-walk="0,1" aria-label="下へ">▼</button><button class="btn right" data-walk="1,0" aria-label="右へ">▶</button></div>
-  <button id="fieldAction" class="btn primary">調べる</button><button id="fieldTraining" class="btn" type="button">訓練場</button></aside></div>
+  <div class="field-action-controls">
+   <span id="fieldActionHearts" role="meter" aria-valuemin="0" aria-valuemax="4" aria-valuenow="4" aria-label="探索ライフ"></span>
+   <button id="fieldSword" class="btn" type="button" aria-keyshortcuts="Z">剣を振る</button>
+   <button id="fieldAction" class="btn primary">調べる</button><button id="fieldTraining" class="btn" type="button">訓練場</button>
+  </div></aside></div>
 </section>
   <section id="battle" hidden aria-label="戦闘">
     <div class="battle-top" role="group" aria-label="勇者のステータス">
@@ -948,7 +1029,10 @@ const escapeSeconds = 8;
 const storageKey = "kotoba-quest-2-v1";
 let progress = {cleared:[], mistakes:[], draws:{},openingSeen:false};
 progress.growth=rpgLoad(null);
+const FIELD_ACTION_ART={"seed":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAeCAYAAADU8sWcAAACqElEQVR42r1XMW/aQBT+DjFUICUbECElGHmoLJEhamBxhlDRiSFDB6SO/QOdonaKuqRrh/wIhgwVYkrVdoAlidShUVAGC1AlBGQLElYn3ME5c3e+O+MG9S2Yu3vf97733t3ZBGuwfMHyxLHRsEei/JLrIMs2LABAZY/g8ufjVBNeVDDkX0gpGbXKnhqmdXyrzEJs5axK0V49zwbPF3dTLXEs8nzB8rINS0t6cTcNxoL0r7vmOlJKPG32IpsuGdVQMgCRlFU5bfZWxiMqctvwn7sDfu6sVQ1IW8e3Id9SLQcAuPk6CcZYLJZcm/YHMwcbS5DuwFfLKqVkolFCirPpTOLX/MFcgpdMX6241aL8ZKojyTedSQikVMvh5rGuKtUyHG3DyY7IdVu+YHnKmrN10lmpluMaahULmg5LkVwNzt6+8NqJjbWqrS9mobFP31yMhj1CxHTbRrhZ6osZ2KDE/7p1rHX6Ltd4RKw5TQ8N4F0xDQBwnDHaiY0QICWrL2YwzS0AwOf+nFvX6bvSjieypvjwMgUAMM0tOM4Y55dz/Oh+BAAc2id4XUlzPuL8+zdmELCOPKGrF3WOa44z5nwPiqmgpGyZkyrVoh3aJ1rCqPmVLhaaIjHqp9pBMYVO34Vt+NttNOyR0CHDXiS2AeynszhHPxbRfjqL6/k06G6VEd1pZBty5e1ff/gttvsMqgzKzvRYLxNiKeq7Ke0aGrCOWEpO01/OEHQHHgBXcq+7XEZYlf6vG5wXFE8WhFR5OUO4qzA85gUBsMThNcuxK/CXSuQ+L2cIThs7HKiqruyao+p2yK+cIaGbk4gpP23scARfvv/2I7/3pDeVSMzaUXWbw7m699THa75geSIQJZXVjFUiC0AMWMQgqmajzqt8cz3le00K9D/ebP4CqadltDwYx/MAAAAASUVORK5CYII=","w":31,"h":30},"shell":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAaCAYAAABPY4eKAAACkklEQVR42qVWS2sTURT+pswi0CKBUhcZ0gTFQqeIk0XsZFGMuKk7H1DEYv9BwYU/QzCSbXcSKIUk4MaVNKWLpGbhbDKCi5IocWEpiKQwu3GR3Mt9z6QeCFwyZ+Z7nHPvPRauEU7RjU3Px8PQSvMd+zqAi8srAIDCrQ1depyGhJUWVAQs+Z4y/2svoOuw3zE6YSUBLy6vSID5XBatdgfPnlYBAD9//QEALGUymEQRR2J0PsDV5YWSgJ0E/OTlLv0vn8sqc5cyGW59fNJDeUa05HuESCwSsNMA53NZFFZvTJX8+CupZsFFQpMoYkvEEbBVwG65ipLvSaBJqgHg+KSHhw987jkpRaLtbrnKqRVBW+0OypseV2cA8LybePf+IwfMElCpt1WdrerkVnvaueVNT1JtAibRPwtoH4yHIQBgQVTN2k1UkxrPAzyJIkyiCLfvrE4bkHmXiFxQsVQBE5vTAgPAvbtrODg44oCVNXeKbkxUi3VWAQNAEPyWPpgGeNZXsS02GgvUPwu0rNnOVnWzCMyefCSo7brjUretTMCmI1eynTRAo16jD9buV42qWYuVnT17VwUc9jsYD0OLKm/Ua8g6Bfr7/qXDkRFVJxEzKaa2O0U3JoAAsO5XAICSYAmQ7WMKoloHPDof8Lav+xXsv3kFAKi//UAJAEC3OeIsTmpCEzAA7oZTXiwbWxUMTrvUgUa9ht3919IJl2Qtq1J5nztFN648f6FN6DYP6TacJ1TA4r1uj4eh1W0exmzNv/W62g8ZRicpth49puvTz5/0k4xuKCTjk3QEG0ikUa0dowiR7Z09ifHV5UUqgmKeaoyyksYo0TpRgVN04+2dPcle3dw29wBpsm6evLnndpXN/5PHxj9stnL42a4idwAAAABJRU5ErkJggg==","w":31,"h":26},"spore":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAfCAYAAADwbH0HAAACdUlEQVR42rWXzWsTQRjGn425lOoWa4OGSgiMhRjYnA0YBPEU0EMOnjx4DTmp6B9haW+hVw9evOQg6EkE2UJ68ORCDNSFElpiTCW0ftGDjgf7rju7M7M7SftCILvz8Xvej/lYC4a2XCxzVdveTs9KO0/WFNhkdWn75ngXKIKnFWCZAkusIO3X9wfC84b/WivASoI6dgXXc5cFYHklF+vb2x7HROjglg7aZPUAKIPJjAQkwa3TgEZTIINnVeEtsYIUeOn2H7xd/yq8K6/kAuiNe+cAAO+efwvam6yODYCH4RlVTlVeRqEqT8koao5dEZailaaQdBOnMVm+BY+jUArtzYcXjGEU8rDXTVYPvM6Ei0m2Hqc1ynHfH0jnzOp2I1VO02wgJVaQAh27AhTBzywXy/zo9xwK83bQuD85wNLiAvr+APuTA+G3tLiQCKU5ZDb4eYgvR6N/xRUurJO2T79+BP8/f5/AO/yAvZ2elQ029eMNPiiqs+cBAFfm5lNDNse7wliCkRE0tnNRxTl2JSaATCYk7FUURsDoqWXpTqSwAJUQHUh3TieeTtPkNc+qGPpd7eUg1Xl8d30VAHDNuajtu+WNhGe33VEKyJxE5a4+eSZ9X2s1kGdV5Fk1Fr0MAKy5Hld5m2dVuO2OFvT46X2lqFqrYXYDIWh4Al2oZWEmG/rd5PPYRHUSlPJrdMs8VhgUFgHI6y1vhDu3ruLlm4+xsUkVnaq43HYnlmMyGZT6EvTF9ns+0/U27HlYSK3VSMznmuvxRzXHbDnRJDKvh343BpVZFJq6uCjfQEMonP/vT/ETRuW1Ccwox6p9e1rgzPag84rPMv4vjSlmvC6S/5YAAAAASUVORK5CYII=","w":30,"h":31},"blade":{"src":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAcCAYAAACZOmSXAAAC/klEQVR42r1WQUjbUBj+UiMFoTAKdocKZhKqKzIosqL1YHGnCXoZOsZgA2GCJ0+bXoQWL/a2HoaHQWHuZEUGehCESQuuh25O5qRqCZhC66bZukAcm8yZHdx7S9JG0tX63/LyXr7v/77//X8Ai+HmvCouOFiroAGORwqgBApihqkpuJvzqtNDPs0Kj5QowO9oQpqDWi0B5jzg9LN79Hk1uQMAWEwr/wgo+aoUMD348sl9nce9PW0lBKqV32aW9WJa0a2tJnfQ29MGABjwOxDgeLr3f4vxXNkDHI8BvwNmCpAgSlSqgq0cKMkkJQqYiG+UKLCUKFIVzM5WlDk55Hc06TaEujj0rayBVP1Solj2Q2pDPQhhqwrorhoBDnVxdO2jICPS0o7x+AYlMN7ciBtT3dicfAMAiOQkPH18868yDkzErV1D3YYPIyMqASSxIMlIK3kAQLermYJrI5KTAAD9QWdF/us871tZ0wFrI8Dx6A86KVgkJyFbPNUBE9krLjg351WNfmuzJlVPQADglfJV5/dEfAOzy3OwuzyWio+1wnB6yGeo7tJmkxKBt+8XAADPX0whGktgK/kabpj7z2or/U7jFZqx8R4TQG2kRAGzy3P0efvgBABw/SqLseEgogC2kjAlwBLggphh0NKuaoFJ7z6bZmcNh3S+lCigY3AU0VgCADA2HNSRsEKAMfPcODSM/tldHrT33EJR2IWTby0hQBTYPjhBNJbA+vwMLIFbmVZuzquWI2AkcR4BmxY4reQtj8mCmGGOD7NYn5+Bk29FUdil74gVWgsAoGNwVKegzShzJcOB7F+fn8F+IW9KoJwltNqr/SMpiBnGDaj7mjWtDdrs7S4PLb66i/oZVGQp3FBvC8mf9/DjtB7syS9s5o7Q6TubE1++n6LTx2Hvmw2fMu+gyFKYxQUGUVCrQjRmLjuDGgUprGu+XmoDIfDo4SSOD7OoqxW4IkthRZbCv38ehYw2EOlrlnk5FewuD+39D27fvRzwciSOD7OXC24k8Qe+7Lf0Wc2+hAAAAABJRU5ErkJggg==","w":31,"h":28}};
+const FIELD_ACTION_PLACEMENTS=[[["seed",14,36],["seed",19,33],["seed",9,21],["shell",28,12]],[["shell",10,37],["seed",6,29],["shell",11,15],["shell",34,15]],[["spore",29,43],["shell",25,37],["spore",9,29],["spore",26,10]],[["blade",24,41],["shell",15,39],["blade",30,31],["spore",22,22],["blade",24,11]]];
 progress.patrols=[];
+progress.fieldDefeated=[];
 try {
   const previous = JSON.parse(localStorage.getItem("jimyaku-fort-v3") || localStorage.getItem("jimyaku-fort-v2") || localStorage.getItem("jimyaku-fort-v1"));
   const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -964,6 +1048,8 @@ try {
   progress.growth=rpgLoad(saved?.growth);
   const allPatrolIds=new Set(EXPEDITIONS.flatMap(d=>d.foes.map(f=>f.id)));
   progress.patrols=[...new Set(Array.isArray(saved?.patrols)?saved.patrols.filter(id=>allPatrolIds.has(id)):[])];
+  const actionIds=new Set(FIELD_ACTION_PLACEMENTS.flatMap((m,i)=>m.map((_,j)=>(i+1)+":act:"+(j+1))));
+  progress.fieldDefeated=[...new Set(Array.isArray(saved?.fieldDefeated)?saved.fieldDefeated.filter(id=>actionIds.has(id)):[])];
   const notes = saved?.mistakes ?? previous?.mistakes;
   if (Array.isArray(notes)) progress.mistakes = [...new Set(notes.filter(id => allQuestions.has(id)))];
 } catch {}
@@ -1094,14 +1180,14 @@ function renderTiles(ctx,m,layer,ox,oy,W,H,t=0){
   ctx.drawImage(deluxe.tile,n%20*16,Math.floor(n/20)*16,16,16,x*16-ox,y*16-oy,16,16);
  }
 }
-function paintHero(ctx,feetX,feetY,face="up",frame=0,moving=false,scale=1){
+function paintHero(ctx,feetX,feetY,face="up",frame=0,moving=false,scale=1,showSword=true){
  if(!filled(deluxe.hero))return;
  const side=face==="right"||face==="left";
  const row=side?(moving?1:2):face==="up"?(moving?4:5):(moving?7:8);
  ctx.save();ctx.translate(feetX,feetY);if(face==="left")ctx.scale(-1,1);
  ctx.fillStyle="#071b2b57";ctx.beginPath();ctx.ellipse(0,-1,7*scale,2.5*scale,0,0,Math.PI*2);ctx.fill();
  ctx.drawImage(deluxe.hero,frame*32,row*32,32,32,-16*scale,-27*scale,32*scale,32*scale);
- if(filled(deluxe.sword))ctx.drawImage(deluxe.sword,frame*48,row*48,48,48,-24*scale,-35*scale,48*scale,48*scale);
+ if(showSword&&filled(deluxe.sword))ctx.drawImage(deluxe.sword,frame*48,row*48,48,48,-24*scale,-35*scale,48*scale,48*scale);
  ctx.restore();
 }
 function paintActor(ctx,im,x,y,w,h,scale=1){
@@ -1159,6 +1245,291 @@ function mapMood(ctx,m,ox,oy,W,H,t,mode){
   }
  }
 }
+// Action monsters are separate from the quiz encounters and never call begin().
+const ACTION_TYPES={
+ seed:{name:"葉トゲ丸",hp:2,speed:1.8,pursuit:3.8,windup:420,lunge:3.5,flight:false},
+ shell:{name:"石殻ダンゴ",hp:3,speed:1.42,pursuit:3.5,windup:520,lunge:5,flight:false},
+ spore:{name:"霧胞子",hp:2,speed:1.9,pursuit:4.4,windup:505,lunge:3.7,flight:true},
+ blade:{name:"呪いの剣",hp:3,speed:2.35,pursuit:4.6,windup:385,lunge:5.2,flight:true}
+};
+const ACTION_CHARGE=535,ACTION_MAX_HEARTS=4;
+const actionFacing={right:[1,0],down:[0,1],left:[-1,0],up:[0,-1]};
+const actionImages=new Map();
+let actionField=null, actionHeld=null, actionFx=null, actionCooldown=0;
+function fieldActionTitle(){
+ return "剣（Z）：短押しで正面、長押ししてから離すと回転斬り";
+}
+function actionMonsters(){
+ return actionField?.mobs||[];
+}
+function initFieldAction(fresh){
+ if(fresh||actionField?.index!==chapterIndex||!actionField){
+  const placements=FIELD_ACTION_PLACEMENTS[chapterIndex]||[];
+  actionField={index:chapterIndex,heart:ACTION_MAX_HEARTS,invUntil:performance.now()+1000,heroHitUntil:0,last:null,mobs:[],bursts:[],messageUntil:0};
+  placements.forEach(([type,x,y],i)=>{
+   const id=(chapterIndex+1)+":act:"+(i+1),spec=ACTION_TYPES[type];
+   if(!progress.fieldDefeated.includes(id))
+    actionField.mobs.push({id,type,spec,x,y,homeX:x,homeY:y,hp:spec.hp,phase:"roam",due:0,hitUntil:0,dx:0,dy:0,serial:i});
+  });
+ }
+ actionField.last=null;
+ cancelFieldSword();
+ actionFx=null;actionCooldown=0;
+ paintActionStatus(performance.now());
+}
+function actionHeroPos(t){
+ const dt=wander.duration>0?Math.min(1,Math.max(0,(t-wander.at)/wander.duration)):1;
+ return [wander.fromX+(wander.x-wander.fromX)*dt,wander.fromY+(wander.y-wander.fromY)*dt];
+}
+function fieldActionNote(s,t){
+ if(s){
+  $("fieldMessage").textContent=s;
+  actionField.messageUntil=t+2000;
+ }
+}
+function paintActionStatus(t){
+ if(!actionField)return;
+ const heart=actionField.heart,el=$("fieldActionHearts");
+ if(el.dataset.hearts!==String(heart)){
+  el.dataset.hearts=String(heart);
+  el.setAttribute("aria-valuenow",String(heart));
+  el.textContent="♥".repeat(heart)+"♡".repeat(ACTION_MAX_HEARTS-heart);
+  el.setAttribute("aria-label","探索ライフ "+heart+" / "+ACTION_MAX_HEARTS);
+ }
+ const tag=actionHeld?(t-actionHeld.t>=ACTION_CHARGE?"ready":"charging"):(actionFx&&t<actionFx.until?"swing":"idle");
+ const btn=$("fieldSword");
+ if(btn.dataset.swordState!==tag){
+  btn.dataset.swordState=tag;
+  btn.textContent=tag==="ready"?"回転斬り！":tag==="charging"?"長押し中…":"剣を振る";
+ }
+ if(actionField.messageUntil&&t>=actionField.messageUntil){
+  actionField.messageUntil=0;
+  if($("fieldMessage").textContent===actionField.lastNote){
+   $("fieldMessage").textContent=wander.clue?"ボスへ向かおう。":"光る手がかりを探そう。";
+  }
+ }
+}
+function noteFieldAction(s,t){actionField.lastNote=s;fieldActionNote(s,t);}
+function beginFieldSword(source,t=performance.now()){
+ if(page!=="field"||!wander||!actionField||fieldEncounter||actionHeld||t<actionCooldown)return false;
+ actionHeld={source,t};paintActionStatus(t);return true;
+}
+function cancelFieldSword(){
+ actionHeld=null;
+ const btn=$("fieldSword");
+ if(btn){btn.dataset.swordState="idle";btn.textContent="剣を振る";}
+}
+function releaseFieldSword(source,t=performance.now()){
+ if(actionHeld?.source!==source)return false;
+ const spin=t-actionHeld.t>=ACTION_CHARGE;
+ actionHeld=null;
+ if(page!=="field"||!wander||fieldEncounter){paintActionStatus(t);return false;}
+ return swingFieldSword(spin,t);
+}
+function actionTerrainOpen(x,y){
+ const tx=Math.round(x),ty=Math.round(y);
+ const c=lookAt(tx,ty);
+ return (c==="."||c==="S")&&!patrolAt(chapterIndex,tx,ty);
+}
+function actionClearLine(x,y,x2,y2){
+ const steps=Math.max(1,Math.ceil(Math.hypot(x2-x,y2-y)*8));
+ let prevX=Math.round(x),prevY=Math.round(y);
+ for(let i=1;i<=steps;i++){
+  const tx=Math.round(x+(x2-x)*i/steps),ty=Math.round(y+(y2-y)*i/steps);
+  if(tx!==prevX&&ty!==prevY&&(!actionTerrainOpen(tx,prevY)||!actionTerrainOpen(prevX,ty)))return false;
+  if((tx!==prevX||ty!==prevY)&&!actionTerrainOpen(tx,ty))return false;
+  prevX=tx;prevY=ty;
+ }
+ return true;
+}
+function swingFieldSword(spin,t=performance.now()){
+ if(page!=="field"||!wander||!actionField||fieldEncounter||t<actionCooldown)return false;
+ const [x,y]=actionHeroPos(t),[vx,vy]=actionFacing[wander.face]||actionFacing.up;
+ const duration=spin?455:245;
+ actionFx={x,y,face:wander.face,spin,start:t,until:t+duration};
+ actionCooldown=t+duration+(spin?95:45);
+ for(const m of actionMonsters()){
+  if(m.hp<=0)continue;
+  const dx=m.x-x,dy=m.y-y,dist=Math.hypot(dx,dy);
+  const front=dist<.22||dx*vx+dy*vy>=dist*.44;
+  if(dist>(spin?1.7:1.38)||(!spin&&!front)||!actionClearLine(x,y,m.x,m.y))continue;
+  m.hp=Math.max(0,m.hp-(spin?2:1));m.hitUntil=t+260;m.phase="stagger";m.due=t+350;
+  const ux=dist>.15?dx/dist:vx,uy=dist>.15?dy/dist:vy;
+  moveActionMonster(m,ux*.37,uy*.37);
+  actionField.bursts.push({x:m.x,y:m.y,dead:!m.hp,t,until:t+(m.hp?220:420)});
+  if(!m.hp&&!progress.fieldDefeated.includes(m.id)){
+   progress.fieldDefeated.push(m.id);save();
+   if(progress.fieldDefeated.length%3===0&&actionField.heart<ACTION_MAX_HEARTS){
+    actionField.heart++;noteFieldAction(m.spec.name+"を倒した。ライフが1回復。",t);
+   }
+  }
+ }
+ paintActionStatus(t);drawWorld(t);
+ return true;
+}
+function moveActionMonster(m,dx,dy){
+ if(!dx&&!dy)return false;
+ const leash=4.9;
+ const ok=(x,y)=>Math.hypot(x-m.homeX,y-m.homeY)<leash&&actionTerrainOpen(x,y);
+ if(dx&&dy&&ok(m.x+dx,m.y+dy)&&ok(m.x+dx,m.y)&&ok(m.x,m.y+dy)){m.x+=dx;m.y+=dy;return true;}
+ const steps=Math.abs(dx)>=Math.abs(dy)?[[dx,0],[0,dy]]:[[0,dy],[dx,0]];
+ for(const [sx,sy] of steps)if((sx||sy)&&ok(m.x+sx,m.y+sy)){m.x+=sx;m.y+=sy;return true;}
+ return false;
+}
+function hurtFieldHero(m,t){
+ if(t<actionField.invUntil)return;
+ actionField.heart--;actionField.invUntil=t+1150;actionField.heroHitUntil=t+250;
+ cancelFieldSword();
+ if(actionField.heart>0){
+  noteFieldAction(m.spec.name+"の攻撃！",t);
+ }else{
+  const [x,y]=fieldMap(chapterIndex).start;
+  Object.assign(wander,{x,y,fromX:x,fromY:y,face:"up",at:t,duration:1});
+  resetFieldInput();
+  actionField.heart=ACTION_MAX_HEARTS;actionField.invUntil=t+2200;
+  actionField.bursts=[];
+  for(const e of actionMonsters()){e.x=e.homeX;e.y=e.homeY;e.phase="rest";e.due=t+1350;}
+  noteFieldAction("出発地点に戻った。ライフは回復した。",t);
+ }
+ paintActionStatus(t);
+}
+function tickFieldAction(t){
+ if(page!=="field"||!actionField||!wander||fieldEncounter)return;
+ const last=actionField.last;
+ actionField.last=t;
+ const dt=last===null?0:Math.min(.042,Math.max(0,(t-last)/1000));
+ const [hx,hy]=actionHeroPos(t);
+ actionField.bursts=actionField.bursts.filter(e=>e.until>t);
+ for(const m of actionMonsters()){
+  if(m.hp<=0)continue;
+  if(m.phase==="lunge"){
+   if(t>=m.due){m.phase="rest";m.due=t+760;continue;}
+   moveActionMonster(m,m.dx*m.spec.lunge*dt,m.dy*m.spec.lunge*dt);
+   if(Math.hypot(hx-m.x,hy-m.y)<.83&&actionClearLine(m.x,m.y,hx,hy)){
+    m.phase="rest";m.due=t+800;hurtFieldHero(m,t);
+    if(t<actionField.invUntil-1400)break;
+   }
+   continue;
+  }
+  if(m.phase==="windup"){
+   if(t>=m.due){m.phase="lunge";m.due=t+255;}
+   continue;
+  }
+  if(m.phase==="rest"||m.phase==="stagger"){
+   if(t<m.due)continue;
+   m.phase="roam";
+  }
+  const dx=hx-m.x,dy=hy-m.y,d=Math.hypot(dx,dy);
+  if(d<1.57&&actionClearLine(m.x,m.y,hx,hy)){
+   m.phase="windup";m.due=t+m.spec.windup;
+   m.dx=d>.08?dx/d:0;m.dy=d>.08?dy/d:1;
+   continue;
+  }
+  let tx,ty,speed;
+  if(d<m.spec.pursuit&&Math.hypot(hx-m.homeX,hy-m.homeY)<5.1){
+   tx=hx;ty=hy;speed=m.spec.speed;
+  }else{
+   const theta=t/(1150+m.serial*145)+m.serial*2.2;
+   tx=m.homeX+Math.cos(theta)*.66;ty=m.homeY+Math.sin(theta)*.48;speed=.58;
+  }
+  const vx=tx-m.x,vy=ty-m.y,n=Math.hypot(vx,vy);
+  if(n>.06)moveActionMonster(m,vx/n*Math.min(n,speed*dt),vy/n*Math.min(n,speed*dt));
+ }
+ paintActionStatus(t);
+}
+function actionHeroVisual(t,face){
+ if(!actionFx||t>=actionFx.until||!actionFx.spin||reduced)return face;
+ const start=["right","down","left","up"].indexOf(actionFx.face);
+ const step=Math.floor(Math.max(0,t-actionFx.start)/(actionFx.until-actionFx.start)*4);
+ return ["right","down","left","up"][(start+step)%4]||face;
+}
+function paintActionMonster(ctx,m,x,y,t){
+ const spec=FIELD_ACTION_ART[m.type];
+ if(!spec)return;
+ if(!actionImages.has(m.type))actionImages.set(m.type,loadArt(spec.src));
+ const im=actionImages.get(m.type), wobble=!reduced?Math.sin(t/155+m.serial):0;
+ const width=spec.w, height=spec.h;
+ const lift=m.spec.flight?4+Math.round(wobble*2):0;
+ fieldEnemyShade(ctx,x,y,Math.max(4,Math.round(width*.27)),m.spec.flight?1.5:2.4);
+ if(m.phase==="windup"){
+  ctx.save();ctx.strokeStyle="#ff9a69";ctx.globalAlpha=.65+.23*Math.abs(wobble);ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.ellipse(x,y-1,Math.max(8,width*.5),4,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+ }
+ if(filled(im)){
+  ctx.save();
+  if(t<m.hitUntil)ctx.filter="brightness(1.65)";
+  const squash=m.phase==="windup"&&!m.spec.flight?2:0;
+  ctx.drawImage(im,Math.round(x-width/2),Math.round(y-height-lift+squash),width,height-squash);
+  ctx.restore();
+ }
+ if(m.phase==="windup")fieldAlert(ctx,x,y-height-lift-4);
+}
+function paintFieldBlade(ctx,fx,hx,hy,t,ox,oy){
+ if(actionHeld){
+  const q=Math.min(1,(t-actionHeld.t)/ACTION_CHARGE);
+  if(q>=1){
+   ctx.save();ctx.fillStyle="#fff4b5"; const p=reduced?0:Math.floor(t/95)%3;
+   ctx.fillRect(Math.round(hx+11+p),Math.round(hy-16-p),2,2);
+   ctx.fillRect(Math.round(hx-13-p),Math.round(hy-13-p),2,2);ctx.restore();
+  }
+  return;
+ }
+ if(!fx||t>=fx.until)return;
+ const q=Math.max(0,(t-fx.start)/(fx.until-fx.start)),[dx,dy]=actionFacing[fx.face]||actionFacing.up;
+ const base=Math.atan2(dy,dx), angle=fx.spin?base+q*Math.PI*2:base+(q-.5)*Math.PI*1.02;
+ const x=hx, y=hy-9, radius=fx.spin?25:20;
+ ctx.save();
+ const stroke=(color,width,r,a,b)=>{
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();
+  ctx.arc(x,y,r,a,b);ctx.stroke();
+ };
+ ctx.globalAlpha=Math.min(1,(1-q)*3);
+ if(fx.spin){
+  stroke("#dbae42",2,23,0,Math.PI*2);
+  stroke("#fff0a7",4,24,angle-1.45,angle+.15);
+  stroke("#fffbe8",1.3,26,angle-1.04,angle+.18);
+ }else{
+  stroke("#eda94e",4,19,angle-.65,angle+.24);
+  stroke("#fff8c5",2,21,angle-.54,angle+.31);
+ }
+ ctx.lineWidth=2;ctx.strokeStyle="#d7f7ff";ctx.beginPath();
+ ctx.moveTo(x+Math.cos(angle)*7,y+Math.sin(angle)*7);
+ ctx.lineTo(x+Math.cos(angle)*radius,y+Math.sin(angle)*radius);ctx.stroke();
+ ctx.restore();
+}
+function paintActionBursts(ctx,ox,oy,t){
+ for(const hit of actionField?.bursts||[]){
+  const p=(t-hit.t)/(hit.until-hit.t), x=hit.x*16+8-ox, y=hit.y*16+6-oy;
+  if(p<0||p>=1)continue;
+  ctx.save();ctx.globalAlpha=1-p;
+  for(let i=0;i<(hit.dead?8:5);i++){
+   const a=i*Math.PI*2/(hit.dead?8:5),r=2+p*(hit.dead?17:10);
+   ctx.fillStyle=i%2?"#ffbd58":"#fff7d6";
+   ctx.fillRect(Math.round(x+Math.cos(a)*r),Math.round(y+Math.sin(a)*r),hit.dead?3:2,2);
+  }
+  ctx.restore();
+ }
+}
+function bindFieldSword(){
+ const btn=$("fieldSword");
+ btn.title=fieldActionTitle();
+ btn.addEventListener("pointerdown",ev=>{
+  if(ev.button!==0)return;
+  ev.preventDefault();
+  const token="p"+ev.pointerId;
+  if(beginFieldSword(token))try{btn.setPointerCapture(ev.pointerId);}catch{}
+ });
+ btn.addEventListener("pointerup",ev=>{if(actionHeld?.source==="p"+ev.pointerId)releaseFieldSword("p"+ev.pointerId);});
+ for(const ev of ["pointercancel","lostpointercapture"])btn.addEventListener(ev,e=>{if(actionHeld?.source==="p"+e.pointerId)cancelFieldSword();});
+ btn.onclick=ev=>{if(!ev||ev.detail===0)swingFieldSword(false);};
+ document.addEventListener("keydown",ev=>{
+  if(page!=="field"||ev.key?.toLowerCase()!=="z"||ev.ctrlKey||ev.altKey||ev.metaKey)return;
+  ev.preventDefault();if(!ev.repeat)beginFieldSword("keyboard");
+ });
+ document.addEventListener("keyup",ev=>{if(ev.key?.toLowerCase()==="z")releaseFieldSword("keyboard");});
+ if(typeof window.addEventListener==="function")window.addEventListener("blur",()=>cancelFieldSword());
+}
+
 function mapShot(canvas,m,opt={}){
  if(!m?.width)return;
  const ctx=canvas.getContext("2d");const W=canvas.width,H=canvas.height;
@@ -1179,6 +1550,12 @@ function mapShot(canvas,m,opt={}){
   }
  }
  const list=[];
+ for(const mob of opt.actionMobs||[]){
+  if(mob.hp<=0)continue;
+  const X=mob.x*16+8-ox,Y=mob.y*16+14-oy;
+  if(X<-32||X>w+32||Y<0||Y>h+35)continue;
+  list.push([Y+oy,()=>paintActionMonster(ctx,mob,X,Y,opt.t||0)]);
+ }
  for(const f of opt.patrols||[]){
   const X=f.x*16+8-ox,Y=f.y*16+14-oy;
   if(X<-24||X>w+24||Y<0||Y>h+34)continue;
@@ -1198,9 +1575,19 @@ function mapShot(canvas,m,opt={}){
   if(opt.boss&&!opt.defeated)list.push([ey*16+14,()=>paintFieldBoss(ctx,opt.boss.im,X,Y,reduced?0:(opt.t||0),opt.boss.alerted)]);
  }
  for(const sp of opt.actors||[]){
-  list.push([sp.y,()=>sp.hero?paintHero(ctx,sp.x-ox,sp.y-oy,sp.face,sp.frame,sp.moving,sp.scale||1):paintActor(ctx,deluxe[sp.kind],sp.x-ox,sp.y-oy,sp.w,sp.h,sp.scale||1)]);
+  list.push([sp.y,()=>{
+   if(!sp.hero){paintActor(ctx,deluxe[sp.kind],sp.x-ox,sp.y-oy,sp.w,sp.h,sp.scale||1);return;}
+   ctx.save();
+   if(sp.hurt)ctx.filter="brightness(1.46) saturate(.63)";
+   paintHero(ctx,sp.x-ox,sp.y-oy,sp.face,sp.frame,sp.moving,sp.scale||1,!sp.swing);
+   ctx.restore();
+  }]);
  }
  for(const [,draw] of list.sort((u,v)=>u[0]-v[0]))draw();
+ if(opt.actionHero){
+  paintFieldBlade(ctx,opt.actionFx,opt.actionHero.x-ox,opt.actionHero.y-oy,opt.t||0,ox,oy);
+  paintActionBursts(ctx,ox,oy,opt.t||0);
+ }
  renderTiles(ctx,m,m.front,ox,oy,w,h,opt.t);
  mapMood(ctx,m,ox,oy,w,h,opt.t||0,opt.mood);
  if(opt.npc&&!opt.clue){
@@ -1211,6 +1598,20 @@ function mapShot(canvas,m,opt={}){
  }
  ctx.restore();
 }
+
+// Expand what the camera sees, without changing tile size, spawn, collision, or saves.
+function chooseFieldViewport(width){
+ if(width<=620)return {width:352,height:208};
+ if(width<=1000)return {width:416,height:232};
+ return {width:480,height:272};
+}
+function syncWideFieldCanvas(canvas){
+ const viewport=chooseFieldViewport(typeof window==="object"&&Number.isFinite(window.innerWidth)?window.innerWidth:1200);
+ if(canvas.width!==viewport.width)canvas.width=viewport.width;
+ if(canvas.height!==viewport.height)canvas.height=viewport.height;
+ return canvas;
+}
+
 function drawWorld(t=0){
  if(!wander || page!=="field")return;
  const m=fieldMap(chapterIndex),dt=Math.min(1,Math.max(0,(t-wander.at)/wander.duration)), moving=dt<1&&wander.duration>0;
@@ -1218,8 +1619,8 @@ function drawWorld(t=0){
  const py=(moving?wander.fromY+(wander.y-wander.fromY)*dt:wander.y)*16+14;
  const terrain=chapters[chapterIndex].terrain??0;
  const [bx,by]=m.exit,close=Math.abs(bx-wander.x)+Math.abs(by-wander.y)<=5;
- mapShot($("fieldCanvas"),m,{cx:px,cy:py,actors:[{x:px,y:py,hero:true,face:wander.face,frame:moving?(wander.step*2+Math.floor(dt*2))%4:0,moving}],mood:terrain,t,npc:true,clue:wander.clue,
-  patrols:activePatrols(chapterIndex),alertId:fieldEncounter?.foe?.id,
+ mapShot(syncWideFieldCanvas($("fieldCanvas")),m,{cx:px,cy:py,actors:[{x:px,y:py,hero:true,face:actionHeroVisual(t,wander.face),frame:moving?(wander.step*2+Math.floor(dt*2))%4:0,moving,swing:!!actionFx&&t<actionFx.until,hurt:!!actionField&&t<actionField.heroHitUntil}],mood:terrain,t,npc:true,clue:wander.clue,
+  actionMobs:actionMonsters(),actionHero:{x:px,y:py},actionFx,patrols:activePatrols(chapterIndex),alertId:fieldEncounter?.foe?.id,
   boss:{im:fieldBossImage(chapterIndex),label:close&&!fieldEncounter?.foe?chapters[chapterIndex].enemy:null,alerted:!!fieldEncounter&&!fieldEncounter.foe}});
 }
 function showField(fresh){
@@ -1228,6 +1629,7 @@ function showField(fresh){
  if(fresh||!wander||wander.index!==chapterIndex)wander={index:chapterIndex,x:m.start[0],y:m.start[1],fromX:m.start[0],fromY:m.start[1],face:"up",step:0,duration:1,at:-999,clue:false};
  if(!m.width){m.width=m.rows[0].length;m.height=m.rows.length;m.base=m.base||[];m.back=m.back||m.props;m.front=m.front||[];}
  held.clear();padValue=null;queuedStep=null;
+ initFieldAction(fresh);
  $("fieldTitle").textContent="第"+(chapterIndex+1)+"章　"+placeName();
  $("fieldMessage").textContent=wander.clue?"ボスへ向かおう。":"光る手がかりを探そう。";
  show("field","fieldTitle");drawWorld(performance.now());startFrame();
@@ -1245,7 +1647,7 @@ function animateField(t){
   let v=queuedStep||padValue||heldDirection;queuedStep=null;
   if(v)walk(...v);
  }
- drawWorld(t);startFrame();
+ tickFieldAction(t);drawWorld(t);startFrame();
 }
 function fieldGuide(){
  const index=chapterIndex,m=fieldMap(index),data=expeditionFor(index),left=patrolRemaining(index);
@@ -1257,12 +1659,13 @@ function fieldGuide(){
  const goal=nearest?nearest.name:wander.clue?"ボス":"光る手がかり";
  const count=data.foes.length?data.foes.length-activePatrols(index).length:0;
  const detail=left?"ボスまであと "+left+" 体。":data.foes.length?"道中の魔物を "+count+" / "+data.foes.length+" 体倒した。":"";
- return "次の目的： "+goal+"〔"+dir+"〕"+(detail?"\n"+detail:"");
+ return "次の目的： "+goal+"〔"+dir+"〕"+(detail?"\n"+detail:"")+"\n剣（Z）：短押しで正面、長押しして離すと回転斬り。";
 }
 function walk(dx,dy){
  if(page!=="field"||!wander||fieldEncounter)return;
  const face=dx===1?"right":dx===-1?"left":dy===1?"down":"up";
  const now=performance.now(),smooth=typeof requestAnimationFrame==="function"&&!reduced;
+ if(actionFx&&now<actionFx.start+(actionFx.spin?230:125))return;
  if(smooth&&now-wander.at<wander.duration){queuedStep=[dx,dy];return;}
  wander.face=face;
  const x=wander.x+dx,y=wander.y+dy,what=lookAt(x,y);
@@ -1311,6 +1714,7 @@ function touchFieldEnemy(foe=null){
  resetFieldInput();
  const trigger={index:chapterIndex,foe};
  fieldEncounter=trigger;
+ cancelFieldSword();actionFx=null;
  $("fieldMessage").textContent=(foe?.name||chapters[chapterIndex].enemy)+"にぶつかった！";
  drawWorld(performance.now());
  const launch=()=>{
@@ -1355,6 +1759,7 @@ for(const el of document.querySelectorAll("[data-walk]")){
  el.addEventListener("click",ev=>{if(ev.detail>0)ev.stopImmediatePropagation();},true);
 }
 $("fieldAction").onclick=inspectField;
+bindFieldSword();
 document.addEventListener("keydown",ev=>{
  if(page!=="field"||ev.ctrlKey||ev.altKey||ev.metaKey)return;
  if(fieldEncounter)return;
@@ -1492,7 +1897,7 @@ function save() {
 }
 function show(screen, focusID) {
   if (page==="battle" && screen!=="battle") suspendCombatNavigation();
-  if(page==="field"&&screen!=="field"&&fieldEncounter)clearFieldEncounter();
+  if(page==="field"&&screen!=="field"){cancelFieldSword();if(fieldEncounter)clearFieldEncounter();}
   page = screen;
   if(document.body)document.body.dataset.gameScreen=screen;
   if(screen!=="map")setChapterPicker(false,false);
