@@ -215,21 +215,219 @@
  .field-result-panel #resultText{line-height:1.49}
 }
 
+/* Original 16-bit title presentation, independent of field/battle styling. */
+body[data-game-screen="map"]{background:#080c20;color:#fffbec;}
+body[data-game-screen="map"] .bar{display:none}
+body[data-game-screen="map"] .shell{max-width:1146px;padding-inline:clamp(10px,3vw,29px)}
+body[data-game-screen="map"] main{padding-top:clamp(10px,3.6vh,36px)}
+.cartridge{
+ position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;
+ min-height:590px;aspect-ratio:16/10;border:1px solid #947077;border-radius:8px;
+ background:#20174d;color:#fff6df;
+ box-shadow:0 0 0 2px #090d22,inset 0 0 0 1px #ffd4a32b,0 20px 66px #01030ca1;
+}
+.cartridge-art,.cartridge-wash{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cartridge-art{object-fit:cover;object-position:center 49%;image-rendering:pixelated;z-index:-2}
+.cartridge-wash{z-index:-1;background:
+ linear-gradient(180deg,#0b0d2866 0%,#1d164700 30%,#1b174000 48%,#110f3052 79%,#0d102aba 100%),
+ radial-gradient(ellipse at 50% 19%,#20145460 0%,transparent 53%)}
+.cartridge .title-layout{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+ padding:clamp(23px,5.2cqw,60px) 10px clamp(16px,3cqw,38px)}
+.logo-lockup{text-align:center;inline-size:100%;line-height:1.05}
+.logo-seal svg{display:block;margin:auto;width:clamp(90px,17cqw,151px);height:auto;filter:drop-shadow(0 2px 1px #10061f99)}
+.title-english{
+ color:#f6d5a1;font:650 clamp(.68rem,1.1cqw,.86rem)/1.2 Georgia,"Times New Roman",serif;
+ letter-spacing:.64em;padding-left:.64em;margin:4px 0 0;text-shadow:1px 2px #151129
+}
+#title.cartridge-title,#title{margin:0; font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Yu Gothic",serif}
+.cartridge #title:focus{outline:none}
+.logotype{
+ display:inline-flex;align-items:baseline;gap:.08em;white-space:nowrap;font-weight:1000;
+ max-width:100%;margin:.01em 0 .11em;font-size:clamp(1.62rem,8.6cqw,6.28rem);
+ color:#ffeab1;letter-spacing:.005em;line-height:1.08;
+ filter:drop-shadow(0 .025em #fff5d6) drop-shadow(0 .045em #4e2b42) drop-shadow(0 .04em #211434) drop-shadow(0 .07em .04em #110f2c)
+}
+.logo-text,.logo-number{
+ display:inline-block;padding:.12em .018em .105em;
+ color:#f9da8f;background-image:linear-gradient(180deg,#fffbe7 13%,#fff1ba 37%,#edbb6f 57%,#ffe199 61%,#c7864c 89%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ -webkit-text-stroke:.010em #fff0bd;
+}
+.logo-number{font:900 1.26em/.76 Georgia,"Times New Roman",serif;font-style:italic;padding-inline:.024em .075em}
+.title-subtitle{display:flex;align-items:center;justify-content:center;gap:.58em;color:#fff3d4;font-weight:750;
+ letter-spacing:.16em;font-size:clamp(.95rem,3.05cqw,2.18rem);white-space:nowrap;
+ text-shadow:0 2px #352344,0 3px #1b1432,0 0 13px #2d204f}
+.title-subtitle i{position:relative;display:block;width:clamp(14px,6cqw,68px);height:1px;background:#e9b681}
+.title-subtitle i:first-child::after,.title-subtitle i:last-child::before{content:"";position:absolute;width:5px;height:5px;top:-2px;transform:rotate(45deg);background:#ffde98}
+.title-subtitle i:first-child::after{right:0}.title-subtitle i:last-child::before{left:0}
+.title-controls{text-align:center;width:min(100% - 18px,310px)}
+.cartridge-kicker{
+ color:#fff1cd;font-size:clamp(.68rem,1.24cqw,.87rem);font-weight:820;letter-spacing:.16em;
+ margin:0 0 6px;text-shadow:0 2px #170e2b,0 0 8px #070814;
+}
+.title-menu,.title-picker-card{
+ background:#0b091bf5;border:2px solid #fff6e7;border-radius:9px;
+ box-shadow:0 0 0 2px #17112d,inset 0 0 0 1px #9e86a1,0 7px 18px #0a061d8a;
+}
+.title-menu{padding:5px 7px;display:flex;flex-direction:column;gap:1px}
+.title-choice{
+ position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;
+ width:100%;min-height:35px;padding:3px 11px 3px 30px;border:1px solid transparent;border-radius:4px;
+ color:#fff9e9;background:transparent;font-size:clamp(.91rem,1.73cqw,1.08rem);letter-spacing:.08em;font-weight:750;
+}
+.title-choice::before{
+ content:"";position:absolute;left:11px;top:50%;transform:translateY(-50%);width:0;height:0;
+ border-block:5px solid transparent;border-left:7px solid #ffe5a0;visibility:hidden
+}
+.title-choice[data-cursor="true"],.title-choice:hover,.title-choice:focus-visible{
+ background:#302342;border-color:#7c6587;color:#fff1c7;outline:none
+}
+.title-choice[data-cursor="true"]::before,.title-choice:hover::before,.title-choice:focus-visible::before{visibility:visible}
+.title-choice small{color:#d3bdd9;font-family:ui-monospace,monospace;font-size:.72em;letter-spacing:.02em}
+.title-save{
+ color:#fff2d4;font-size:.74rem;font-weight:700;letter-spacing:.06em;margin:8px 0 0;
+ text-shadow:0 2px 1px #171025,0 0 6px #0c0619;
+}
+.title-foot{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px 15px;padding:0 2px}
+.title-foot .source,.title-controls-tip{font-size:.74rem;color:#a8a7bd;margin:10px 0 0}
+.title-foot .source a{color:#c5bee8}
+.title-picker{
+ position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:12px;
+ background:#0a081eb8;
+}
+.title-picker-card{
+ width:min(100%,745px);max-height:100%;overflow:auto;padding:clamp(14px,3.3cqw,27px);
+}
+.title-picker-card h2{color:#fff6e1;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(1.45rem,4.1cqw,2.22rem);margin:0 0 4px}
+.title-picker-card .route{margin:12px 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.title-picker-card .route .btn{
+ background:#1a142e;border-color:#a495ad;color:#fff5e4;min-height:66px;padding:7px 11px;
+}
+.title-picker-card .route .btn:not(:disabled):hover,.title-picker-card .route .btn:focus-visible{background:#352243;border-color:#ffdb9a}
+.title-progress{font-size:.85rem;color:#dac9e7}
+#closeChapter{background:#fff6e6;color:#20162b;border-color:#fff6e6;text-align:center;font-weight:800}
+@media(max-width:740px){
+ .cartridge{min-height:510px;aspect-ratio:4/3}
+ .cartridge .title-layout{padding-top:31px}
+}
+@media(max-width:500px){
+ body[data-game-screen="map"] .shell{padding-inline:8px}
+ .cartridge{min-height:500px;aspect-ratio:unset}
+ .cartridge-art{height:76%;object-position:46% 49%}
+ .cartridge-wash{background:linear-gradient(180deg,#14123927,transparent 31%,#17133700 51%,#1713367c 67%,#0d102c 77%)}
+ .cartridge .title-layout{padding:32px 9px 15px}
+ .logotype{font-size:clamp(1.55rem,8.72cqw,2.91rem)}
+ .title-controls{width:min(100% - 23px,285px)}
+ .title-choice{min-height:41px}
+ .title-picker-card .route{gap:5px}
+ .title-picker-card .route .btn{padding:4px 7px}
+ .title-picker-card .route .btn strong{font-size:.88rem}
+ .title-picker-card .route .btn span{font-size:.71rem}
+ .title-controls-tip{display:none}
+}
+@media(max-height:620px) and (min-width:741px){
+ body[data-game-screen="map"] main{padding-top:8px}
+ .cartridge{min-height:455px;max-height:calc(100vh - 24px)}
+ .cartridge .title-layout{padding:18px 10px 16px}
+ .logo-seal svg{width:100px}
+ .logotype{font-size:clamp(2rem,7cqw,4.75rem)}
+}
+.title-save-line{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.title-save-line .title-save{margin:0;min-width:0}
+.title-equipment{padding:3px 7px;border:1px solid #e9dabb;border-radius:4px;background:#0e0c20;color:#fff1d5;font-size:.73rem;font-weight:780}
+.title-equipment:hover,.title-equipment:focus-visible{background:#3b294b}
+@media(max-width:365px){
+  .bar{gap:6px}.bar .brand{max-width:96px}.bar nav button{font-size:.76rem;padding:5px}
+  .title-picker-card{padding:12px}
+}
+@media(max-width:680px){
+ .field aside:has(#fieldTraining){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ .field aside:has(#fieldTraining) .pad{grid-area:2/1/4/2}
+ .field aside:has(#fieldTraining) #fieldAction{grid-area:2/2}
+ .field aside:has(#fieldTraining) #fieldTraining{grid-area:3/2}
+ .field aside:has(#fieldTraining) #fieldGrowth{grid-column:1/-1;grid-row:4;text-align:center}
+ .field aside:has(#fieldTraining) .field-keys{grid-column:1/-1;grid-row:5}
+}
+
+.rpg-panel{padding:clamp(15px,3vw,26px);margin-top:14px;max-width:840px}
+.rpg-panel .kicker{color:#f5d58a}
+.rpg-panel p+p{margin-top:7px}
+.rpg-panel h2{margin:0 0 8px}
+.rpg-status,.rpg-mini,#mapGrowth,#fieldGrowth{font-variant-numeric:tabular-nums}
+.rpg-status{color:#ffe3a1;font-weight:700}
+.rpg-mini{font-size:.78rem;line-height:1.3;color:#ffe3a1;margin:4px 0;overflow-wrap:anywhere}
+#mapGrowth{font:700 .85rem/1.6 system-ui,sans-serif;color:#ffe3a1;margin-top:4px}
+#fieldGrowth{color:#ffe3a1;font-size:.86rem;font-weight:700}
+.rpg-equipped{padding:6px 9px;background:#17191f;border-radius:4px}
+.rpg-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.rpg-columns ul{list-style:none;margin:0;padding:0}
+.rpg-columns li{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:5px 8px;padding:7px 0;border-bottom:1px solid #3f4148}
+.rpg-columns li strong,.rpg-columns li .btn{font-size:.8rem}
+.rpg-columns li .btn{margin-left:auto;padding:4px 7px}
+.rpg-equip-badge{color:#e6d6a0;font-size:.76rem}
+#growthFeedback:empty{display:none}
+#growthFeedback{margin:6px 0;color:#dfebbc}
+#resultGrowth{margin-top:7px;color:#ffe3a1;font-weight:700}
+#fieldEncounterDetail{width:100%;margin:1px 0 4px;color:#f4e4c8;font-size:.85rem}
+#fieldTraining{width:100%}
+.rpg-training-enemy{image-rendering:pixelated}
+@media(max-width:610px){.rpg-columns{grid-template-columns:1fr}.bar nav{flex-wrap:wrap;justify-content:flex-end}#fieldTraining{width:auto}.rpg-columns li strong{font-size:.9rem}}
+
 </style>
 </head>
 <body>
 <div class="shell">
-<header class="bar"><div class="brand"><span class="crest" aria-hidden="true">字</span> コトバクエスト2</div><nav aria-label="ゲームメニュー"><button id="mapButton" class="btn" hidden>地図</button><button id="practiceButton" class="btn">入試演習</button><button id="reviewButton" class="btn">復習帳</button></nav></header>
+<header class="bar"><div class="brand"><span class="crest" aria-hidden="true">字</span> コトバクエスト2</div><nav aria-label="ゲームメニュー"><button id="mapButton" class="btn" hidden>地図</button><button id="practiceButton" class="btn">入試演習</button><button id="growthButton" class="btn" type="button">装備</button><button id="reviewButton" class="btn">復習帳</button></nav></header>
 <main>
-  <section id="map">
-    <div class="hero"><canvas id="landscape" width="420" height="152" aria-hidden="true"></canvas><div class="hero-copy">
-      <p class="kicker">中３国語・高校入試 漢字RPG</p><h1 id="title" tabindex="-1">コトバクエスト2</h1><p class="subtitle">～永遠の空へ～</p>
-      <p id="intro">リリア姫が魔王にさらわれた。村から北の砦を目指し、姫が残した手がかりと三つの印を集めよう。</p>
-      <button id="start" class="btn primary">冒険を始める</button> <button id="openingReplay" class="btn">序章を見る</button> <button id="practiceStart" class="btn">入試演習 <span id="bankCount">1,000</span>問</button>
-    </div></div>
-    <div class="map-head"><h2>王国の地図</h2><p id="mapProgress" class="small"></p></div><div id="route" class="route"></div>
-    <p id="credits" class="source"></p>
-  </section>
+  <section id="map" aria-label="コトバクエスト2 タイトル画面">
+  <div class="cartridge" id="titleStage">
+    <img class="cartridge-art" alt="" width="432" height="288" src="./eternal-sky.webp?v=title1" fetchpriority="high">
+    <canvas id="landscape" width="420" height="152" aria-hidden="true" hidden></canvas>
+    <div class="cartridge-wash" aria-hidden="true"></div>
+    <div class="title-layout">
+      <div class="logo-lockup">
+        <div class="logo-seal" aria-hidden="true">
+          <svg viewBox="0 0 144 44" width="144" height="44" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#ba8b54" d="M3 26h45v2H3zm93 0h45v2H96zM14 22h26v2H14zm90 0h26v2h-26z"/>
+            <path fill="#f7d69a" d="m44 25 4-4 4 4-4 4zm48 0 4-4 4 4-4 4z"/>
+            <path fill="#2f2552" stroke="#ecb56e" stroke-width="2" d="m72 4 19 8v11c0 8-9 14-19 18-10-4-19-10-19-18V12Z"/>
+            <path fill="none" stroke="#925981" stroke-width="1" d="m57 15 15-7 15 7v8c0 6-7 10-15 14-8-4-15-8-15-14Z"/>
+            <path fill="#f9df9a" d="M70 16h4v13h-4zm-6 7h16v3H64zm5 9h6v3h-6z"/>
+            <path fill="#fff8dc" d="m70 16 2-5 2 5v8h-2v-8z"/>
+          </svg>
+        </div>
+        <p class="title-english" aria-hidden="true">KOTOBA QUEST</p>
+        <h1 id="title" tabindex="-1" aria-label="コトバクエスト2 ～永遠の空へ～">
+          <span class="logotype"><span class="logo-text">コトバクエスト</span><span class="logo-number">2</span></span>
+          <span class="title-subtitle"><i aria-hidden="true"></i><span>～永遠の空へ～</span><i aria-hidden="true"></i></span>
+        </h1>
+      </div>
+
+      <div class="title-controls">
+        <p class="cartridge-kicker">中３国語・高校入試 漢字RPG</p>
+        <nav id="titleMenu" class="title-menu" aria-label="タイトルのメニュー">
+          <button id="start" type="button" class="title-choice">冒険を始める</button>
+          <button id="pickChapter" type="button" class="title-choice" aria-expanded="false" aria-controls="chapterPicker">章を選ぶ</button>
+          <button id="openingReplay" type="button" class="title-choice">序章を見る</button>
+          <button id="practiceStart" type="button" class="title-choice"><span>入試演習</span><small><span id="bankCount">1,000</span>問</small></button>
+          <button id="titleReview" type="button" class="title-choice">復習帳</button>
+        </nav>
+        <div class="title-save-line"><p id="titleSave" class="title-save"></p><button id="titleEquipment" type="button" class="title-equipment" hidden>勇者の装備</button></div>
+      </div>
+    </div>
+    <section id="chapterPicker" class="title-picker" aria-labelledby="chapterPickerTitle" hidden>
+      <div class="title-picker-card">
+        <p class="cartridge-kicker">ALDIA / JOURNEY</p>
+        <h2 id="chapterPickerTitle" tabindex="-1">章を選ぶ</h2>
+        <p id="mapGrowth"></p><p id="mapProgress" class="title-progress"></p>
+        <div id="route" class="route"></div>
+        <button id="closeChapter" type="button" class="btn">タイトルに戻る</button>
+      </div>
+    </section>
+  </div>
+  <div class="title-foot"><p id="credits" class="source"></p><p class="title-controls-tip">↑ ↓ で選択 ・ Enter で決定</p></div>
+</section>
+
   <section id="opening" class="opening-shell" aria-label="オープニング" hidden>
   <div class="opening-stage">
     <canvas id="openingArt" width="384" height="192" aria-hidden="true"></canvas>
@@ -262,16 +460,16 @@
   <div class="field-head"><div><p id="fieldKicker" class="kicker"></p><h2 id="fieldTitle" tabindex="-1"></h2></div><p id="fieldObjective" class="small"></p></div>
   <div class="field-grid"><figure><canvas id="fieldCanvas" width="352" height="208" aria-label="探索マップ"></canvas><div id="fieldEncounter" class="field-encounter" aria-labelledby="fieldEncounterTitle" role="group" hidden>
  <p class="field-encounter-kicker">魔物がこちらに気づいた</p>
- <h3 id="fieldEncounterTitle" tabindex="-1"></h3>
+ <h3 id="fieldEncounterTitle" tabindex="-1"></h3><p id="fieldEncounterDetail"></p>
  <div class="field-encounter-actions">
   <button id="fieldEncounterFight" type="button" class="btn primary">戦う</button>
-  <button id="fieldEncounterWait" type="button" class="btn">まだ戦わない</button>
+  <button id="fieldEncounterTrain" type="button" class="btn" hidden>訓練場へ</button><button id="fieldEncounterWait" type="button" class="btn">まだ戦わない</button>
  </div>
 </div>
 </figure>
   <aside><p id="fieldMessage" class="field-msg" aria-live="polite"></p>
   <div class="pad" aria-label="移動"><button class="btn up" data-walk="0,-1" aria-label="上へ">▲</button><button class="btn left" data-walk="-1,0" aria-label="左へ">◀</button><button class="btn down" data-walk="0,1" aria-label="下へ">▼</button><button class="btn right" data-walk="1,0" aria-label="右へ">▶</button></div>
-  <button id="fieldAction" class="btn primary">調べる</button>
+  <button id="fieldAction" class="btn primary">調べる</button><button id="fieldTraining" class="btn" type="button">訓練場</button><p id="fieldGrowth"></p>
   <p class="small field-keys">矢印キーまたは画面の矢印で移動。<br>光る人・手紙のそばで「調べる」。</p></aside></div>
 </section>
   <section id="battle" hidden aria-label="戦闘">
@@ -280,7 +478,7 @@
     </div>
     <div class="battle-bottom">
       <aside class="window party"><div class="party-head"><img id="heroChip" alt="" hidden><b>勇者</b></div>
-        <div class="stats"><span id="hp"></span><span id="mp"></span></div>
+        <p class="rpg-mini" id="battleGrowth"></p><div class="stats"><span id="hp"></span><span id="mp"></span></div>
         <div class="command-list" aria-label="戦闘コマンド" id="commands"><button id="fight" class="btn">戦う</button><button id="skill" class="btn">特技</button><button id="magic" class="btn">呪文</button><button id="escape" class="btn">逃げる</button></div>
       </aside>
       <article class="window turn-window">
@@ -292,9 +490,29 @@
       </article>
     </div>
   </section>
-  <section id="result" class="field-result window dialog" aria-label="戦いの結果" hidden><canvas id="resultCanvas" width="352" height="208" aria-hidden="true"></canvas><div class="field-result-panel retro-box"><p id="resultPlace" class="kicker"></p><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p>
+  <section id="result" class="field-result window dialog" aria-label="戦いの結果" hidden><canvas id="resultCanvas" width="352" height="208" aria-hidden="true"></canvas><div class="field-result-panel retro-box"><p id="resultPlace" class="kicker"></p><h2 id="resultTitle" tabindex="-1"></h2><p id="resultText"></p><p id="resultGrowth" aria-live="polite" hidden></p>
     <p id="exitTicket" class="log" hidden>授業の振り返り：答えを選ぶ決め手になった言葉を一つ挙げ、理由を書こう。迷った問題は「復習帳」で見直せます。</p><div class="action"><button id="retry" class="btn">再挑戦</button><button id="advance" class="btn primary"></button></div>
   </div></section>
+  <section id="growth" class="dialog retro-box rpg-panel" aria-labelledby="growthTitle" hidden>
+ <p class="kicker">ステータスと道具屋</p><h2 id="growthTitle" tabindex="-1">勇者の装備</h2>
+ <p id="growthSummary" class="rpg-status"></p><p id="growthStatus"></p>
+ <p class="rpg-equipped">武器：<b id="equippedWeapon"></b> ／ 防具：<b id="equippedArmor"></b></p>
+ <div class="rpg-columns">
+  <div><h3>武器</h3><ul id="weaponStock"></ul></div>
+  <div><h3>防具</h3><ul id="armorStock"></ul></div>
+ </div>
+ <p id="growthFeedback" role="status" aria-live="polite" tabindex="-1"></p>
+ <button id="growthBack" type="button" class="btn">戻る</button>
+</section>
+<section id="training" class="dialog retro-box rpg-panel" aria-labelledby="trainingTitle" hidden>
+ <p id="trainingPlace" class="kicker"></p><h2 id="trainingTitle" tabindex="-1">訓練場</h2>
+ <p>訓練相手：<b id="trainingFoe"></b></p><p id="trainingInfo"></p><p id="trainingGoal" class="rpg-status"></p>
+ <div class="action">
+  <button id="trainingFight" type="button" class="btn primary">訓練を始める</button>
+  <button id="trainingBack" type="button" class="btn">探索に戻る</button>
+ </div>
+</section>
+
   <section id="practice" class="window dialog" hidden>
   <p class="kicker">戦闘なしで１セット最大10問</p><h2 id="practiceTitle" tabindex="-1">入試演習</h2>
   <div id="practiceSetup"><p>鍛えたい分野を選んでください。</p><label class="practice-switch"><input id="examTyping" type="checkbox"> 読み・書きは選択肢なしで入力する（入試形式）</label><ul></ul></div>
@@ -464,12 +682,181 @@ attacks.skill.pool = skills.concat(examBank.filter(q=>q.kind==="structure"));
 spells[1].pool = magicStrong.concat(examBank.filter(q=>q.kind==="write"&&q.level===2));
 const allQuestions = new Map([...legacy,...coreQuestions,...examBank].map(item => [item.id,item]));
 const $ = id => document.getElementById(id);
-const screens = ["map","opening","story","field","battle","result","practice","review"];
+// The game's own cumulative experience and gear tables. EXP increases are non-linear.
+const RPG_XP=[0,8,20,36,56,82,114,154,202,258,322,394,474,562,658,762,874,994,1122,1258];
+const RPG_BOSSES=[
+ {lv:2,hp:14,hit:5,xp:13,g:17},
+ {lv:3,hp:26,hit:8,xp:22,g:29},
+ {lv:5,hp:42,hit:12,xp:31,g:41},
+ {lv:7,hp:60,hit:17,xp:49,g:62}
+];
+const RPG_PRACTICE=[
+ {name:"若葉のこだま",hp:7,hit:2,xp:5,g:8,colors:["#4cbd9d","#c3f0aa"]},
+ {name:"小石の番人",hp:13,hit:4,xp:8,g:11,colors:["#a78c72","#e9c69e"]},
+ {name:"霧の使い",hp:20,hit:7,xp:12,g:16,colors:["#818fd2","#d5d6ff"]},
+ {name:"砦の影玉",hp:29,hit:10,xp:17,g:22,colors:["#a670b7","#f0bed6"]}
+];
+const RPG_GEAR={
+ weapon:[
+  {name:"旅立ちの剣",power:0,cost:0,stage:0},
+  {name:"銅の剣",power:1,cost:16,stage:0},
+  {name:"鋼の剣",power:3,cost:35,stage:1},
+  {name:"銀翼の剣",power:5,cost:64,stage:2},
+  {name:"星紋の剣",power:8,cost:103,stage:3}
+ ],
+ armor:[
+  {name:"旅人の服",power:0,cost:0,stage:0},
+  {name:"革のよろい",power:2,cost:14,stage:0},
+  {name:"鎖かたびら",power:4,cost:34,stage:1},
+  {name:"鋼のよろい",power:6,cost:60,stage:2},
+  {name:"星紋のよろい",power:9,cost:97,stage:3}
+ ]
+};
+let growthReturn="map",trainingIndex=0;
+function rpgBound(value,max){return Number.isFinite(value)?Math.max(0,Math.min(max,Math.floor(value))):0;}
+function rpgLevel(xp=progress.growth.xp){
+ let n=1;while(n<RPG_XP.length&&xp>=RPG_XP[n])n++;
+ return n;
+}
+function rpgBoss(index){
+ return RPG_BOSSES[index]||{lv:Math.min(20,7+(index-3)*2),hp:60+(index-3)*17,hit:17+(index-3)*4,xp:49+(index-3)*18,g:62+(index-3)*19};
+}
+function rpgTraining(index){
+ const foe=RPG_PRACTICE[index];if(foe)return foe;
+ const a=RPG_PRACTICE.at(-1);
+ return {...a,hp:a.hp+(index-3)*12,hit:a.hit+(index-3)*3,xp:a.xp+(index-3)*7,g:a.g+(index-3)*6};
+}
+function rpgLoad(saved){
+ const seed=Math.min(progress.cleared.length,RPG_BOSSES.length-1);
+ const migrate=Number.isFinite(saved?.xp)?rpgBound(saved.xp,999999):progress.cleared.length?RPG_XP[rpgBoss(seed).lv-1]:0;
+ const g=Number.isFinite(saved?.g)?rpgBound(saved.g,999999):progress.cleared.length*24;
+ const state={xp:migrate,g,equipped:{},owned:{}};
+ for(const key of Object.keys(RPG_GEAR)){
+  const size=RPG_GEAR[key].length;
+  const list=saved?.owned?.[key];
+  const owned=[0,...new Set(Array.isArray(list)?list.filter(i=>Number.isInteger(i)&&i>0&&i<size):[])];
+  state.owned[key]=owned;
+  state.equipped[key]=owned.includes(saved?.equipped?.[key])?saved.equipped[key]:0;
+ }
+ return state;
+}
+function rpgStats(){
+ const lv=rpgLevel(),spec=progress.growth;
+ return {lv,hp:22+(lv-1)*4,mp:8+(lv-1),
+  attack:Math.floor((lv-1)/2)+RPG_GEAR.weapon[spec.equipped.weapon].power,
+  magic:Math.floor((lv-1)/2),
+  defense:Math.floor((lv-1)/3)+RPG_GEAR.armor[spec.equipped.armor].power};
+}
+function rpgXPLast(){
+ const remaining=RPG_XP[rpgLevel()]-progress.growth.xp;
+ return Number.isFinite(remaining)?"次のLvまで "+remaining+" EXP":"最高Lv";
+}
+function rpgText(){const t=progress.growth;return "Lv "+rpgLevel()+"　EXP "+t.xp+"　"+t.g+" G";}
+function renderGrowthSummary(){
+ const d=rpgStats(),g=progress.growth;
+ $("mapGrowth").textContent=rpgText()+"　／　"+rpgXPLast();
+ $("fieldGrowth").textContent=rpgText();
+ $("growthSummary").textContent=rpgText()+"　／　"+rpgXPLast();
+ $("growthStatus").textContent="最大HP "+d.hp+"・最大MP "+d.mp+"　物理攻撃 ＋"+d.attack+"・守備 ＋"+d.defense;
+ $("equippedWeapon").textContent=RPG_GEAR.weapon[g.equipped.weapon].name;
+ $("equippedArmor").textContent=RPG_GEAR.armor[g.equipped.armor].name;
+}
+function openGrowth(){
+ if(page==="battle"||page==="opening")return;
+ growthReturn=page;
+ $("growthFeedback").textContent="";
+ renderGrowthShop();
+ show("growth","growthTitle");
+}
+function renderGrowthShop(){
+ renderGrowthSummary();
+ const tier=Math.min(RPG_BOSSES.length-1,progress.cleared.length);
+ const g=progress.growth;
+ for(const [type,stock] of Object.entries(RPG_GEAR)){
+  const host=$(type==="weapon"?"weaponStock":"armorStock");host.replaceChildren();
+  stock.forEach((item,id)=>{
+   const owned=g.owned[type].includes(id),equipped=g.equipped[type]===id,unlocked=item.stage<=tier;
+   const r=document.createElement("li");
+   const line=document.createElement("strong");line.textContent=item.name+"　"+(type==="weapon"?"攻撃":"守備")+" ＋"+item.power;
+   r.append(line);
+   if(equipped){
+    const p=document.createElement("span");p.textContent="装備中";p.className="rpg-equip-badge";r.append(p);
+   }else{
+    const buy=button(owned?"装備する":unlocked?"買って装備　"+item.cost+" G":"第"+item.stage+"章のクリアで入荷",()=>rpgEquip(type,id));
+    buy.className="btn "+(owned?"":"rpg-buy");
+    buy.disabled=!owned&&(!unlocked||g.g<item.cost);
+    if(!owned&&unlocked&&g.g<item.cost)buy.title="所持金があと "+(item.cost-g.g)+" G 必要です";
+    r.append(buy);
+   }
+   host.append(r);
+  });
+ }
+}
+function rpgEquip(type,id){
+ const stock=RPG_GEAR[type],item=stock?.[id];if(!item||page!=="growth")return;
+ const g=progress.growth;
+ if(!g.owned[type].includes(id)){
+  if(item.stage>progress.cleared.length||g.g<item.cost)return;
+  g.g-=item.cost;g.owned[type].push(id);
+ }
+ g.equipped[type]=id;save();
+ renderGrowthShop();
+ $("growthFeedback").textContent=item.name+"を装備した。";
+ $("growthFeedback").focus({preventScroll:true});
+}
+function leaveGrowth(){
+ if(growthReturn==="field")showField(false);
+ else if(growthReturn==="map")map();
+ else if(growthReturn==="training")openTraining(trainingIndex);
+ else show(growthReturn,{story:"storyTitle",result:"resultTitle",practice:"practiceTitle",review:"reviewTitle"}[growthReturn]||null);
+}
+function openTraining(index=chapterIndex){
+ if(!chapters[index]||!unlocked(index))return;
+ clearFieldEncounter();
+ trainingIndex=index;
+ const t=rpgTraining(index),c=chapters[index],req=rpgBoss(index).lv;
+ $("trainingPlace").textContent=c.place;
+ $("trainingFoe").textContent=t.name;
+ $("trainingInfo").textContent="勝利で EXP "+t.xp+"、"+t.g+" G。訓練は何度でも挑戦できます。";
+ $("trainingGoal").textContent="勇者はLv "+rpgLevel()+"。この章のボスに挑むには Lv "+req+" が必要です。"+(rpgLevel()<req?" 目標まであと "+(RPG_XP[req-1]-progress.growth.xp)+" EXP。":"");
+ $("trainingFight").onclick=()=>begin(index,true);
+ $("trainingBack").onclick=()=>{chapterIndex=index;showField(false);};
+ show("training","trainingTitle");
+}
+function paintBossGate(){
+ const requirement=rpgBoss(chapterIndex).lv;
+ $("fieldEncounterDetail").textContent="挑戦できるレベル：Lv "+requirement+" ｜ 現在 Lv "+rpgLevel()+(rpgLevel()<requirement?"。近くの「訓練場」で経験値を集めよう。":"")+(chapterIndex>=2?" 正解しても反撃が来る。防具も見直そう。":"");
+ $("fieldEncounterFight").disabled=rpgLevel()<requirement;
+ $("fieldEncounterTrain").hidden=!$("fieldEncounterFight").disabled;
+}
+function awardGrowth(encounter,won,first){
+ if(!won||(encounter.kind!=="training"&&!first))return null;
+ const old=rpgLevel(),d=encounter.foe;
+ progress.growth.xp+=d.xp;progress.growth.g+=d.g;
+ const lv=rpgLevel(),change=lv>old?"　Lv "+old+" → Lv "+lv+"！":"";
+ return "EXP ＋"+d.xp+"　G ＋"+d.g+change;
+}
+function installTrainingSprite(foe){
+ const [c,b]=foe.colors;
+ const pixels='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 38" shape-rendering="crispEdges"><ellipse cx="24" cy="33" rx="15" ry="3" fill="#101022" opacity=".6"/><path fill="#18162a" d="M13 11h4V7h14v4h6v5h4v13h-6v4H13v-3H7V18h4v-5h2z"/><path fill="'+c+'" d="M17 11h14v4h6v5h2v8h-6v3H14v-3H9v-9h4v-4h4z"/><path fill="'+b+'" d="M18 12h11v3H17v4h-4v-4h5z"/><path fill="#302b42" d="M15 20h4v5h-4zm14 0h4v5h-4z"/><path fill="#fbf4e6" d="M16 20h2v2h-2zm14 0h2v2h-2z"/><path fill="#433c4f" d="M22 26h4v2h-4z"/></svg>';
+ const img=document.createElement("img");img.className="battle-enemy-img rpg-training-enemy";img.alt="";img.src="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(pixels);
+ $("enemy").replaceChildren(img);
+}
+function bindProgression(){
+ $("growthButton").onclick=openGrowth;
+ $("growthBack").onclick=leaveGrowth;
+ $("fieldTraining").onclick=()=>openTraining(chapterIndex);
+ $("fieldEncounterTrain").onclick=()=>openTraining(chapterIndex);
+ renderGrowthSummary();
+}
+
+const screens = ["map","opening","story","field","battle","result","growth","training","practice","review"];
 const maxHP = 22;
 const maxMP = 8;
 const escapeSeconds = 8;
 const storageKey = "kotoba-quest-2-v1";
 let progress = {cleared:[], mistakes:[], draws:{},openingSeen:false};
+progress.growth=rpgLoad(null);
 try {
   const previous = JSON.parse(localStorage.getItem("jimyaku-fort-v3") || localStorage.getItem("jimyaku-fort-v2") || localStorage.getItem("jimyaku-fort-v1"));
   const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -482,6 +869,7 @@ try {
     progress.cleared=[...new Set(previous.cleared.map(i=>firstEdition[i]).filter(id=>chapters.some(c=>c.slug===id)))];
   }
   progress.openingSeen=Boolean(saved?.openingSeen || progress.cleared.length);
+  progress.growth=rpgLoad(saved?.growth);
   const notes = saved?.mistakes ?? previous?.mistakes;
   if (Array.isArray(notes)) progress.mistakes = [...new Set(notes.filter(id => allQuestions.has(id)))];
 } catch {}
@@ -738,7 +1126,8 @@ function openFieldEncounter(){
  if(fieldEncounter||page!=="field"||!wander?.clue||!nextTo("E"))return;
  resetFieldInput();
  fieldEncounter={index:chapterIndex,confirmed:false};
- $("fieldEncounterTitle").textContent=chapters[chapterIndex].enemy;
+  $("fieldEncounterTitle").textContent=chapters[chapterIndex].enemy;
+  paintBossGate();
  $("fieldEncounter").hidden=false;
  $("fieldEncounterTitle").focus({preventScroll:true});
  drawWorld(performance.now());
@@ -751,7 +1140,7 @@ function waitFieldEncounter(){
  drawWorld(performance.now());
 }
 function confirmFieldEncounter(){
- if(!fieldEncounter||fieldEncounter.confirmed||page!=="field")return;
+ if(!fieldEncounter||fieldEncounter.confirmed||page!=="field"||rpgLevel()<rpgBoss(chapterIndex).lv)return;
  const trigger=fieldEncounter;trigger.confirmed=true;
  $("fieldEncounterFight").disabled=true;$("fieldEncounterWait").disabled=true;
  const launch=()=>{
@@ -937,10 +1326,14 @@ function save() {
 }
 function show(screen, focusID) {
   page = screen;
+  if(document.body)document.body.dataset.gameScreen=screen;
+  if(screen!=="map")setChapterPicker(false,false);
   screens.forEach(id => { $(id).hidden = id !== screen; });
   $("mapButton").hidden = screen === "map";
   $("practiceButton").hidden = screen === "practice" || screen === "battle";
-  $("reviewButton").hidden = screen === "review";
+  $("reviewButton").hidden = ["review","growth","training"].includes(screen);
+  $("growthButton").hidden = ["growth","battle","opening"].includes(screen);
+  renderGrowthSummary();
   if (focusID) {
     $(focusID).focus({preventScroll:true});
     window.scrollTo(0,0);
@@ -960,6 +1353,7 @@ function map(focus = true) {
   stopClock();
   const index = chapters.findIndex((_, i) => unlocked(i) && !progress.cleared.includes(chapters[i].slug));
   $("mapProgress").textContent = progress.cleared.length + " / " + chapters.length + " 章 攻略";
+  refreshTitleSave(index);
   $("start").textContent = battle?.active ? "戦闘に戻る" : index === -1 ? "第１章をもう一度" : index ? "冒険を続ける" : "冒険を始める";
   $("start").onclick = () => battle?.active ? show("battle","questionTitle") : launchChapter(index < 0 ? 0 : index);
   $("route").replaceChildren();
@@ -1014,15 +1408,23 @@ function getQuestion(command) {
   save();
   return selected;
 }
-function begin(index) {
-  const chapter = chapters[index];
-  battle = {index,hp:maxHP,mp:maxMP,foeHP:chapter.hp,active:true,phase:"command",outcome:null};
-  $("battlePlace").textContent=chapter.arena;
-  $("foeName").textContent=chapter.enemy;
+function begin(index, isTraining=false) {
+  const chapter=chapters[index];if(!chapter||!unlocked(index))return;
+  const stats=rpgStats(),b=rpgBoss(index);
+  if(!isTraining&&stats.lv<b.lv){
+    chapterIndex=index;showField(false);
+    $("fieldMessage").textContent="この魔物に挑むには Lv "+b.lv+" が必要だ。訓練場で力をつけよう。";
+    return;
+  }
+  const foe=isTraining?rpgTraining(index):{...b,name:chapter.enemy};
+  battle={index,kind:isTraining?"training":"boss",foe,stats,hp:stats.hp,mp:stats.mp,foeHP:foe.hp,active:true,phase:"command",outcome:null};
+  $("battlePlace").textContent=isTraining?chapter.place+"・訓練場":chapter.arena;
+  $("foeName").textContent=foe.name;
   installArena(index);
+  if(isTraining)installTrainingSprite(foe);
   paintStats();
   show("battle");
-  commandMenu(chapter.enemy + "が現れた！");
+  commandMenu(foe.name+"が現れた！");
 }
 function clearEnemyImpact() {
   const sprite=$("enemy"), spark=$("hitSpark"), number=$("hitNumber");
@@ -1033,7 +1435,7 @@ function playEnemyImpact(command, amount) {
   if(amount<=0)return;
   clearEnemyImpact();
   const sprite=$("enemy"),spark=$("hitSpark"),number=$("hitNumber");
-  const isGolem=battle.index===1 || chapters[battle.index].slug==="bridge";
+  const isGolem=battle.kind!=="training" && (battle.index===1 || chapters[battle.index].slug==="bridge");
   const impact=isGolem?"stone":command.cost>=2?"magic":"strike";
   number.textContent="−"+amount;
   number.hidden=false;
@@ -1044,9 +1446,10 @@ function playEnemyImpact(command, amount) {
 }
 
 function paintStats() {
-  $("hp").textContent="HP " + battle.hp + " / " + maxHP;
-  $("mp").textContent="MP " + battle.mp + " / " + maxMP;
-  $("foeHp").max=chapters[battle.index].hp;
+  $("battleGrowth").textContent=rpgText();
+  $("hp").textContent="HP " + battle.hp + " / " + battle.stats.hp;
+  $("mp").textContent="MP " + battle.mp + " / " + battle.stats.mp;
+  $("foeHp").max=battle.foe.hp;
   $("foeHp").value=battle.foeHP;
 }
 function log(text) { $("log").textContent=text; }
@@ -1166,8 +1569,7 @@ function animate(id,effect) {
 function answer(option,choice) {
   if (battle.phase!=="question") return;
   battle.phase="resolved";
-  const {item,command}=battle;
-  const chapter=chapters[battle.index];
+  const {item,command,foe,stats}=battle;
   const escaping=command.id==="escape";
   const elapsed=escaping ? (performance.now()-battle.started)/1000 : 0;
   const timedOut=escaping && (option===null || elapsed>=escapeSeconds);
@@ -1189,16 +1591,22 @@ function answer(option,choice) {
       effectText="逃走に失敗した。";
     }
   } else if (right) {
-    battle.foeHP=Math.max(0,battle.foeHP-command.damage);
-    effectText=chapter.enemy+"に "+command.damage+" ダメージ！";
-    playEnemyImpact(command, command.damage);
+    const impact=command.damage+(spells.includes(command)?stats.magic:stats.attack);
+    battle.foeHP=Math.max(0,battle.foeHP-impact);
+    effectText=foe.name+"に "+impact+" ダメージ！";
+    playEnemyImpact(command, impact);
     if (!battle.foeHP) battle.outcome="win";
   }
-  if (!battle.outcome && (!right || escaping)) {
-    battle.hp=Math.max(0,battle.hp-chapter.hit);
-    effectText += (effectText ? " " : "")+"反撃で "+chapter.hit+" ダメージ。";
-    if (!battle.hp) battle.outcome="lose";
-    animate("arena","danger");
+  const advancedBoss=battle.kind!=="training" && battle.index>=2;
+  if(!battle.outcome && (!right || escaping || advancedBoss)){
+    const graze=advancedBoss&&right&&!escaping;
+    const recoil=graze?Math.max(0,Math.ceil(foe.hit*.55)-stats.defense):Math.max(1,foe.hit-stats.defense);
+    if(recoil>0){
+      battle.hp=Math.max(0,battle.hp-recoil);
+      effectText+=(effectText?" ":"")+"反撃で "+recoil+" ダメージ。";
+      if(!battle.hp)battle.outcome="lose";
+      animate("arena","danger");
+    }else effectText+=" よろいで反撃をしのいだ。";
   }
   for (const card of $("choices").children) {
     card.disabled=true;
@@ -1213,23 +1621,26 @@ function answer(option,choice) {
   $("next").focus({preventScroll:true});
 }
 function result() {
-  const {index,outcome}=battle;
+  if(!battle?.active)return;
+  const {index,outcome,kind}=battle;
   battle.active=false;
-  const chapter=chapters[index];
-  const won=outcome==="win";
-  if (won && !progress.cleared.includes(chapter.slug)) {
-    progress.cleared.push(chapter.slug);
-    save();
-  }
-  $("resultPlace").textContent="第"+(index+1)+"章　"+chapter.place;
-  $("resultTitle").textContent=won ? chapter.chapterType==="finale" ? (chapter.victoryTitle || "リリア姫を救出した！") : chapter.seal+"を取り戻した！" : outcome==="escape" ? "無事に離脱した" : "勇者は力尽きた";
-  $("resultText").textContent=won ? [chapter.win,chapter.epilogue].filter(Boolean).join("　") : "地図から戻るか、HPとMPを回復してこの戦闘に再挑戦できます。";
-  $("exitTicket").hidden=!(won && chapter.chapterType==="finale");
-  $("retry").hidden=won;
-  $("retry").onclick=() => begin(index);
-  $("advance").textContent=won && index+1<chapters.length ? "次の章へ" : "地図へ戻る";
-  $("advance").onclick=won && index+1<chapters.length ? () => story(index+1) : () => map();
-  showFieldResult(index,won);
+  const chapter=chapters[index],won=outcome==="win",training=kind==="training";
+  const first=!progress.cleared.includes(chapter.slug);
+  const bonus=awardGrowth(battle,won,first);
+  if(won&&!training&&first)progress.cleared.push(chapter.slug);
+  if(bonus)save();
+  $("resultGrowth").textContent=bonus||(!training&&won&&!first?"討伐済みのボスには経験値・ゴールドの再報酬はありません。":"");
+  $("resultGrowth").hidden=!$("resultGrowth").textContent;
+  $("resultPlace").textContent=training?chapter.place+"・訓練場":"第"+(index+1)+"章　"+chapter.place;
+  $("resultTitle").textContent=won ? (training?"訓練に勝利した！":chapter.chapterType==="finale"?(chapter.victoryTitle||"リリア姫を救出した！"):chapter.seal+"を取り戻した！") : outcome==="escape"?"無事に離脱した":"勇者は力尽きた";
+  $("resultText").textContent=training ? (won?"冒険に向けて、力をつけた。続けて練習することもできる。":"HP・MPを回復して、もう一度訓練できる。") : won ? [chapter.win,chapter.epilogue].filter(Boolean).join("　") : "地図から戻るか、HPとMPを回復してこの戦闘に再挑戦できます。";
+  $("exitTicket").hidden=!(won&&!training&&chapter.chapterType==="finale");
+  $("retry").hidden=!training&&won;
+  $("retry").textContent=training&&won?"もう一戦":"再挑戦";
+  $("retry").onclick=()=>begin(index,training);
+  $("advance").textContent=training?"訓練場へ戻る":won&&index+1<chapters.length?"次の章へ":"地図へ戻る";
+  $("advance").onclick=training?()=>openTraining(index):won&&index+1<chapters.length?()=>story(index+1):()=>{map();setChapterPicker(true);};
+  showFieldResult(index,won&&!training);
 }
 function openReview() {
   returnFromReview=page;
@@ -1249,10 +1660,11 @@ function openReview() {
 }
 function navigationLock(enabled) {
   $("mapButton").disabled=enabled;
+  $("growthButton").disabled=enabled;
   $("reviewButton").disabled=enabled;
   $("practiceButton").disabled=enabled;
 }
-$("mapButton").onclick=() => map();
+$("mapButton").onclick=() => {map();setChapterPicker(true);};
 $("reviewButton").onclick=openReview;
 $("reviewBack").onclick=() => show(returnFromReview, {map:"title",opening:"openingTitle",story:"storyTitle",field:"fieldTitle",practice:"practiceTitle",battle:"questionTitle",result:"resultTitle"}[returnFromReview]);
 $("encounter").onclick=() => explore(true);
@@ -1351,7 +1763,66 @@ $("drillNext").onclick=()=>{if(drill?.locked){drill.step++;paintDrill();}};
 $("drillForm").addEventListener("submit",event=>{event.preventDefault();if($("drillInput").value.trim())scoreDrill($("drillInput").value);});
 
 $("bankCount").textContent=(examBank.length+coreQuestions.length).toLocaleString("ja-JP");
+
+function setTitleMenuCursor(target,focus=false){
+  const ids=["start","pickChapter","openingReplay","practiceStart","titleReview"];
+  for(const id of ids){const item=$(id);if(item)item.dataset.cursor=String(id===target);}
+  if(focus)$(target)?.focus({preventScroll:true});
+}
+function setChapterPicker(open,restore=true){
+  const layer=$("chapterPicker"),trigger=$("pickChapter");
+  layer.hidden=!open;
+  trigger.setAttribute("aria-expanded",String(open));
+  $("titleMenu").inert=open;
+  if(!restore)return;
+  if(open)$("chapterPickerTitle").focus({preventScroll:true});
+  else setTitleMenuCursor("pickChapter",true);
+}
+function refreshTitleSave(index){
+ const hint=$("titleSave");
+ if(!hint)return;
+ const active=Number.isInteger(index)&&index>=0 ? chapters[index] : null;
+ hint.textContent=progress.cleared.length
+  ? (active?"続き：第"+(index+1)+"章　"+active.place:"全"+chapters.length+"章を攻略済み")
+  : "アルディア王国の物語";
+}
+function setupTitleScreen(){
+ const list=["start","pickChapter","openingReplay","practiceStart","titleReview"];
+ setChapterPicker(false,false);
+ if(typeof openGrowth==="function"){
+   $("titleEquipment").hidden=false;$("titleEquipment").onclick=()=>openGrowth();
+ }
+ $("pickChapter").onclick=()=>setChapterPicker(true);
+ $("closeChapter").onclick=()=>setChapterPicker(false);
+ $("titleReview").onclick=openReview;
+ for(const id of list){
+  $(id).addEventListener("focus",()=>setTitleMenuCursor(id));
+  $(id).addEventListener("pointerenter",()=>setTitleMenuCursor(id));
+ }
+ setTitleMenuCursor("start");
+ document.addEventListener("keydown",e=>{
+  if(page!=="map"||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(!$("chapterPicker").hidden){
+   if(e.key==="Escape"){e.preventDefault();setChapterPicker(false);}
+   return;
+  }
+  if(e.key==="ArrowUp"||e.key==="ArrowDown"){
+   e.preventDefault();
+   const selected=Math.max(0,list.findIndex(id=>$(id).dataset.cursor==="true"));
+   const delta=e.key==="ArrowDown"?1:-1;
+   setTitleMenuCursor(list[(selected+delta+list.length)%list.length],true);return;
+  }
+  if(e.key==="Enter"&&!e.repeat&&e.target?.tagName!=="BUTTON"){
+   e.preventDefault();
+   const selected=list.find(id=>$(id).dataset.cursor==="true")||"start";
+   $(selected).click();
+  }
+ });
+}
+
+setupTitleScreen();
 bindOpening();
+bindProgression();
 $("openingReplay").onclick=()=>startOpening(0);
 map(false);
 initializeAssets();
