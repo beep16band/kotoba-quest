@@ -461,6 +461,12 @@ body[data-game-screen="map"] main{padding-top:clamp(10px,3.6vh,36px)}
   max-width:min(204px,49vw);
 }
 
+/* The only field prose is inside the message frame. */
+#field .field-a11y-title{
+ position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+ overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;outline:none
+}
+#field #fieldMessage{box-sizing:border-box;margin:0;min-height:3.15rem;padding:.65rem .72rem;white-space:pre-line}
 </style>
 </head>
 <body>
@@ -544,13 +550,12 @@ body[data-game-screen="map"] main{padding-top:clamp(10px,3.6vh,36px)}
     <div class="story-layout"><img id="storyPortrait" class="portrait" alt="" hidden><div><p id="speaker" class="small"></p><p id="storyText"></p></div></div>
     <button id="encounter" class="btn primary">先へ進む</button>
   </section>
-  <section id="field" class="window field" hidden>
-  <div class="field-head"><div><p id="fieldKicker" class="kicker"></p><h2 id="fieldTitle" tabindex="-1"></h2></div><p id="fieldObjective" class="small"></p></div>
+  <section id="field" class="window field" aria-labelledby="fieldTitle" hidden>
+  <h2 id="fieldTitle" class="field-a11y-title" tabindex="-1"></h2>
   <div class="field-grid"><figure><canvas id="fieldCanvas" width="352" height="208" aria-label="探索マップ"></canvas></figure>
-  <aside><p id="fieldPatrols" class="field-patrols"></p><p id="fieldMessage" class="field-msg" aria-live="polite"></p>
+  <aside><p id="fieldMessage" class="field-msg" aria-live="polite"></p>
   <div class="pad" aria-label="移動"><button class="btn up" data-walk="0,-1" aria-label="上へ">▲</button><button class="btn left" data-walk="-1,0" aria-label="左へ">◀</button><button class="btn down" data-walk="0,1" aria-label="下へ">▼</button><button class="btn right" data-walk="1,0" aria-label="右へ">▶</button></div>
-  <button id="fieldAction" class="btn primary">調べる</button><button id="fieldTraining" class="btn" type="button">訓練場</button><p id="fieldGrowth"></p>
-  <p class="small field-keys">矢印キーまたは画面の矢印で移動。<br>手がかりのそばで「調べる」。<br>魔物にぶつかると戦闘になります。</p></aside></div>
+  <button id="fieldAction" class="btn primary">調べる</button><button id="fieldTraining" class="btn" type="button">訓練場</button></aside></div>
 </section>
   <section id="battle" hidden aria-label="戦闘">
     <div class="battle-top" role="group" aria-label="勇者のステータス">
@@ -841,7 +846,6 @@ function rpgText(){const t=progress.growth;return "Lv "+rpgLevel()+"　EXP "+t.x
 function renderGrowthSummary(){
  const d=rpgStats(),g=progress.growth;
  $("mapGrowth").textContent=rpgText()+"　／　"+rpgXPLast();
- $("fieldGrowth").textContent=rpgText();
  $("growthSummary").textContent=rpgText()+"　／　"+rpgXPLast();
  $("growthStatus").textContent="最大HP "+d.hp+"・最大MP "+d.mp+"　物理攻撃 ＋"+d.attack+"・守備 ＋"+d.defense;
  $("equippedWeapon").textContent=RPG_GEAR.weapon[g.equipped.weapon].name;
@@ -1224,10 +1228,9 @@ function showField(fresh){
  if(fresh||!wander||wander.index!==chapterIndex)wander={index:chapterIndex,x:m.start[0],y:m.start[1],fromX:m.start[0],fromY:m.start[1],face:"up",step:0,duration:1,at:-999,clue:false};
  if(!m.width){m.width=m.rows[0].length;m.height=m.rows.length;m.base=m.base||[];m.back=m.back||m.props;m.front=m.front||[];}
  held.clear();padValue=null;queuedStep=null;
- $("fieldKicker").textContent="第"+(chapterIndex+1)+"章　／　"+(m.region||"アルディア王国");
- $("fieldTitle").textContent=placeName();
- $("fieldMessage").textContent=wander.clue?"道中の魔物に勝って力をつけ、ボスへ向かおう。":"道中の魔物に注意し、光る手がかりを探そう。魔物にぶつかると戦闘になる。";
- show("field","fieldTitle");paintField();drawWorld(performance.now());startFrame();
+ $("fieldTitle").textContent="第"+(chapterIndex+1)+"章　"+placeName();
+ $("fieldMessage").textContent=wander.clue?"ボスへ向かおう。":"光る手がかりを探そう。";
+ show("field","fieldTitle");drawWorld(performance.now());startFrame();
 }
 function explore(fresh=false){showField(fresh);}
 function startFrame(){
@@ -1244,17 +1247,17 @@ function animateField(t){
  }
  drawWorld(t);startFrame();
 }
-function paintField(){
+function fieldGuide(){
  const index=chapterIndex,m=fieldMap(index),data=expeditionFor(index),left=patrolRemaining(index);
  const nearest=wander.clue&&left>0?closestUnbeaten(index):null;
  const [x,y]=nearest?[nearest.x,nearest.y]:m[wander.clue?"exit":"npc"];
  const dx=x-wander.x,dy=y-wander.y,dist=Math.abs(dx)+Math.abs(dy);
  const ns=dy<0?"北":dy>0?"南":"",ew=dx>0?"東":dx<0?"西":"";
  const dir=dist<=1?"すぐそば":Math.abs(dx)>3&&Math.abs(dy)>3?ns+ew:(Math.abs(dx)>=Math.abs(dy)?ew:ns)||"近く";
- $("fieldObjective").textContent="次の目的："+(nearest?nearest.name:wander.clue?"ボスの所へ":"手がかり")+"　〔"+dir+"〕";
- const label=(m.landmarks||[]).find(([a,b])=>Math.abs(a-wander.x)+Math.abs(b-wander.y)<=4)?.[2];
- $("fieldPatrols").hidden=!data.foes.length;
- $("fieldPatrols").textContent=(label?label+"　｜　":"")+"道中の魔物 "+(data.foes.length-activePatrols(index).length)+" / "+data.foes.length+(left?"　・　ボスまであと "+left+" 体":"");
+ const goal=nearest?nearest.name:wander.clue?"ボス":"光る手がかり";
+ const count=data.foes.length?data.foes.length-activePatrols(index).length:0;
+ const detail=left?"ボスまであと "+left+" 体。":data.foes.length?"道中の魔物を "+count+" / "+data.foes.length+" 体倒した。":"";
+ return "次の目的： "+goal+"〔"+dir+"〕"+(detail?"\n"+detail:"");
 }
 function walk(dx,dy){
  if(page!=="field"||!wander||fieldEncounter)return;
@@ -1270,7 +1273,7 @@ function walk(dx,dy){
  if(what==="N"){inspectField();return;}
  wander.fromX=wander.x;wander.fromY=wander.y;wander.x=x;wander.y=y;
  wander.at=now;wander.duration=smooth?122:1;wander.step++;
- paintField();drawWorld(smooth?now:now+1);
+ drawWorld(smooth?now:now+1);
 }
 function inspectField(){
  if(page!=="field"||!wander||fieldEncounter)return;
@@ -1278,9 +1281,9 @@ function inspectField(){
   wander.clue=true;
   const ch=chapters[chapterIndex];
   $("fieldMessage").textContent=ch.clueSpeaker+"　"+ch.clue;
-  paintField();return;
+  return;
  }
- $("fieldMessage").textContent=wander.clue?"魔物にぶつかると戦闘になる。道中で力をつけ、ボスへ向かおう。":"光る手がかりのすぐそばで「調べる」を押そう。";
+ $("fieldMessage").textContent=fieldGuide();
 }
 function resetFieldInput(){
  held.clear();padValue=null;queuedStep=null;
