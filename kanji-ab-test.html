@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="漢字ワークシートA・Bの学び合いを振り返る、中学3年国語の10問テスト。">
+<title>漢字の効果測定テスト</title>
+<style>
+:root{font-family:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#142d3d;background:#eef5f7;line-height:1.6;--ink:#142d3d;--muted:#405767;--accent:#146553;--line:#adbfca;--wash:#f0f7f7}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(155deg,#e0f1ef 0%,#eef5f7 43%,#f2f5fa 100%);min-height:100dvh}
+[hidden]{display:none!important}
+main{max-width:52rem;margin:auto;padding:clamp(.8rem,4vw,2.75rem) clamp(.7rem,4vw,1.5rem) 2.5rem}
+header{margin:.4rem 0 1.35rem}
+.subject{margin:0;color:var(--accent);font-weight:750;letter-spacing:.06em}
+h1{font-size:clamp(1.65rem,5.5vw,2.65rem);line-height:1.25;letter-spacing:.025em;margin:.25rem 0 .45rem}
+p{margin:.45rem 0;color:var(--muted)}
+.card{background:#fff;border-radius:1.25rem;border:1px solid #cad9df;padding:clamp(.85rem,4vw,2rem);box-shadow:0 .6rem 2rem #183b4b0e}
+h2{font-size:clamp(1.25rem,4.2vw,1.55rem);margin:.25rem 0 .65rem;line-height:1.55}
+h2:focus{outline:none}
+button{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:.55rem;min-height:2.75rem;padding:.48rem .8rem;cursor:pointer;touch-action:manipulation}
+button:hover:not(:disabled){background:#dcefeb;border-color:var(--accent)}
+button:focus-visible{outline:3px solid #a74203;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff;padding-inline:1.15rem}
+.primary:hover:not(:disabled){background:#0d4d40;color:#fff}
+.progress-line{display:flex;justify-content:space-between;gap:1rem;font-weight:700;font-size:.9rem;margin-bottom:.4rem;color:var(--muted)}
+progress{display:block;width:100%;height:.55rem;appearance:none;border:0;border-radius:1rem;background:#e2ecee;overflow:hidden;accent-color:var(--accent)}
+progress::-webkit-progress-bar{background:#e2ecee}
+progress::-webkit-progress-value{background:var(--accent)}
+progress::-moz-progress-bar{background:var(--accent)}
+.kind{font-size:.9rem;font-weight:750;color:var(--accent);margin-top:1rem}
+.prompt{font-weight:750;font-size:clamp(1.4rem,4.4vw,2rem);line-height:1.65;margin:.25rem 0 1rem;overflow-wrap:anywhere}
+u{text-underline-offset:.22em;text-decoration-color:var(--accent);text-decoration-thickness:.1em}
+.options{display:grid;gap:.55rem}
+.option{text-align:left;width:100%;padding:.65rem .85rem}
+.option[aria-pressed="true"]{background:#def2eb;border:2px solid var(--accent);padding:calc(.65rem - 1px) calc(.85rem - 1px)}
+.choice-label{display:inline-block;width:1.8em;color:var(--accent)}
+#kana-answer{display:block;min-height:3.5rem;border:1px solid var(--line);border-radius:.65rem;background:var(--wash);padding:.4rem .8rem;font-size:1.65rem;font-weight:750;overflow-wrap:anywhere}
+#kana-answer:empty::before{content:"未入力";font-size:1rem;font-weight:400;color:var(--muted)}
+#kana-help{font-size:.94rem;margin:.5rem 0}
+#kana-keys{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.25rem}
+.key{padding:0;min-height:2.65rem;font-size:1.12rem}
+.key-tools{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
+.key-tools button{font-size:.93rem;padding-inline:.55rem}
+nav.actions,.actions{display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap;margin-top:1.35rem}
+.score{margin:.15rem 0;font-weight:800;font-size:clamp(2.8rem,11vw,5.25rem);line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
+.score span{font-size:clamp(1.05rem,4vw,1.5rem);color:var(--muted)}
+.summary{list-style:none;margin:1rem 0 0;padding:0;border-top:1px solid #d8e3e8}
+.summary li{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid #d8e3e8}
+@media(max-width:29rem){#kana-keys{grid-template-columns:repeat(5,minmax(0,1fr))}.key{min-height:2.7rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="subject">中学3年 国語</p>
+<h1>漢字の効果測定テスト</h1>
+<p>ワークシートA・Bで学んだことを、個人で確かめよう。</p>
+</header>
+
+<section id="intro" class="card" aria-labelledby="intro-title">
+<h2 id="intro-title">全10問・10点満点</h2>
+<p>選択問題5問、読み入力5問です。読みは画面のキーでひらがなを入力します。</p>
+<p>提出までは前の問題に戻れます。得点は提出後に表示します。</p>
+<div class="actions"><button id="start" class="primary" type="button">テストを始める</button></div>
+</section>
+
+<section id="test" class="card" aria-labelledby="question" hidden>
+<div class="progress-line"><span id="position"></span><span id="answered"></span></div>
+<progress id="progress" max="10" aria-label="解答済みの問題数"></progress>
+<div id="kind" class="kind"></div>
+<h2 id="question" tabindex="-1"></h2>
+<div id="prompt" class="prompt"></div>
+<div id="options" class="options" role="group" aria-label="選択肢"></div>
+<div id="reading" hidden>
+<output id="kana-answer" aria-label="入力した読み" aria-live="polite"></output>
+<p id="kana-help">画面のキーを押して入力します。「゛」「゜」「小文字」は最後の1文字に使います。</p>
+<div id="kana-keys" role="group" aria-label="ひらがなキー"></div>
+<div class="key-tools" role="group" aria-label="入力の編集">
+<button type="button" id="voice" aria-label="最後の文字を濁音にする">゛ 濁点</button>
+<button type="button" id="semiVoice" aria-label="最後の文字を半濁音にする">゜ 半濁点</button>
+<button type="button" id="small" aria-label="最後の文字を小文字にする">小文字</button>
+<button type="button" id="backspace">1文字消す</button>
+</div>
+</div>
+<nav class="actions" aria-label="問題の移動">
+<button id="previous" type="button">前の問題</button>
+<button id="next" class="primary" type="button">次の問題</button>
+</nav>
+</section>
+
+<section id="confirm" class="card" aria-labelledby="confirm-title" hidden>
+<h2 id="confirm-title" tabindex="-1">提出前の確認</h2>
+<p id="confirm-text"></p>
+<div class="actions">
+<button id="return" type="button">問題に戻る</button>
+<button id="submit" class="primary" type="button">提出して採点する</button>
+</div>
+</section>
+
+<section id="result" class="card" aria-labelledby="result-title" hidden>
+<h2 id="result-title" tabindex="-1">テスト結果</h2>
+<div id="score" class="score"></div>
+<p id="correct"></p>
+<ul id="breakdown" class="summary" aria-label="形式別の正答数"></ul>
+</section>
+</main>
+<noscript><p>テストを受けるには、ブラウザーのJavaScriptを有効にしてください。</p></noscript>
+<script>
+"use strict";
+
+const questions = [
+  { source: "A 1-④", type: "reading", text: "凡庸", answer: "ぼんよう" },
+  { source: "B 1-①", type: "choice", instruction: "二つの熟語に共通する構成を選びなさい。", text: "仰天　　駐車",
+    choices: ["意味が似ている漢字の組み合わせ", "下の漢字が上の漢字の目的や対象を示す", "主語と述語の関係", "上の漢字が下の漢字を修飾する"], answer: 1 },
+  { source: "A 3-③", type: "choice", instruction: "空欄に入る漢字を選びなさい。", text: "安全対策を（　）底する。",
+    choices: ["撤", "鉄", "徹", "哲"], answer: 2 },
+  { source: "B 4-①", type: "reading", text: "情熱を|傾ける|。", answer: "かたむける" },
+  { source: "A 2-③", type: "reading", text: "|舌戦|を交える。", answer: "ぜっせん" },
+  { source: "B 2-⑥", type: "choice", instruction: "空欄に入る熟語を選びなさい。", text: "計画の実行に（　　）を来す。",
+    choices: ["支障", "師匠", "市場", "試乗"], answer: 0 },
+  { source: "A 3-⑦", type: "choice", instruction: "空欄に入る漢字を選びなさい。", text: "骨（　）の機能を調べる。",
+    choices: ["随", "推", "垂", "髄"], answer: 3 },
+  { source: "B 3-③", type: "choice", instruction: "空欄に入る漢字を選びなさい。", text: "喉が（　）く。",
+    choices: ["乾", "渇", "湧", "枯"], answer: 1 },
+  { source: "A 1-⑥", type: "reading", text: "閲覧", answer: "えつらん" },
+  { source: "B 4-③", type: "reading", text: "燃料を|蓄える|。", answer: "たくわえる" }
+];
+
+const kana = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん";
+const marks = [
+  ["voice", "かきくけこさしすせそたちつてとはひふへほう", "がぎぐげござじずぜぞだぢづでどばびぶべぼゔ"],
+  ["semiVoice", "はひふへほばびぶべぼ", "ぱぴぷぺぽぱぴぷぺぽ"],
+  ["small", "あいうえおつやゆよわ", "ぁぃぅぇぉっゃゅょゎ"]
+];
+const byId = id => document.getElementById(id);
+const answers = Array(questions.length).fill(null);
+let current = 0;
+let screen = "intro";
+
+function show(id, focusId) {
+  screen = id;
+  for (const name of ["intro", "test", "confirm", "result"]) byId(name).hidden = name !== id;
+  byId(focusId).focus();
+}
+
+function answeredCount() {
+  return answers.filter(value => value !== null && value !== "").length;
+}
+
+function refreshProgress() {
+  byId("answered").textContent = "解答済み " + answeredCount() + " / " + questions.length;
+  byId("progress").value = answeredCount();
+}
+
+function readingValue() {
+  return answers[current] ?? "";
+}
+
+function setReading(value) {
+  answers[current] = value;
+  refreshReading();
+  refreshProgress();
+}
+
+function refreshReading() {
+  const value = readingValue();
+  byId("kana-answer").textContent = value;
+  for (const [id, originals] of marks) {
+    byId(id).disabled = !value || !originals.includes(value.at(-1));
+  }
+  byId("backspace").disabled = !value;
+}
+
+for (const letter of kana) {
+  const key = document.createElement("button");
+  key.type = "button";
+  key.className = "key";
+  key.textContent = letter;
+  key.addEventListener("click", () => {
+    if (readingValue().length < 24) setReading(readingValue() + letter);
+  });
+  byId("kana-keys").append(key);
+}
+
+for (const [id, originals, replacements] of marks) {
+  byId(id).addEventListener("click", () => {
+    const value = readingValue();
+    const index = value ? originals.indexOf(value.at(-1)) : -1;
+    if (index >= 0) setReading(value.slice(0, -1) + replacements[index]);
+  });
+}
+byId("backspace").addEventListener("click", () => setReading(readingValue().slice(0, -1)));
+
+function renderQuestion() {
+  const question = questions[current];
+  const isReading = question.type === "reading";
+  byId("position").textContent = "第 " + (current + 1) + " 問 / " + questions.length;
+  byId("kind").textContent = isReading ? "読み入力" : "選択問題";
+  byId("question").textContent = isReading
+    ? (question.text.includes("|") ? "下線部の読みを、ひらがなで入力しなさい。" : "熟語の読みを、ひらがなで入力しなさい。")
+    : question.instruction;
+  const prompt = byId("prompt");
+  prompt.replaceChildren();
+  question.text.split("|").forEach((part, index) => {
+    if (index % 2 === 0) prompt.append(part);
+    else {
+      const underlined = document.createElement("u");
+      underlined.textContent = part;
+      prompt.append(underlined);
+    }
+  });
+  const options = byId("options");
+  options.hidden = isReading;
+  options.replaceChildren();
+  byId("reading").hidden = !isReading;
+  if (isReading) {
+    refreshReading();
+  } else {
+    question.choices.forEach((choice, index) => {
+      const button = document.createElement("button");
+      button.className = "option";
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(answers[current] === index));
+      const label = document.createElement("span");
+      label.className = "choice-label";
+      label.textContent = "アイウエ"[index];
+      button.append(label, choice);
+      button.addEventListener("click", () => {
+        answers[current] = answers[current] === index ? null : index;
+        [...options.children].forEach((option, i) => option.setAttribute("aria-pressed", String(answers[current] === i)));
+        refreshProgress();
+      });
+      options.append(button);
+    });
+  }
+  refreshProgress();
+  byId("previous").disabled = current === 0;
+  byId("next").textContent = current === questions.length - 1 ? "提出前に確認する" : "次の問題";
+  show("test", "question");
+}
+
+function grade() {
+  const counts = { choice: 0, reading: 0 };
+  questions.forEach((question, i) => {
+    if (answers[i] === question.answer) counts[question.type] += 1;
+  });
+  return counts;
+}
+
+byId("start").addEventListener("click", renderQuestion);
+byId("previous").addEventListener("click", () => {
+  if (current > 0) {
+    current -= 1;
+    renderQuestion();
+  }
+});
+byId("next").addEventListener("click", () => {
+  if (current < questions.length - 1) {
+    current += 1;
+    renderQuestion();
+  } else {
+    const unanswered = questions.map((_, i) => (answers[i] === null || answers[i] === "") ? i + 1 : null).filter(Boolean);
+    byId("confirm-text").textContent = unanswered.length
+      ? "未解答は第 " + unanswered.join("・") + " 問です。未解答の問題は0点になります。"
+      : "全10問に解答しました。提出後に得点が表示されます。";
+    show("confirm", "confirm-title");
+  }
+});
+byId("return").addEventListener("click", renderQuestion);
+byId("submit").addEventListener("click", () => {
+  if (screen !== "confirm") return;
+  const counts = grade();
+  const correct = counts.choice + counts.reading;
+  const suffix = document.createElement("span");
+  suffix.textContent = " / 10点";
+  byId("score").replaceChildren(String(correct), suffix);
+  byId("correct").textContent = "全10問中 " + correct + " 問正解";
+  for (const [label, count] of [["選択問題", counts.choice], ["読み入力", counts.reading]]) {
+    const row = document.createElement("li");
+    row.append(label);
+    const value = document.createElement("strong");
+    value.textContent = count + " / 5問";
+    row.append(value);
+    byId("breakdown").append(row);
+  }
+  show("result", "result-title");
+});
+</script>
+</body>
+</html>
