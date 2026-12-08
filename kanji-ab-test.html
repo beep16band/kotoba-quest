@@ -39,8 +39,14 @@ u{text-underline-offset:.22em;text-decoration-color:var(--accent);text-decoratio
 #kana-answer{display:block;min-height:3.5rem;border:1px solid var(--line);border-radius:.65rem;background:var(--wash);padding:.4rem .8rem;font-size:1.65rem;font-weight:750;overflow-wrap:anywhere}
 #kana-answer:empty::before{content:"未入力";font-size:1rem;font-weight:400;color:var(--muted)}
 #kana-help{font-size:.94rem;margin:.5rem 0}
-#kana-keys{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.25rem}
-.key{padding:0;min-height:2.65rem;font-size:1.12rem}
+#kana-keys{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:.6rem;direction:rtl}
+.kana-band{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.25rem}
+.kana-band:last-child{grid-template-columns:repeat(6,minmax(0,1fr))}
+.kana-column{display:grid;grid-template-rows:1.4rem repeat(5,minmax(2.5rem,auto));gap:.25rem;text-align:center;direction:ltr}
+.kana-label{font-size:.85rem;font-weight:750;color:var(--accent)}
+.key{padding:0;min-height:2.5rem;font-size:1.15rem;border-color:#9db6be}
+.kana-column:nth-child(odd) .key{background:#f1f7f7}
+.kana-column .key:hover,.kana-column .key:focus-visible{background:#dcefeb}
 .key-tools{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.55rem}
 .key-tools button{font-size:.93rem;padding-inline:.55rem}
 nav.actions,.actions{display:flex;justify-content:space-between;align-items:center;gap:.65rem;flex-wrap:wrap;margin-top:1.35rem}
@@ -48,7 +54,12 @@ nav.actions,.actions{display:flex;justify-content:space-between;align-items:cent
 .score span{font-size:clamp(1.05rem,4vw,1.5rem);color:var(--muted)}
 .summary{list-style:none;margin:1rem 0 0;padding:0;border-top:1px solid #d8e3e8}
 .summary li{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid #d8e3e8}
-@media(max-width:29rem){#kana-keys{grid-template-columns:repeat(5,minmax(0,1fr))}.key{min-height:2.7rem}}
+@media(max-width:37rem){
+  #kana-keys{grid-template-columns:minmax(0,1fr);gap:.7rem}
+  .kana-band + .kana-band{padding-top:.55rem;border-top:1px solid #d8e3e8}
+  .kana-column{grid-template-rows:1.4rem repeat(5,minmax(2.75rem,auto))}
+  .key{min-height:2.75rem}
+}
 </style>
 </head>
 <body>
@@ -75,7 +86,7 @@ nav.actions,.actions{display:flex;justify-content:space-between;align-items:cent
 <div id="options" class="options" role="group" aria-label="選択肢"></div>
 <div id="reading" hidden>
 <output id="kana-answer" aria-label="入力した読み" aria-live="polite"></output>
-<p id="kana-help">画面のキーを押して入力します。「゛」「゜」「小文字」は最後の1文字に使います。</p>
+<p id="kana-help">各行は上から「あ・い・う・え・お」の順です。「゛」「゜」「小文字」は最後の1文字に使います。</p>
 <div id="kana-keys" role="group" aria-label="ひらがなキー"></div>
 <div class="key-tools" role="group" aria-label="入力の編集">
 <button type="button" id="voice" aria-label="最後の文字を濁音にする">゛ 濁点</button>
@@ -128,7 +139,23 @@ const questions = [
   { source: "B 4-③", type: "reading", text: "燃料を|蓄える|。", answer: "たくわえる" }
 ];
 
-const kana = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん";
+const kanaBands = [
+  [
+    ["あ行", "あ", "い", "う", "え", "お"],
+    ["か行", "か", "き", "く", "け", "こ"],
+    ["さ行", "さ", "し", "す", "せ", "そ"],
+    ["た行", "た", "ち", "つ", "て", "と"],
+    ["な行", "な", "に", "ぬ", "ね", "の"]
+  ],
+  [
+    ["は行", "は", "ひ", "ふ", "へ", "ほ"],
+    ["ま行", "ま", "み", "む", "め", "も"],
+    ["や行", "や", "", "ゆ", "", "よ"],
+    ["ら行", "ら", "り", "る", "れ", "ろ"],
+    ["わ行", "わ", "", "", "", "を"],
+    ["", "ん", "", "", "", ""]
+  ]
+];
 const marks = [
   ["voice", "かきくけこさしすせそたちつてとはひふへほう", "がぎぐげござじずぜぞだぢづでどばびぶべぼゔ"],
   ["semiVoice", "はひふへほばびぶべぼ", "ぱぴぷぺぽぱぴぷぺぽ"],
@@ -173,15 +200,35 @@ function refreshReading() {
   byId("backspace").disabled = !value;
 }
 
-for (const letter of kana) {
-  const key = document.createElement("button");
-  key.type = "button";
-  key.className = "key";
-  key.textContent = letter;
-  key.addEventListener("click", () => {
-    if (readingValue().length < 24) setReading(readingValue() + letter);
-  });
-  byId("kana-keys").append(key);
+for (const columns of kanaBands) {
+  const band = document.createElement("div");
+  band.className = "kana-band";
+  for (const [name, ...letters] of columns) {
+    const column = document.createElement("div");
+    column.className = "kana-column";
+    const label = document.createElement("span");
+    label.className = "kana-label";
+    label.textContent = name;
+    column.append(label);
+    for (const letter of letters) {
+      if (!letter) {
+        const spacer = document.createElement("span");
+        spacer.setAttribute("aria-hidden", "true");
+        column.append(spacer);
+        continue;
+      }
+      const key = document.createElement("button");
+      key.type = "button";
+      key.className = "key";
+      key.textContent = letter;
+      key.addEventListener("click", () => {
+        if (readingValue().length < 24) setReading(readingValue() + letter);
+      });
+      column.append(key);
+    }
+    band.append(column);
+  }
+  byId("kana-keys").append(band);
 }
 
 for (const [id, originals, replacements] of marks) {
