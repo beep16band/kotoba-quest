@@ -54,6 +54,13 @@ nav.actions,.actions{display:flex;justify-content:space-between;align-items:cent
 .score span{font-size:clamp(1.05rem,4vw,1.5rem);color:var(--muted)}
 .summary{list-style:none;margin:1rem 0 0;padding:0;border-top:1px solid #d8e3e8}
 .summary li{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid #d8e3e8}
+.review{margin-top:1.5rem}
+.review-items{list-style:none;margin:0;padding:0}
+.review-item{padding:.9rem 0;border-bottom:1px solid #d8e3e8;overflow-wrap:anywhere}
+.review-item h4{margin:0 0 .35rem;color:var(--ink);font-size:1.05rem}
+.review-item p{margin:.2rem 0}
+.review-item .review-correct{color:var(--accent);font-weight:700}
+.review-status{color:#914619}
 @media(max-width:37rem){
   #kana-keys{grid-template-columns:minmax(0,1fr);gap:.7rem}
   .kana-band + .kana-band{padding-top:.55rem;border-top:1px solid #d8e3e8}
@@ -115,6 +122,11 @@ nav.actions,.actions{display:flex;justify-content:space-between;align-items:cent
 <div id="score" class="score"></div>
 <p id="correct"></p>
 <ul id="breakdown" class="summary" aria-label="形式別の正答数"></ul>
+<section class="review" aria-labelledby="review-title">
+<h3 id="review-title">間違い・未解答の振り返り</h3>
+<p id="review-empty" hidden>全問正解です。</p>
+<ol id="review-items" class="review-items"></ol>
+</section>
 </section>
 </main>
 <noscript><p>テストを受けるには、ブラウザーのJavaScriptを有効にしてください。</p></noscript>
@@ -122,21 +134,21 @@ nav.actions,.actions{display:flex;justify-content:space-between;align-items:cent
 "use strict";
 
 const questions = [
-  { source: "A 1-④", type: "reading", text: "凡庸", answer: "ぼんよう" },
+  { source: "A 1-④", type: "reading", text: "凡庸", answer: "ぼんよう", explanation: "「凡」はここでは「ぼん」、「庸」は「よう」と読みます。「凡庸」は、特にすぐれたところがなく平凡だという意味です。" },
   { source: "B 1-①", type: "choice", instruction: "二つの熟語に共通する構成を選びなさい。", text: "仰天　　駐車",
-    choices: ["意味が似ている漢字の組み合わせ", "下の漢字が上の漢字の目的や対象を示す", "主語と述語の関係", "上の漢字が下の漢字を修飾する"], answer: 1 },
+    choices: ["意味が似ている漢字の組み合わせ", "下の漢字が上の漢字の目的や対象を示す", "主語と述語の関係", "上の漢字が下の漢字を修飾する"], answer: 1, explanation: "「天を仰ぐ」「車を駐める」と言い換えられます。下の「天」「車」が、それぞれ上の漢字が表す動作の対象です。" },
   { source: "A 3-③", type: "choice", instruction: "空欄に入る漢字を選びなさい。", text: "安全対策を（　）底する。",
-    choices: ["撤", "鉄", "徹", "哲"], answer: 2 },
-  { source: "B 4-①", type: "reading", text: "情熱を|傾ける|。", answer: "かたむける" },
-  { source: "A 2-③", type: "reading", text: "|舌戦|を交える。", answer: "ぜっせん" },
+    choices: ["撤", "鉄", "徹", "哲"], answer: 2, explanation: "「徹底」は、すみずみまで行き届かせることです。安全対策を十分に行う場面なので「徹」を使います。「撤」は、取り除くことを表す「撤去」などに使います。" },
+  { source: "B 4-①", type: "reading", text: "情熱を|傾ける|。", answer: "かたむける", explanation: "「傾ける」は「かたむける」と読みます。「情熱を傾ける」は、あることに強い気持ちを注ぐという意味です。" },
+  { source: "A 2-③", type: "reading", text: "|舌戦|を交える。", answer: "ぜっせん", explanation: "「舌戦」は「ぜっせん」と読みます。「舌」の音読み「ぜつ」が「せん」の前で「ぜっ」になります。激しい言い争いを表します。" },
   { source: "B 2-⑥", type: "choice", instruction: "空欄に入る熟語を選びなさい。", text: "計画の実行に（　　）を来す。",
-    choices: ["支障", "師匠", "市場", "試乗"], answer: 0 },
+    choices: ["支障", "師匠", "市場", "試乗"], answer: 0, explanation: "「支障」は物事を進める妨げのことです。「支障を来す」は、計画などが進みにくくなることを表します。「師匠」は芸や技を教える人です。" },
   { source: "A 3-⑦", type: "choice", instruction: "空欄に入る漢字を選びなさい。", text: "骨（　）の機能を調べる。",
-    choices: ["随", "推", "垂", "髄"], answer: 3 },
+    choices: ["随", "推", "垂", "髄"], answer: 3, explanation: "「骨髄」は「こつずい」と読み、骨の内部にある組織を指します。「随」は「随筆」などに使う別の漢字です。" },
   { source: "B 3-③", type: "choice", instruction: "空欄に入る漢字を選びなさい。", text: "喉が（　）く。",
-    choices: ["乾", "渇", "湧", "枯"], answer: 1 },
-  { source: "A 1-⑥", type: "reading", text: "閲覧", answer: "えつらん" },
-  { source: "B 4-③", type: "reading", text: "燃料を|蓄える|。", answer: "たくわえる" }
+    choices: ["乾", "渇", "湧", "枯"], answer: 1, explanation: "水が飲みたくなるときは「喉が渇く」と書きます。洗濯物や空気の水分がなくなるときは「乾く」を使います。" },
+  { source: "A 1-⑥", type: "reading", text: "閲覧", answer: "えつらん", explanation: "「閲」は「えつ」、「覧」は「らん」と読みます。「閲覧」は、資料や文書などを見たり読んだりすることです。" },
+  { source: "B 4-③", type: "reading", text: "燃料を|蓄える|。", answer: "たくわえる", explanation: "「蓄える」は「たくわえる」と読みます。燃料などを、必要なときに使えるようにためておくことです。" }
 ];
 
 const kanaBands = [
@@ -296,6 +308,33 @@ function grade() {
   return counts;
 }
 
+function showReview() {
+  const mistakes = questions.flatMap((question, index) =>
+    answers[index] === question.answer ? [] : [{question, index}]);
+  byId("review-empty").hidden = mistakes.length !== 0;
+  const list = byId("review-items");
+  list.replaceChildren();
+  for (const {question, index} of mistakes) {
+    const item = document.createElement("li");
+    item.className = "review-item";
+    const heading = document.createElement("h4");
+    heading.textContent = "第" + (index + 1) + "問　" + question.text.replaceAll("|", "");
+    const response = answers[index];
+    const isBlank = response === null || response === "";
+    const format = value => question.type === "choice" ? question.choices[value] : value;
+    const attempted = document.createElement("p");
+    attempted.className = "review-status";
+    attempted.textContent = isBlank ? "未解答" : "あなたの答え　" + format(response);
+    const correct = document.createElement("p");
+    correct.className = "review-correct";
+    correct.textContent = "正答　" + format(question.answer);
+    const explanation = document.createElement("p");
+    explanation.textContent = question.explanation;
+    item.append(heading, attempted, correct, explanation);
+    list.append(item);
+  }
+}
+
 byId("start").addEventListener("click", renderQuestion);
 byId("previous").addEventListener("click", () => {
   if (current > 0) {
@@ -332,6 +371,7 @@ byId("submit").addEventListener("click", () => {
     row.append(value);
     byId("breakdown").append(row);
   }
+  showReview();
   show("result", "result-title");
 });
 </script>
